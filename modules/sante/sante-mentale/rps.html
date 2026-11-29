@@ -215,6 +215,35 @@ details.acteur summary::-webkit-details-marker{display:none}
 .gsec.rv .ban{opacity:0;transform:translateX(-24px);transition:opacity .3s ease .08s,transform .35s cubic-bezier(.2,.7,.2,1) .08s}
 .gsec.rv .flow > .st{opacity:0;transform:translateY(10px);transition:opacity .3s ease,transform .3s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0) * 45ms + .15s)}
 .gsec.rv.in,.gsec.rv.in .ban,.gsec.rv.in .flow > .st{opacity:1;transform:none}
+/* Profil selon la taille de la structure : schéma horizontal des 7 étapes, statut conseillé / allégé / déconseillé */
+.taille{display:grid;gap:12px}
+.taille .hd{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.taille .hd b{font-size:1.05rem}
+.tsteps{display:flex;gap:0;overflow-x:auto;padding-bottom:4px;align-items:stretch}
+.tsteps > div{flex:1 0 118px;border-radius:10px;padding:8px 10px;font-size:12px;display:flex;flex-direction:column;gap:3px;border-top:3px solid var(--sc);background:color-mix(in oklch,var(--sc) 9%,var(--card))}
+.tsteps > div b{font-size:12.5px}
+.tsteps > div .st{font-weight:700;color:var(--sc);font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+.tsteps > i{flex:none;align-self:center;font-style:normal;color:var(--muted);padding:0 3px;font-size:12px}
+.tsteps .s-o{--sc:var(--teal)} .tsteps .s-l{--sc:var(--l1)} .tsteps .s-x{--sc:var(--muted)}
+.tsteps .s-x b{text-decoration:line-through;text-decoration-color:var(--muted)}
+.tlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px 18px;font-size:13px;margin:0;padding:0;list-style:none}
+.tlist li b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.tabs a.skip{opacity:.55}
+.tabs a.skip small{font-weight:500;font-size:11px}
+/* Synthèse « En bref » */
+.bref{display:grid;gap:14px;border:0;background:linear-gradient(135deg,color-mix(in oklch,var(--teal) 10%,var(--card)),var(--card))}
+.bref .head{font-family:var(--f-display,serif);font-size:1.45rem;line-height:1.25}
+.bref .sub{font-size:13.5px;color:var(--muted)}
+.bref .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:820px){.bref .cols{grid-template-columns:1fr}}
+.bref .col{background:var(--card);border-radius:12px;padding:12px 14px;display:grid;gap:8px;align-content:start;border-top:3px solid var(--cc)}
+.bref .col h4{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--cc);margin:0}
+.bref .col ul,.bref .col ol{margin:0;padding-left:1.1rem;display:grid;gap:6px;font-size:13.5px}
+.bref .col li small{display:block;color:var(--muted);font-size:12px}
+.bref .fb{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px}
+.bref .fb .pill{font-size:12px}
+.detail-h{display:flex;align-items:baseline;gap:10px;margin-top:6px}
+.detail-h h3{font-size:1.1rem}
 .kiosk{position:fixed;inset:0;z-index:100;background:var(--bg);overflow:auto;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 .kiosk .in{max-width:640px;margin:0 auto;padding-block:20px 40px;display:flex;flex-direction:column;gap:18px;min-height:100%}
 .kq{font-family:var(--f-display);font-size:1.6rem;line-height:1.25}
@@ -568,9 +597,65 @@ function ecarts(){
 /* =========================================================
    NAVIGATION
    ========================================================= */
+/* ---------- Taille de la structure : adapte la démarche, les outils conseillés et le discours ----------
+   Repères réglementaires : CSE dès 11 salariés (L2311-2) ; programme annuel de prévention (PAPRIPACT) dès 50 (L4121-3-1) ;
+   référent·e harcèlement désigné par l'employeur dès 250 (L1153-5-1) ; CSSCT dès 300 (L2315-36).
+   Repères de méthode : taux AT non interprétés sous 50 salariés ; questionnaire restitué à partir de 5 réponses par groupe.
+   Statut des étapes : o = conseillée, l = allégée, x = déconseillée (reste accessible). */
+const TAILLES={
+ tpe:{l:'Très petite entreprise',r:'moins de 11 salariés',
+  demarche:"Un temps d'échange collectif d'1 h à 1 h 30, avec le dirigeant et les salariés, animé par l'infirmier·e. La grille RPS-DU se remplit ensemble, en une seule unité de travail.",
+  etapes:{contexte:'o',indicateurs:'l',remontees:'o',grille:'o',avis:'o',barometre:'x',synthese:'o'},
+  why:{contexte:'Une seule unité de travail',indicateurs:'Absences et départs suffisent',remontees:'Ce qui est dit en visite',grille:'Remplie ensemble, en réunion',avis:'Dirigeant, salariés, médecin du travail',barometre:"Anonymat impossible à garantir : préférez l'échange collectif",synthese:'2 ou 3 actions concrètes'},
+  acteurs:'Dirigeant, salariés, service de santé au travail (pas de CSE à cette taille)',
+  outils:"Pas de questionnaire anonyme : avec moins de 11 personnes, chacun serait reconnaissable. L'échange collectif et la grille RPS-DU suffisent.",
+  restitution:"Restitution orale au dirigeant, puis à l'équipe. 2 ou 3 actions concrètes, avec un responsable et une date, inscrites au DUERP.",
+  ton:'Parler simplement, partir de situations vécues, éviter les scores devant l\'équipe.',
+  duree:'Environ 2 demi-journées'},
+ pe:{l:'Petite entreprise',r:'11 à 49 salariés',
+  demarche:"Un groupe de travail par grande unité, ou un seul, avec un ou deux élus du CSE. Le baromètre court est possible si chaque équipe restituée compte au moins 5 répondants.",
+  etapes:{contexte:'o',indicateurs:'l',remontees:'o',grille:'o',avis:'o',barometre:'l',synthese:'o'},
+  why:{contexte:'1 à 3 unités de travail',indicateurs:'Mode essentiel (9)',remontees:'Visites, CSE, encadrement',grille:'Un groupe par unité',avis:'Dirigeant, CSE, encadrement, médecin du travail',barometre:'Baromètre court ; regrouper les petites équipes',synthese:'Liste d\'actions au DUERP'},
+  acteurs:"Dirigeant, élus du CSE, encadrement, salariés, service de santé au travail",
+  outils:"Baromètre PréventIA (4 min) plutôt que COPSOQ. Regroupez les équipes de moins de 5 personnes. Taux AT non interprétés sous 50 salariés.",
+  restitution:"Restitution au dirigeant et au CSE, puis aux salariés. Liste d'actions de prévention consignée dans le DUERP.",
+  ton:'Concret et collectif : relier chaque constat à une situation de travail.',
+  duree:'3 à 4 demi-journées, sur 1 à 2 mois'},
+ pme:{l:'Moyenne entreprise',r:'50 à 249 salariés',
+  demarche:"Comité de pilotage, groupe de travail par unité de travail, questionnaire anonyme par équipe. Les actions entrent dans le programme annuel de prévention (PAPRIPACT) présenté au CSE.",
+  etapes:{contexte:'o',indicateurs:'o',remontees:'o',grille:'o',avis:'o',barometre:'o',synthese:'o'},
+  why:{contexte:'COPIL et unités de travail',indicateurs:'Mode complet, taux AT comparés au secteur',remontees:'Toutes sources',grille:'Un groupe par unité',avis:'Direction, RH, CSE, encadrement, référent·e',barometre:'Baromètre ou COPSOQ, par équipe',synthese:'Plan d\'action au PAPRIPACT'},
+  acteurs:"Direction, RH, CSE et son référent·e harcèlement, encadrement, service de santé au travail",
+  outils:"Baromètre ou COPSOQ, restitués par équipe à partir de 5 répondants. Indicateurs en mode complet ; taux AT comparés au secteur.",
+  restitution:"Restitution au comité de pilotage et au CSE. Plan d'action dans le PAPRIPACT, avec responsables et échéances. Information des salariés.",
+  ton:'Structuré : résultats par unité, priorités argumentées, calendrier.',
+  duree:'2 à 4 mois'},
+ ge:{l:'Grande structure',r:'250 salariés et plus',
+  demarche:"Démarche projet : comité de pilotage formel, nombreuses unités de travail, COPSOQ conseillé pour une mesure comparable dans le temps, suivi d'indicateurs. CSSCT dès 300 salariés.",
+  etapes:{contexte:'o',indicateurs:'o',remontees:'o',grille:'o',avis:'o',barometre:'o',synthese:'o'},
+  why:{contexte:'COPIL formel, cartographie des unités',indicateurs:'Mode complet, suivi annuel',remontees:'Toutes sources, référent·es',grille:'Un groupe par unité',avis:'Direction, RH, CSE/CSSCT, managers, référent·es',barometre:'COPSOQ conseillé, par équipe',synthese:'Plan pluriannuel, réévaluation'},
+  acteurs:"Direction, RH, CSE et CSSCT (dès 300), référent·es harcèlement (employeur et CSE), managers, service de santé au travail",
+  outils:"COPSOQ, pour comparer d'une année sur l'autre et à la référence française. Baromètre en complément pour un suivi rapide. Indicateurs en mode complet.",
+  restitution:"Restitution par niveau : direction, CSE ou CSSCT, managers, équipes. Plan d'action pluriannuel, suivi des indicateurs et réévaluation.",
+  ton:'Pilotage : indicateurs de suivi, comparaison entre unités sans classement.',
+  duree:'3 à 6 mois'}
+};
+const tailleK=()=>{const e=+S.ctx.effectif; return !e?'':e<11?'tpe':e<50?'pe':e<250?'pme':'ge';};
+const TA=()=>TAILLES[tailleK()]||null;
+const ST_L={o:'Conseillée',l:'Allégée',x:'Déconseillée'};
+function profilTaille(){
+  const t=TA();
+  if(!t) return `<div class="card taille" id="profil"><div class="hd"><b>Parcours adapté à la taille de la structure</b></div><p class="muted small">Renseignez l'effectif : le parcours, les questionnaires conseillés et le discours de restitution s'adaptent (TPE, petite, moyenne ou grande structure).</p></div>`;
+  return `<div class="card taille" id="profil">
+   <div class="hd"><b>${t.l}</b><span class="muted small">${t.r} · ${t.duree}</span></div>
+   <p class="small" style="margin:0">${t.demarche}</p>
+   <div class="tsteps" role="list" aria-label="Étapes conseillées">${TABS.map(([k,l])=>{const st=t.etapes[k];return `<div class="s-${st}" role="listitem"><span class="st">${ST_L[st]}</span><b>${l}</b><span class="muted">${t.why[k]}</span></div>`;}).join('<i aria-hidden="true">→</i>')}</div>
+   <ul class="tlist"><li><b>Qui associer</b>${t.acteurs}</li><li><b>Questionnaires</b>${t.outils}</li><li><b>Restitution</b>${t.restitution}</li><li><b>Ton à adopter</b>${t.ton}</li></ul>
+  </div>`;
+}
 const TABS=[['contexte','Contexte'],['indicateurs','Indicateurs'],['remontees','Remontées'],['grille','Grille RPS-DU'],['avis','Avis des acteurs'],['barometre','Questionnaires'],['synthese','Synthèse']];
 const done={contexte:()=>!!S.ctx.entreprise,indicateurs:indFilled,remontees:()=>S.rem.length>0,grille:()=>Object.keys(S.grille).some(k=>grilleEq(k)),avis:()=>Object.values(S.avis).some(a=>a.f?.some(v=>v>=0)),barometre:()=>S.baro.length+S.copsoq.length>0,synthese:()=>false};
-function renderTabs(cur){$('#tabs').innerHTML=TABS.map(([k,l],i)=>`<a href="#${k}" class="${done[k]()?'done':''}" ${k===cur?'aria-current="page"':''}><span class="n">${i+1}</span>${l}</a>`).join('<span class="sep" aria-hidden="true"></span>');}
+function renderTabs(cur){const t=TA();$('#tabs').innerHTML=TABS.map(([k,l],i)=>{const x=t&&t.etapes[k]==='x';return `<a href="#${k}" class="${done[k]()?'done':''}${x?' skip':''}" ${k===cur?'aria-current="page"':''} ${x?`title="${ST_L.x} pour une ${t.l.toLowerCase()}"`:''}><span class="n">${i+1}</span>${l}${x?' <small>(facultatif)</small>':''}</a>`;}).join('<span class="sep" aria-hidden="true"></span>');}
 function route(){const h=(location.hash||'#contexte').slice(1);const cur=TABS.some(t=>t[0]===h)?h:'contexte';renderTabs(cur);({contexte:vContexte,indicateurs:vInd,remontees:vRem,grille:vGrille,avis:vAvis,barometre:vBaro,synthese:vSynth})[cur]();}
 window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0);});
 const demoBar=()=>(S.demo?`<div class="demo"><span><b>Données d'exemple fictives.</b> Explorez l'outil, puis démarrez votre propre évaluation.</span><span class="sp"></span><button class="btn sm" id="newEval">Démarrer une évaluation vierge</button></div>`
@@ -689,8 +774,10 @@ function vContexte(){
       <div class="secret"><b>Confidentialité.</b> L'infirmier·e est tenu·e au secret professionnel. Cet outil ne contient que des données collectives : aucun nom de salarié ne doit y figurer.</div>
     </div>
   </div>
+  ${profilTaille()}
   <div class="row"><span class="sp"></span><a class="btn" href="#indicateurs">Étape suivante : indicateurs</a></div>`;
-  app.querySelectorAll('[data-c]').forEach(el=>el.oninput=()=>{S.ctx[el.dataset.c]=el.value;save();});
+  app.querySelectorAll('[data-c]').forEach(el=>el.oninput=()=>{S.ctx[el.dataset.c]=el.value;save();
+    if(el.dataset.c==='effectif'){const old=$('#profil'); if(old) old.outerHTML=profilTaille(); renderTabs('contexte');}});
   app.querySelectorAll('[data-eq]').forEach(el=>el.oninput=()=>{S.ctx.equipes[+el.dataset.eq][el.dataset.p]=el.value;save();});
   app.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{S.ctx.equipes.splice(+b.dataset.del,1);save();vContexte();});
   bindGuide();
@@ -939,6 +1026,8 @@ function vBaro(){
   const part=n=>eff?`${Math.round(n/eff*100)} % de l'effectif`:'Renseignez l\'effectif à l\'étape 1';
   app.innerHTML=`${demoBar()}${intro('Étape 6','Questionnaires anonymes',"Deux questionnaires au choix, ou les deux : le baromètre PréventIA pour un repérage rapide, le COPSOQ pour une mesure reconnue. Chaque salarié répond seul : <b>par un lien ou un QR code</b> sur son téléphone ou son ordinateur (ci-dessous, recommandé), ou sur une tablette prêtée en mode kiosque. Aucune identité ni heure de réponse n'est enregistrée.",'<b>COPSOQ :</b> Copenhagen Psychosocial Questionnaire, version courte française validée (Dupret et al., <i>Santé Publique</i>, 2012). <b>Baromètre PréventIA :</b> repérage construit sur les 7 familles INRS (axes Gollac), non validé.')}
   ${!COPSOQ_OFFICIEL?`<div class="note"><b>COPSOQ, libellés à vérifier.</b> La structure (46 items, 24 échelles), les modalités de réponse et la cotation suivent la version validée. Les formulations sont des libellés de travail : remplacez-les par ceux de l'annexe 2 de l'article de validation avant d'utiliser les résultats.</div>`:''}
+  ${(()=>{const k=tailleK(),t=TA(); if(k==='tpe') return `<div class="alert"><div><b>${t.l} (${t.r}) : questionnaire déconseillé.</b> Avec si peu de répondants, chacun serait reconnaissable et aucun résultat ne s'afficherait sous ${SEUIL_ANONYMAT} réponses. Préférez un temps d'échange collectif et la grille RPS-DU remplie ensemble (étape 4).</div></div>`;
+    if(k==='pe') return `<div class="note"><b>${t.l} (${t.r}).</b> ${t.outils}</div>`; return t?`<div class="secret"><b>${t.l}.</b> ${t.outils}</div>`:'';})()}
   ${vDistance()}
   <p class="eyebrow" style="margin-top:4px">Sur place · tablette ou poste en mode kiosque</p>
   <div class="grid g2">
@@ -1188,11 +1277,61 @@ function synthData(){
   if(p1.length) cons.unshift(['p3',`Priorité 1 (action immédiate) : ${p1.map(c=>c.f.l.toLowerCase()).join(', ')}. Inscrire ces facteurs au DUERP avec une action, un responsable et une échéance.`]);
   return {rows,crit,eqs,g,cp,ec,nAvis,part,srcN,fiab,alerts,cons};
 }
+/* ---------- Synthèse « En bref » : ce qu'on retient, sur quoi s'appuyer, quoi faire, quand et avec qui ----------
+   Construite à partir des mêmes calculs que le détail (priorités P1 à P4, alertes, fiabilité) ; aucune règle nouvelle. */
+const DIT={
+ f1:{bad:'La charge, le rythme ou la complexité du travail pèsent sur les équipes.',ok:'La charge et le rythme de travail paraissent tenables.'},
+ f7:{bad:'Les horaires (amplitude, imprévus, travail de nuit ou le week-end) sont source de difficultés.',ok:'Les horaires ne ressortent pas comme une difficulté.'},
+ f2:{bad:'Le contact avec le public, la souffrance ou les tensions à contenir exposent émotionnellement.',ok:'Les exigences émotionnelles restent maîtrisées.'},
+ f3:{bad:'Les salariés manquent de marges de manœuvre pour organiser leur travail.',ok:'Les salariés disposent de marges de manœuvre.'},
+ f4:{bad:'Les relations de travail (soutien, reconnaissance, management, conflits) sont dégradées.',ok:'Les relations de travail sont un point d\'appui.'},
+ f5:{bad:'Des salariés ont le sentiment de mal faire leur travail ou d\'agir contre leurs valeurs.',ok:'Le travail garde du sens pour les salariés.'},
+ f6:{bad:'L\'avenir de l\'emploi ou les changements en cours inquiètent.',ok:'Pas d\'inquiétude marquée sur l\'avenir de l\'emploi.'}};
+const QUAND={1:'Dans le mois',2:'Dans les 6 mois',3:'Dans l\'année'};
+function brefData(D){
+  const t=TA(), ev=D.crit.filter(c=>c.P), prio=ev.filter(c=>c.P<=2).sort((a,b)=>a.P-b.P||b.C-a.C), p3=ev.filter(c=>c.P===3);
+  const appuis=D.rows.filter(r=>r.lv===0);
+  const grave=D.alerts.some(a=>/critique|grave/i.test(a));
+  let head;
+  if(!ev.length) head='Pas encore assez d\'éléments pour conclure : complétez au moins la grille RPS-DU ou les avis des acteurs.';
+  else if(grave) head='Une situation grave demande une réponse immédiate, avant le reste du plan d\'action.';
+  else if(prio.length) head=`${prio.length===1?'Un facteur demande':prio.length+' facteurs demandent'} une action : ${prio.map(c=>c.f.s.toLowerCase()).join(', ')}.`;
+  else if(p3.length) head='Pas d\'urgence. Quelques points à planifier dans l\'année.';
+  else head='Aucun facteur ne ressort au-delà d\'un niveau faible : maintenir la vigilance.';
+  const fiabMot=D.fiab>=70?['Évaluation solide','lv0']:D.fiab>=40?['À consolider','lv1']:['Fragile','lv2'];
+  // source à ajouter en priorité, en tenant compte de la taille
+  const manque=[['grille',!grilleGlobale(),'la grille RPS-DU en groupe de travail'],['avis',D.nAvis===0,'les avis des acteurs'],['barometre',D.g.masked&&D.cp.masked,'les questionnaires anonymes'],['remontees',!S.rem.length,'les remontées'],['indicateurs',!indFilled(),'quelques indicateurs']]
+    .filter(([k,m])=>m&&!(t&&t.etapes[k]==='x'));
+  const todo=[];
+  if(grave) todo.push(['Aujourd\'hui','Analyser la situation grave dans un temps dédié, avec le médecin du travail, et protéger les personnes concernées.']);
+  [1,2].forEach(p=>{const g=prio.filter(c=>c.P===p); if(g.length) todo.push([QUAND[p],`${g.map(c=>c.f.s).join(', ')} : pour chacun, une action, un responsable et une échéance, inscrits au DUERP.`]);});
+  if(!prio.length&&p3.length) todo.push([QUAND[3],`Planifier des actions sur : ${p3.map(c=>c.f.s.toLowerCase()).join(', ')}.`]);
+  if(ev.length) todo.push(['Ensuite',t?t.restitution:'Restituer au dirigeant, au CSE et aux salariés, puis inscrire les actions au DUERP.']);
+  if(manque.length) todo.push(['Avant de conclure',`Compléter ${manque.slice(0,2).map(m=>m[2]).join(' et ')}.`]);
+  todo.push(['Dans 12 mois','Réévaluer, et plus tôt en cas de changement important (réorganisation, événement grave).']);
+  return {t,head,prio:prio.length?prio:p3,appuis,fiabMot,manque,todo:todo.slice(0,5)};
+}
+function brefHTML(D){
+  const B=brefData(D);
+  return `<div class="card bref">
+   <div><p class="eyebrow">En bref</p><p class="head">${esc(B.head)}</p>
+    <p class="sub">${esc(S.ctx.entreprise||'Entreprise')}${B.t?` · ${B.t.l.toLowerCase()} (${B.t.r})`:''}${S.ctx.periode?' · '+esc(S.ctx.periode):''}</p></div>
+   <div class="cols">
+    <div class="col" style="--cc:var(--l2)"><h4>Ce qui ressort</h4>${B.prio.length?`<ul>${B.prio.slice(0,3).map(c=>`<li>${DIT[c.f.k].bad}<small>${c.f.l} · ${PRIO[c.P].l}</small></li>`).join('')}</ul>`:'<p class="small muted" style="margin:0">Rien de marquant à ce stade.</p>'}</div>
+    <div class="col" style="--cc:var(--l0)"><h4>Points d'appui</h4>${B.appuis.length?`<ul>${B.appuis.slice(0,3).map(r=>`<li>${DIT[r.f.k].ok}</li>`).join('')}</ul>`:'<p class="small muted" style="margin:0">Aucun facteur clairement favorable : à rechercher avec les équipes.</p>'}</div>
+    <div class="col" style="--cc:var(--teal)"><h4>À faire</h4><ol>${B.todo.map(([q,x])=>`<li><b>${q}</b> · ${esc(x)}</li>`).join('')}</ol></div>
+   </div>
+   <div class="fb"><span class="pill ${B.fiabMot[1]}">${B.fiabMot[0]}</span><span class="muted">Fiabilité ${Math.round(D.fiab)}/100 : ${D.srcN} source${D.srcN>1?'s':''} sur 5${B.manque.length?` · à ajouter : ${B.manque.map(m=>m[2]).join(', ')}`:''}</span></div>
+   ${B.t?`<p class="small" style="margin:0"><b>Pour la restitution :</b> ${B.t.ton}</p>`:''}
+  </div>
+  <div class="detail-h"><p class="eyebrow">Le détail</p><h3>Scores, sources et priorités</h3></div>`;
+}
 function vSynth(){
   const D=synthData(), {rows}=D;
   const hot=rows.filter(r=>r.lv!=null&&r.lv>=2).sort((a,b)=>b.score-a.score);
   const srcCell=(v)=>v==null?`<span class="lvn">–</span>`:`<span class="${LEVELS[levelOf(v)].c}">${Math.round(v)}</span>`;
   app.innerHTML=`${demoBar()}${intro('Étape 7','Synthèse et conséquences',"Le score d'exposition de chaque famille croise cinq sources : grille RPS-DU 30 %, questionnaires anonymes 30 % (baromètre et COPSOQ), avis des acteurs 20 %, remontées 10 %, indicateurs 10 %. Une source manquante est retirée du calcul. La criticité combine ensuite exposition, gravité et maîtrise pour hiérarchiser les actions du DUERP.",'<b>Statut :</b> aide à la décision établie par l\'infirmier·e en santé au travail. Elle ne remplace ni l\'évaluation des risques qui incombe à l\'employeur, ni l\'avis du médecin du travail.')}
+  ${brefHTML(D)}
   ${D.alerts.length?`<div class="alert"><div><b>Alertes</b><ul style="margin:.3rem 0 0;padding-left:1.1rem">${D.alerts.map(a=>`<li>${esc(a)}</li>`).join('')}</ul></div></div>`:''}
   <div class="grid g2">
     <div class="card">${radar(rows)}<p class="muted small" style="text-align:center">Score de risque de 0 à 100 · repères 25, 50, 70</p></div>
@@ -1309,11 +1448,15 @@ function tauxReport(){
 function report(D){
   const c=S.ctx, L=[];
   L.push(`ÉVALUATION DES RISQUES PSYCHOSOCIAUX — ${c.entreprise||'Entreprise'}`);
-  L.push(`Secteur : ${c.secteur||'–'}${c.naf?` (NAF ${c.naf})`:''} · Effectif : ${c.effectif||'–'} · Période : ${c.periode||'–'}`);
+  L.push(`Secteur : ${c.secteur||'–'}${c.naf?` (NAF ${c.naf})`:''} · Effectif : ${c.effectif||'–'}${TA()?` (${TA().l.toLowerCase()})`:''} · Période : ${c.periode||'–'}`);
   L.push(`Établie par l'infirmier·e en santé au travail, le ${new Date().toLocaleDateString('fr-FR')}.`,'');
   if(c.demande) L.push('ORIGINE DE LA DEMANDE',c.demande,'');
   if(c.pilotage) L.push('COMITÉ DE PILOTAGE',c.pilotage,'');
   L.push('SOURCES MOBILISÉES',`- Indicateurs : ${IND.filter(d=>indAlert(d.k)).length} en alerte sur ${IND.filter(d=>S.ind[d.k]?.n!==''&&S.ind[d.k]?.n!=null).length} renseignés`,...tauxReport(),`- Remontées : ${S.rem.length} consignées`,`- Avis : ${D.nAvis} acteurs`,`- Questionnaires anonymes : baromètre PréventIA ${S.baro.length} réponses, COPSOQ ${S.copsoq.length} réponses${D.part!=null?` (participation ${Math.round(D.part)} %)`:''}`,`- Indice de fiabilité : ${Math.round(D.fiab)}/100`,'');
+  {const B=brefData(D); L.push('EN BREF',B.head,'');
+   if(B.prio.length) L.push('Ce qui ressort',...B.prio.slice(0,3).map(c=>'- '+DIT[c.f.k].bad+' ('+PRIO[c.P].l+')'),'');
+   if(B.appuis.length) L.push('Points d\'appui',...B.appuis.slice(0,3).map(r=>'- '+DIT[r.f.k].ok),'');
+   L.push('À faire',...B.todo.map(([q,x])=>`- ${q} : ${x}`),'',`Fiabilité : ${B.fiabMot[0].toLowerCase()} (${Math.round(D.fiab)}/100).`,'');}
   if(D.alerts.length) L.push('ALERTES',...D.alerts.map(a=>'- '+a),'');
   L.push('RÉSULTATS PAR FAMILLE DE FACTEURS (INRS) — exposition 0-100, criticité, priorité');
   D.crit.forEach(c=>L.push(`- ${c.f.l} : ${c.score==null?'non évalué':`exposition ${Math.round(c.score)} (${LEVELS[c.lv].l.toLowerCase()}), gravité ${c.G}, maîtrise « ${MAIT_L[c.M].toLowerCase()} », criticité ${c.C} → ${PRIO[c.P].l}`}${c.grave?' — situation grave signalée':''}`));

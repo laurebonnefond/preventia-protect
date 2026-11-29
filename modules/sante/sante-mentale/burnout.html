@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Pré-dépistage burn-out — PréventIA Protect</title>
+<title>Repérage des manifestations d'épuisement professionnel — PréventIA Protect</title>
 <link rel="icon" href="../../../assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <style>
-/* PréventIA Protect · Santé · Pré-dépistage burn-out — charte du Diagnostic RPS (rps.html) :
+/* PréventIA Protect · Santé · Repérage des manifestations d'épuisement professionnel — charte du Diagnostic RPS (rps.html) :
    bandeau navy, frise collante des 6 dimensions, une couleur par dimension (--acc) sur ruban, fond de section et cases */
 :root{
   --navy:oklch(24% .06 258); --teal:oklch(52% .1 182); --teal-l:oklch(72% .13 182); --orange:oklch(70% .17 50);
@@ -32,7 +32,7 @@
   --d-ee:oklch(72% .12 182); --d-dp:oklch(72% .12 280); --d-ap:oklch(74% .13 145); --d-org:oklch(76% .13 70); --d-soc:oklch(72% .13 30); --d-sig:oklch(72% .12 245);
   --shadow:none; color-scheme:dark}}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:70px}
+html{scroll-padding-top:70px}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:14.5px;line-height:1.5}
 h1,h2,h3,h4{margin:0;line-height:1.2;text-wrap:balance}
@@ -110,7 +110,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 /* Boutons */
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0}
 .btn{border:0;border-radius:12px;padding:13px 20px;font-weight:700;background:var(--grad);color:#fff;font-size:15px;display:inline-flex;align-items:center;gap:8px;box-shadow:0 6px 16px -8px oklch(45% .1 200/.8);transition:transform .15s}
-.btn:hover{transform:translateY(-1px)}
+.btn:hover{filter:brightness(1.05)}
 .btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:none;font-weight:600;font-size:14px}
 .btn.ghost:hover{border-color:var(--l3);color:var(--l3)}
 .btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
@@ -136,15 +136,17 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .reco-block li{font-size:13px;color:var(--muted);line-height:1.65}
 .ai-box{background:var(--card-2);border-radius:10px;padding:14px;min-height:80px;font-size:14px;line-height:1.75;white-space:pre-wrap}
 .ai-box.loading{color:var(--teal);font-style:italic}
+.cadre{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:0 var(--r) var(--r) 0;padding:14px 18px;font-size:13.5px;display:grid;gap:6px;margin-top:14px}
+.cadre b{font-size:14px}
+.obs{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.obs li{background:var(--card-2);border-radius:10px;padding:10px 14px;font-size:14px}
+.obs li small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.sos-line{background:var(--l3-bg,#fdecec);border-radius:10px;padding:10px 14px;font-size:13.5px;margin-top:12px}
 .source-note{font-size:11.5px;color:var(--muted);line-height:1.7;margin-top:14px}
 footer{text-align:center;font-size:11.5px;color:var(--muted);padding:24px 16px 40px}
 footer a{color:var(--muted)}
 
 /* Apparition au défilement : la section monte en fondu, le ruban glisse, puis les questions arrivent l'une après l'autre */
-.gsec.rv{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
-.gsec.rv .ban{opacity:0;transform:translateX(-40px);transition:opacity .5s ease .15s,transform .6s cubic-bezier(.2,.7,.2,1) .15s}
-.gsec.rv .q{opacity:0;transform:translateY(14px);transition:opacity .45s ease,transform .5s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0) * 80ms + .25s)}
-.gsec.rv.in,.gsec.rv.in .ban,.gsec.rv.in .q{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media print{.pp-top,.tabs,.actions,#form-area,.intro,#ai-panel{display:none!important}#results{display:block!important}body{background:#fff}}
 </style>
@@ -154,19 +156,23 @@ footer a{color:var(--muted)}
 <header class="pp-top gut"><div class="in">
   <a class="back" href="index.html">← Santé mentale</a>
   <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 11v2M6 11v2"/></svg></div>
-  <div><small>PréventIA Protect · Santé</small><h1>Pré-dépistage burn-out</h1></div>
-  <span class="sp"></span><span class="pill">Outil de l'infirmier·e en santé au travail</span>
+  <div><small>PréventIA Protect · Santé</small><h1>Repérage de l'épuisement professionnel</h1></div>
+  <span class="sp"></span><span class="pill">Repérage · support d'entretien</span>
 </div></header>
 <nav class="tabs gut" aria-label="Dimensions"><div class="in" id="tabs"></div></nav>
 <div class="prog" aria-hidden="true"><i id="progress-bar"></i></div>
 
 <main class="gut"><div class="wrap">
   <div class="intro">
-    <div><p class="eyebrow">Repérage individuel · 22 questions · 5 minutes</p>
-      <h2>Évaluation du risque d'épuisement professionnel</h2>
-      <p class="muted">Pour chaque affirmation, choisissez la fréquence qui correspond à ce que vous vivez ces derniers mois. Six dimensions : les trois du modèle de Maslach, les facteurs organisationnels, le soutien social et les signaux d'alerte.</p>
+    <div><p class="eyebrow">22 questions · 5 minutes · rien n'est enregistré</p>
+      <h2>Repérage des manifestations d'épuisement professionnel</h2>
+      <p class="muted">Cet outil permet d'explorer les manifestations ressenties, les facteurs organisationnels et les ressources disponibles dans le contexte professionnel. Pour chaque affirmation, choisissez la fréquence qui correspond à ce que vous vivez ces derniers mois.</p>
+      <div class="cadre"><b>Ce que c'est, ce que ce n'est pas</b>
+        <span>Un outil de repérage et de support à l'entretien, et non un instrument diagnostique ou une échelle clinique validée.</span>
+        <span>Les résultats sont une synthèse descriptive de vos réponses. Ils ne permettent pas de conclure à un burn-out, d'évaluer une aptitude au travail ou de déterminer un niveau de risque clinique.</span>
+        <span>En cas de difficultés persistantes, un échange avec le médecin du travail ou un professionnel de santé est recommandé.</span></div>
       <p class="count"><span>Progression :</span><b id="progress-label">0 / 22</b><span id="progress-pct">0 %</span></p></div>
-    <div class="ref"><b>Références :</b> modèle MBI (Maslach, 1996) ; INRS ED 6140 ; HAS, syndrome d'épuisement professionnel (2017) ; modèles de Karasek et Siegrist. Repérage, pas un diagnostic.</div>
+    <div class="ref"><b>Questionnaire inspiré</b> du modèle de Maslach : ce n'est pas le MBI, instrument sous licence. Les 22 items et les 6 regroupements sont une construction PréventIA, non validée. Repères : INRS ED 6140 ; HAS, syndrome d'épuisement professionnel (2017) ; modèles de Karasek et Siegrist.</div>
   </div>
 
   <div id="form-area"></div>
@@ -174,38 +180,33 @@ footer a{color:var(--muted)}
   <div class="actions">
     <button class="btn" type="button" onclick="calculateBurnout()">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M8 17v-4M13 17V8M18 17v-7"/></svg>
-      Calculer le profil de risque</button>
+      Voir la synthèse de mes réponses</button>
     <button class="btn ghost" type="button" onclick="resetForm()">↺ Réinitialiser</button>
   </div>
 
   <section id="results" class="gsec" style="--acc:var(--teal)">
-    <div class="ban"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg><span>Résultats de l'évaluation</span></div>
-    <div class="score-hero">
-      <div><div class="muted small">Score global de risque</div><span class="score-big" id="score-global">—</span> <span>/100</span></div>
-      <div id="risk-badge-wrap"></div>
-    </div>
+    <div class="ban"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg><span>Synthèse descriptive de vos réponses</span></div>
+    <p class="muted small" style="margin:10px 0 14px">Pour chaque regroupement : la fréquence moyenne que vous avez indiquée, sur l'échelle des questions (0 = jamais, 6 = chaque jour). Ce n'est ni un score clinique ni un niveau de risque, et aucun seuil n'est appliqué.</p>
     <div class="grid-dim" id="dim-scores"></div>
-    <div class="panel"><h3>Profil de risque par dimension</h3><div style="position:relative;height:290px"><canvas id="radarChart"></canvas></div></div>
-    <div class="panel"><h3>Recommandations de prévention</h3><div id="recos"></div></div>
-    <div class="panel" id="ai-panel"><h3>Analyse IA personnalisée</h3>
-      <div class="ai-box" id="ai-box">Cliquez sur « Générer l'analyse IA » pour obtenir une interprétation personnalisée du profil de risque.</div>
-      <div class="actions" style="margin:12px 0 0"><button class="btn" id="ai-btn" type="button" onclick="generateAIAnalysis()">✨ Générer l'analyse IA</button></div>
-    </div>
-    <p class="source-note"><b>Références :</b> Maslach Burnout Inventory (MBI, 1996) · INRS, RPS et burn-out (ED 6140, 2015) · HAS, syndrome d'épuisement professionnel (2017) · modèles de Karasek et Siegrist.<br>
-      <b>Note :</b> outil à usage professionnel IPRP/IST. Il ne remplace pas une évaluation clinique. En cas de score élevé, orienter vers le médecin du travail.</p>
+    <div class="panel"><h3>Points de vigilance identifiés dans vos réponses</h3><ul class="obs" id="obs"></ul></div>
+    <div class="panel"><h3>Représentation de vos réponses</h3><p class="muted small" style="margin:0 0 8px">Fréquence moyenne par regroupement (0 à 6). Pour l'accomplissement, les items sont positifs : une valeur élevée est ici favorable.</p><div style="position:relative;height:290px"><canvas id="radarChart"></canvas></div></div>
+    <div class="panel"><h3>Pistes pour la suite</h3><div id="recos"></div>
+      <p class="sos-line"><b>Vous avez des idées suicidaires, ou vous pensez qu'une personne est en danger ?</b> Appelez le <b>3114</b> (gratuit, 24 h/24) ; en cas de danger immédiat, le <b>15</b> ou le <b>112</b>. <a href="reperer-agir.html#urgence">Conduite à tenir</a></p></div>
+    <p class="source-note"><b>Repères :</b> INRS, <i>Le syndrome d'épuisement professionnel ou burnout</i> (ED 6140) · HAS, <i>Repérage et prise en charge cliniques du syndrome d'épuisement professionnel</i> (2017) · modèles de Karasek et Siegrist.<br>
+      <b>Pas de rédaction par l'IA :</b> la synthèse ci-dessus est produite par des règles fixes, lisibles dans la <a href="methodologie.html#outils">page Méthode</a>. Une synthèse rédigée par IA ne sera proposée qu'après validation d'un jeu de tests.</p>
   </section>
 </div></main>
 
-<footer><a href="../../../index.html">PréventIA Protect</a> · Réponses traitées dans ce navigateur, rien n'est enregistré</footer>
+<footer><a href="../../../index.html">PréventIA Protect</a> · Réponses traitées dans ce navigateur : rien n'est enregistré ni envoyé · <a href="methodologie.html">Méthode et données</a></footer>
 
 <script>
 const DIMS_DEF = [
-  { key:'ee', label:'Épuisement émotionnel', short:'Épuisement émot.', tag:'Épuisement émotionnel', tagBg:'#E1F5EE', tagColor:'#085041', mbi:'Dimension 1 · MBI-EE' },
-  { key:'dp', label:'Dépersonnalisation', short:'Dépersonnalisation', tag:'Dépersonnalisation', tagBg:'#EEEDFE', tagColor:'#3C3489', mbi:'Dimension 2 · MBI-DP' },
-  { key:'ap', label:'Accomplissement personnel', short:'Accomplissement', tag:'Accomplissement personnel', tagBg:'#EAF3DE', tagColor:'#27500A', mbi:'Dimension 3 · MBI-AP (inversée)' },
+  { key:'ee', label:'Épuisement émotionnel', short:'Épuisement émot.', tag:'Épuisement émotionnel', tagBg:'#E1F5EE', tagColor:'#085041', mbi:'Dimension 1 · inspirée du modèle de Maslach' },
+  { key:'dp', label:'Dépersonnalisation', short:'Dépersonnalisation', tag:'Dépersonnalisation', tagBg:'#EEEDFE', tagColor:'#3C3489', mbi:'Dimension 2 · inspirée du modèle de Maslach' },
+  { key:'ap', label:'Accomplissement personnel', short:'Accomplissement', tag:'Accomplissement personnel', tagBg:'#EAF3DE', tagColor:'#27500A', mbi:'Dimension 3 · items positifs' },
   { key:'org', label:'Facteurs organisationnels', short:'Facteurs org.', tag:'Facteurs organisationnels', tagBg:'#FAEEDA', tagColor:'#633806', mbi:'Dimension 4 · Charge & autonomie (INRS RPS)' },
   { key:'soc', label:'Soutien social', short:'Soutien social', tag:'Soutien social', tagBg:'#FAECE7', tagColor:'#4A1B0C', mbi:'Dimension 5 · Isolement & reconnaissance' },
-  { key:'sig', label:'Signaux cliniques', short:'Signaux cliniques', tag:"Signaux d'alerte", tagBg:'#E6F1FB', tagColor:'#0C447C', mbi:'Dimension 6 · Manifestations cliniques (HAS 2017)' }
+  { key:'sig', label:'Manifestations ressenties', short:'Manifestations', tag:"Manifestations ressenties", tagBg:'#E6F1FB', tagColor:'#0C447C', mbi:'Dimension 6 · sommeil, fatigue, concentration' }
 ];
 
 const QUESTIONS = [
@@ -247,7 +248,6 @@ const accent=k=>getComputedStyle(document.documentElement).getPropertyValue('--d
 
 const answers = {};
 let lastScores = null;
-let lastGlobal = null;
 
 function buildForm() {
   let html='';
@@ -267,7 +267,6 @@ function buildForm() {
   });
   document.getElementById('form-area').innerHTML=html;
   renderTabs();
-  bindReveal();
 }
 
 /* Frise : une pastille par dimension, pleine quand toutes ses questions ont une réponse ; dimension visible en pilule colorée */
@@ -284,15 +283,6 @@ function trackCurrent(){
   if(k!==current){current=k;renderTabs();}
 }
 
-/* Apparition au défilement, sans section oubliée en cas de défilement rapide */
-function bindReveal(){
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  const secs=[...document.querySelectorAll('#form-area .gsec')];
-  secs.forEach(s=>s.classList.add('rv'));
-  const check=()=>secs.forEach(s=>{if(s.classList.contains('rv')&&!s.classList.contains('in')&&s.getBoundingClientRect().top<innerHeight*.9){
-    s.classList.add('in'); setTimeout(()=>s.classList.remove('rv','in'),1800);}});
-  addEventListener('scroll',()=>requestAnimationFrame(check),{passive:true}); requestAnimationFrame(check);
-}
 addEventListener('scroll',()=>requestAnimationFrame(trackCurrent),{passive:true});
 
 function selectAnswer(qid, val) {
@@ -309,102 +299,65 @@ function updateProgress() {
   document.getElementById('progress-bar').style.width=pct+'%';
 }
 
+/* Synthèse descriptive : moyenne des fréquences déclarées par regroupement (0 à 6), sans pondération, sans seuil ni niveau de risque.
+   Points de vigilance : on cite les réponses fréquentes (« une fois par semaine » ou plus, soit ≥ 4), et pour les items positifs les réponses rares (≤ 2).
+   Ces règles sont descriptives : elles disent ce que la personne a répondu, pas ce qu'elle a. */
+const FREQ=4, RARE=2;
+const moyenne=k=>{const qs=QUESTIONS.filter(q=>q.dim===k);return qs.reduce((a,q)=>a+answers[q.id],0)/qs.length;};
+const libelle=v=>ECHELLE[Math.round(v)].toLowerCase();
+const fr=v=>v.toLocaleString('fr-FR',{maximumFractionDigits:1});
 function calculateBurnout() {
   const missing=QUESTIONS.filter(q=>answers[q.id]===undefined);
   if(missing.length>0){
     alert(`Veuillez répondre à toutes les questions (${missing.length} réponse(s) manquante(s)).`);
-    document.getElementById('block-'+missing[0].id)?.scrollIntoView({behavior:'smooth',block:'center'});
+    document.getElementById('block-'+missing[0].id)?.scrollIntoView({block:'center'});
     return;
   }
-  const scores={};
-  DIMS_DEF.forEach(d=>{
-    let raw=0,maxRaw=0;
-    QUESTIONS.filter(q=>q.dim===d.key).forEach(q=>{const v=answers[q.id]; raw+=(q.inv?6-v:v)*q.w; maxRaw+=6*q.w;});
-    scores[d.key]=Math.round(raw/maxRaw*100);
-  });
-  const global=Math.round(Object.values(scores).reduce((a,b)=>a+b,0)/6);
-  lastScores=scores; lastGlobal=global;
-  document.getElementById('score-global').textContent=global;
-
-  let level,lv;
-  if(global<35){level='Risque faible';lv=0;} else if(global<55){level='Risque modéré';lv=1;} else if(global<70){level='Risque élevé';lv=2;} else {level='Risque très élevé';lv=3;}
-  document.getElementById('score-global').style.color=`var(--l${lv})`;
-  document.getElementById('risk-badge-wrap').innerHTML=`<span class="risk-badge" style="background:var(--l${lv}-bg);color:var(--l${lv});border:1.5px solid var(--l${lv})">${level}</span>`;
-
-  document.getElementById('dim-scores').innerHTML=DIMS_DEF.map(d=>{
-    const s=scores[d.key], l=s>=70?3:s>=55?2:s>=35?1:0;
-    return `<div class="dim-card d-${d.key}"><div class="l">${d.short}</div><div class="v">${s} <small>/100</small></div><div class="bar"><i style="width:${s}%;background:var(--l${l})"></i></div></div>`;
-  }).join('');
+  const m={}; DIMS_DEF.forEach(d=>m[d.key]=moyenne(d.key));
+  lastScores=m;
+  document.getElementById('dim-scores').innerHTML=DIMS_DEF.map(d=>`<div class="dim-card d-${d.key}"><div class="l">${d.short}</div><div class="v">${fr(m[d.key])} <small>/ 6</small></div><div class="bar"><i style="width:${m[d.key]/6*100}%;background:${accent(d.key)}"></i></div><div class="muted small">en moyenne : ${libelle(m[d.key])}</div></div>`).join('');
 
   if(window._rc)window._rc.destroy();
-  const t=accent('ee'), mut=getComputedStyle(document.body).color;
+  const t=accent('ee');
   window._rc=new Chart(document.getElementById('radarChart').getContext('2d'),{
     type:'radar',
-    data:{labels:DIMS_DEF.map(d=>d.short),datasets:[{label:'Profil de risque',data:DIMS_DEF.map(d=>scores[d.key]),
+    data:{labels:DIMS_DEF.map(d=>d.short),datasets:[{label:'Fréquence moyenne',data:DIMS_DEF.map(d=>+m[d.key].toFixed(2)),
       backgroundColor:'rgba(29,158,117,0.14)',borderColor:t,pointBackgroundColor:DIMS_DEF.map(d=>accent(d.key)),pointBorderColor:'#fff',pointRadius:6,borderWidth:2}]},
-    options:{responsive:true,maintainAspectRatio:false,
-      scales:{r:{min:0,max:100,ticks:{stepSize:25,font:{size:10},color:'#888',backdropColor:'transparent'},pointLabels:{font:{size:12,weight:'600'},color:DIMS_DEF.map(d=>accent(d.key))},grid:{color:'rgba(128,128,128,.25)'},angleLines:{color:'rgba(128,128,128,.25)'}}},
+    options:{responsive:true,maintainAspectRatio:false,animation:false,
+      scales:{r:{min:0,max:6,ticks:{stepSize:1,font:{size:10},color:'#888',backdropColor:'transparent'},pointLabels:{font:{size:innerWidth<520?9.5:12,weight:'600'},color:DIMS_DEF.map(d=>accent(d.key)),callback:l=>innerWidth<520?l.replace('Épuisement émot.','Épuis.').replace('Dépersonnalisation','Distance').replace('Accomplissement','Accompl.').replace('Facteurs org.','Organis.').replace('Soutien social','Soutien').replace('Manifestations','Manif.'):l},grid:{color:'rgba(128,128,128,.25)'},angleLines:{color:'rgba(128,128,128,.25)'}}},
       plugins:{legend:{display:false}}}
   });
-
-  document.getElementById('recos').innerHTML=buildRecos(scores,global);
-  document.getElementById('ai-box').textContent='Cliquez sur « Générer l\'analyse IA » pour obtenir une interprétation personnalisée du profil.';
-  document.getElementById('ai-btn').disabled=false;
-  const r=document.getElementById('results'); r.style.display='block'; r.scrollIntoView({behavior:'smooth',block:'start'});
+  document.getElementById('obs').innerHTML=buildObs();
+  document.getElementById('recos').innerHTML=buildRecos();
+  const r=document.getElementById('results'); r.style.display='block'; r.scrollIntoView({block:'start'});
 }
 
-function buildRecos(scores, global) {
-  const items = [];
-  if (scores.ee >= 55) items.push({t:'Épuisement émotionnel — action prioritaire',bc:'#FCEBEB',tc:'#791F1F',pts:["Réduire la charge de travail immédiatement (concertation manager).","Envisager un aménagement temporaire du poste ou des horaires.","Orienter vers le médecin du travail pour évaluation clinique.","Proposer des séances de soutien psychologique (psychologue du travail, PSSM)."]});
-  else if (scores.ee >= 35) items.push({t:'Épuisement émotionnel — surveillance renforcée',bc:'#FAEEDA',tc:'#854F0B',pts:["Sensibiliser le salarié à l'importance des temps de récupération.","Vérifier l'adéquation charge/ressources lors du prochain entretien.","Proposer des actions de gestion du stress (sophrologie, cohérence cardiaque)."]});
-  if (scores.dp >= 55) items.push({t:'Dépersonnalisation — risque de décrochage relationnel',bc:'#FCEBEB',tc:'#791F1F',pts:["Évaluer l'impact sur la qualité des soins ou des relations professionnelles.","Proposer une supervision clinique ou un groupe de pairs.","Envisager un accompagnement par un médecin psychiatre si besoin."]});
-  else if (scores.dp >= 35) items.push({t:'Dépersonnalisation — vigilance',bc:'#FAEEDA',tc:'#854F0B',pts:["Favoriser les échanges en équipe autour des difficultés relationnelles.","Former à la gestion des émotions et à l'empathie professionnelle."]});
-  if (scores.ap >= 55) items.push({t:"Perte d'accomplissement — désinvestissement professionnel",bc:'#FAECE7',tc:'#712B13',pts:["Identifier avec le salarié ce qui donnait du sens à son travail.","Proposer de nouveaux projets ou responsabilités valorisantes.","Envisager un bilan de compétences ou de carrière.","Consulter le médecin du travail pour un maintien dans l'emploi adapté."]});
-  if (scores.org >= 55) items.push({t:'Facteurs organisationnels — restructuration nécessaire',bc:'#FCEBEB',tc:'#791F1F',pts:["Évaluation formelle du DUERP sur les RPS.","Révision des procédures, des responsabilités et des délais.","Réunion de service avec l'encadrement pour redistribuer les tâches.","Référencer les résultats au référent RPS de l'établissement."]});
-  else if (scores.org >= 35) items.push({t:'Facteurs organisationnels — à améliorer',bc:'#FAEEDA',tc:'#854F0B',pts:["Clarifier les rôles et les priorités avec le manager.","Renforcer l'autonomie dans les marges de manœuvre quotidiennes.","Sensibiliser l'encadrement au management bienveillant."]});
-  if (scores.soc >= 55) items.push({t:'Soutien social insuffisant — isolement professionnel',bc:'#FCEBEB',tc:'#791F1F',pts:["Réunions d'équipe régulières avec espace d'expression sécurisé.","Mise en place d'un binôme ou d'un référent de proximité.","Médiation professionnelle si tensions interpersonnelles avérées."]});
-  else if (scores.soc >= 35) items.push({t:'Soutien social à renforcer',bc:'#FAEEDA',tc:'#854F0B',pts:["Favoriser les rituels d'équipe (cohésion, espaces informels).","Renforcer la culture de la reconnaissance managériale."]});
-  if (scores.sig >= 55) items.push({t:'Signaux cliniques — orientation médicale urgente',bc:'#FCEBEB',tc:'#791F1F',pts:["Consultation en urgence avec le médecin du travail.","Évaluer la nécessité d'un arrêt de travail de courte durée.","Coordonner avec le médecin traitant pour prise en charge globale.","Ne pas minimiser les symptômes somatiques — risques cardiovasculaires associés."]});
-  if (global < 35) items.push({t:'Score global faible — maintien de la prévention primaire',bc:'#E1F5EE',tc:'#085041',pts:["Maintenir une évaluation annuelle des RPS dans le cadre du DUERP.","Promouvoir les facteurs protecteurs : autonomie, reconnaissance, soutien.","Continuer à sensibiliser aux signaux précoces de surmenage."]});
-  if (items.length === 0) items.push({t:'Surveillance de routine recommandée',bc:'#E1F5EE',tc:'#085041',pts:["Proposer un suivi semestriel avec cet outil.","Renforcer les ressources protectrices identifiées.","Intégrer les résultats dans la fiche de prévention de l'établissement."]});
-  return items.map(r =>
-    `<div class="reco-block" style="border-left-color:${r.tc}">
-      <h4 style="color:${r.tc}">${r.t}</h4>
-      <ul>${r.pts.map(p=>`<li>${p}</li>`).join('')}</ul>
-    </div>`
-  ).join('');
+/* Une phrase par regroupement où au moins 2 réponses sont fréquentes (ou rares pour les items positifs) */
+const PHRASES={
+  ee:'Plusieurs réponses évoquent une fatigue émotionnelle et des difficultés de récupération.',
+  dp:'Plusieurs réponses évoquent une prise de distance avec les personnes rencontrées dans le travail.',
+  ap:'Plusieurs réponses évoquent un sentiment d\'efficacité ou de sens au travail moins souvent présent.',
+  org:'Certaines réponses font ressortir des difficultés liées à l\'organisation du travail : charge, autonomie, exigences contradictoires.',
+  soc:'Certaines réponses font ressortir un soutien ou une reconnaissance perçus comme insuffisants.',
+  sig:'Plusieurs réponses évoquent des manifestations ressenties : sommeil, fatigue, concentration.'};
+function buildObs(){
+  const out=[];
+  DIMS_DEF.forEach(d=>{
+    const qs=QUESTIONS.filter(q=>q.dim===d.key&&(q.inv?answers[q.id]<=RARE:answers[q.id]>=FREQ));
+    if(qs.length>=2) out.push(`<li>${PHRASES[d.key]}<small>${qs.length} réponse${qs.length>1?'s':''} sur ${QUESTIONS.filter(q=>q.dim===d.key).length} : ${qs.map(q=>q.id.toUpperCase()).join(', ')}</small></li>`);
+  });
+  if(answers.q22>=FREQ) out.push(`<li>Vous indiquez souvent avoir envie de quitter votre poste à cause de la souffrance au travail. C'est un élément à aborder avec le médecin ou l'infirmier·e du travail.<small>Q22</small></li>`);
+  return out.length?out.join('') : '<li>Aucun regroupement ne réunit plusieurs réponses fréquentes. Si quelque chose vous préoccupe malgré tout, vous pouvez en parler au service de santé au travail.</li>';
 }
 
-async function generateAIAnalysis() {
-  if (!lastScores || lastGlobal === null) return;
-  const box = document.getElementById('ai-box');
-  const btn = document.getElementById('ai-btn');
-  box.className = 'ai-box loading';
-  box.textContent = '⟳ Génération de l\'analyse en cours…';
-  btn.disabled = true;
-
-  const scoresText = DIMS_DEF.map(d => `${d.label}: ${lastScores[d.key]}/100`).join(', ');
-  const riskLevel = lastGlobal < 35 ? 'Risque faible' : lastGlobal < 55 ? 'Risque modéré' : lastGlobal < 70 ? 'Risque élevé' : 'Risque très élevé';
-
-  try {
-    const response = await window.claude.complete({
-      messages: [{
-        role: 'user',
-        content: `Voici les résultats d'une évaluation burn-out MBI (Maslach) complète :
-Score global: ${lastGlobal}/100 — ${riskLevel}
-Détail par dimension: ${scoresText}
-
-En tant qu'expert IPRP en prévention des RPS, rédigez une analyse personnalisée de ce profil en 3-4 paragraphes. Identifiez les dimensions critiques, expliquez les interactions entre facteurs de risque, et proposez des priorités d'action concrètes adaptées à ce profil spécifique. Citez les références réglementaires pertinentes (HAS, INRS, Code du travail). Répondez en français, de façon professionnelle mais accessible.`
-      }],
-      system: `Tu es un expert IPRP (Intervenant en Prévention des Risques Professionnels) spécialisé en risques psychosociaux. Tu fournis des analyses professionnelles, précises et bienveillantes basées sur les recommandations HAS 2017, les méthodes INRS et le Code du travail français.`
-    });
-    box.className = 'ai-box';
-    box.textContent = response;
-  } catch (e) {
-    box.className = 'ai-box';
-    box.textContent = 'Une erreur est survenue lors de la génération de l\'analyse. Vérifiez votre connexion et réessayez.';
-    btn.disabled = false;
-  }
+/* Pistes : toujours orientées vers le travail et vers un professionnel ; jamais d'arrêt, d'aptitude ni de traitement */
+function buildRecos(){
+  const m=lastScores, items=[];
+  items.push({t:'En parler avec un professionnel',pts:['Ces éléments peuvent constituer des points de vigilance à discuter avec le médecin du travail ou l\'infirmier·e en santé au travail.','Vous pouvez demander une visite à tout moment, sans passer par l\'employeur (Code du travail, art. R4624-34).','Vous pouvez imprimer cette synthèse pour préparer l\'échange : elle vous appartient.']});
+  if(m.org>=3||m.soc>=3) items.push({t:'Regarder du côté du travail',pts:['Il peut être utile de rechercher les facteurs professionnels susceptibles d\'être modifiés : charge, horaires, priorités, marges de manœuvre, soutien.','Dans l\'entreprise, ces facteurs relèvent de l\'évaluation des risques psychosociaux du DUERP, menée collectivement.']});
+  items.push({t:'Prendre soin de sa récupération',pts:['Des exercices de respiration ou de relaxation peuvent aider sur le moment ; ils ne remplacent pas une action sur les causes.']});
+  return items.map(r=>`<div class="reco-block" style="border-left-color:var(--teal)"><h4>${r.t}</h4><ul>${r.pts.map(p=>`<li>${p}</li>`).join('')}</ul></div>`).join('')
+    +'<div class="actions" style="margin:12px 0 0"><button class="btn ghost" type="button" onclick="window.print()">🖨 Imprimer ma synthèse</button><a class="btn ghost" href="detente.html">Respirer</a></div>';
 }
 
 function resetForm() {
@@ -412,9 +365,9 @@ function resetForm() {
   document.querySelectorAll('.lk button').forEach(b=>b.setAttribute('aria-pressed','false'));
   document.querySelectorAll('.q').forEach(b=>b.classList.remove('answered'));
   document.getElementById('results').style.display='none';
-  lastScores=null; lastGlobal=null;
+  lastScores=null;
   updateProgress(); renderTabs();
-  window.scrollTo({top:0,behavior:'smooth'});
+  window.scrollTo({top:0});
 }
 
 buildForm();

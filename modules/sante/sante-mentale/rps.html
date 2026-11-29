@@ -201,7 +201,7 @@ details.acteur summary::-webkit-details-marker{display:none}
 .ex svg{width:28px;height:28px;color:var(--acc);flex:none}
 .guide > summary h3{font-family:var(--f-display);font-weight:400;font-size:1.25rem}
 .flow{display:flex;align-items:stretch;gap:0;overflow-x:auto;padding:6px 8px 12px;margin:0 -8px}
-.flow .st{flex:1 1 0;min-width:118px;background:var(--card);border:1px solid var(--line);box-shadow:0 1px 2px rgb(15 30 60/.06),0 4px 12px -4px rgb(15 30 60/.14);border-radius:12px;transition:border-color .2s,box-shadow .2s;padding:10px 12px;display:flex;flex-direction:column;gap:4px;font-size:12.5px}
+.flow .st{flex:1 1 0;min-width:118px;background:var(--card);border:1px solid var(--line);box-shadow:0 1px 2px rgb(15 30 60/.06),0 4px 12px -4px rgb(15 30 60/.14);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;font-size:12.5px}
 .flow .st b.t{font-size:14px}
 .flow .st > .tag{margin-top:auto}
 .flow .st .n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--acc);color:var(--on-accent);font-size:12.5px;font-weight:700;flex:none}
@@ -209,18 +209,6 @@ details.acteur summary::-webkit-details-marker{display:none}
 .flow .ar{flex:none;align-self:center;color:var(--muted);font-size:18px;padding:0 4px}
 .flow .tag{display:inline-block;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;border-radius:99px;padding:3px 10px;background:var(--card);border:1px solid var(--line);box-shadow:0 1px 2px rgb(15 30 60/.06);width:max-content}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
-/* Animation du guide : apparition progressive des cases, case en cours surlignée, commentaire sous le schéma */
-.flow.play > *{opacity:0;transform:translateX(-10px);transition:opacity .25s ease,transform .25s ease,border-color .2s,box-shadow .2s}
-.flow.play > .on{opacity:1;transform:none}
-.flow .st.cur{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc),0 6px 16px -6px rgb(15 30 60/.25)}
-.narr{min-height:2.6em;font-size:13px;background:var(--card-2);border-radius:10px;padding:8px 12px}
-.narr:empty{display:none}
-/* Apparition au défilement (façon Elementor « fadeInUp ») : la section monte en fondu, le ruban glisse depuis la gauche,
-   puis les cases arrivent l'une après l'autre (--i = rang de la case). Classes retirées après coup pour ne pas gêner la lecture animée. */
-.gsec.rv{opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
-.gsec.rv .ban{opacity:0;transform:translateX(-40px);transition:opacity .5s ease .15s,transform .6s cubic-bezier(.2,.7,.2,1) .15s}
-.gsec.rv .flow > .st{opacity:0;transform:translateY(16px) scale(.97);transition:opacity .45s ease,transform .5s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0) * 80ms + .3s)}
-.gsec.rv.in,.gsec.rv.in .ban,.gsec.rv.in .flow > .st{opacity:1;transform:none}
 .kiosk{position:fixed;inset:0;z-index:100;background:var(--bg);overflow:auto;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 .kiosk .in{max-width:640px;margin:0 auto;padding-block:20px 40px;display:flex;flex-direction:column;gap:18px;min-height:100%}
 .kq{font-family:var(--f-display);font-size:1.6rem;line-height:1.25}
@@ -344,7 +332,7 @@ const INDIV=[
  {k:'conso',l:'Consommations à risque déclarées (alcool, médicaments, autres)',f:['f1','f2']},
  {k:'idees',l:'Idées suicidaires repérées',crit:1},
  {k:'orient',l:'Orientations vers le médecin du travail ou un psychologue'},
- {k:'burnout_n',l:'Pré-dépistages burn-out réalisés',base:1},
+ {k:'burnout_n',l:'Repérages de l\'épuisement professionnel réalisés',base:1},
  {k:'burnout_haut',l:'… dont risque élevé',sur:'burnout_n',f:['f1','f2','f3']}
 ];
 
@@ -626,8 +614,6 @@ function guideDemarche(){
   let gk=0; const sec=(i,titre,sous,body)=>`<section class="gsec g${++gk}"><div class="ban">${ic(i,'')}<span>${titre}${sous?` <small>${sous}</small>`:''}</span></div>${body}</section>`;
   return `<details class="card acteur guide" id="guide" ${S.ctx.entreprise&&!S.demo?'':'open'}>
   <summary><h3>Comment se déroule l'évaluation ?</h3><span class="muted small">Qui fait quoi · où vont les données · comment le score est calculé</span></summary>
-  <div class="row" style="flex-wrap:wrap;gap:8px;margin-top:12px"><button class="btn sm" id="gPlay" type="button">▶ Voir en animation</button><span class="muted small">Les cases s'affichent une à une, avec un commentaire : pratique pour présenter la démarche au comité de pilotage.</span></div>
-  <p class="narr" id="gNarr" aria-live="polite"></p>
 
   ${sec('gear','1 · Déroulement et qui fait quoi','',flow([
     box(1,'Contexte','IST + comité de pilotage','Direction, CSE, RH : cadrage, équipes, information des salariés',['users','réunion'],'users'),
@@ -660,41 +646,8 @@ function guideDemarche(){
   </details>`;
 }
 
-/* Lecture animée : révèle les cases des 3 schémas dans l'ordre (≈ 1,2 s par case), commentaire tiré du texte de la case.
-   Un nouveau clic arrête et réaffiche tout. Sans animation si l'utilisateur a réduit les mouvements. */
-let gTimer=null;
-function bindGuide(){
-  const btn=$('#gPlay'); if(!btn) return;
-  const secs=[...document.querySelectorAll('#guide .gsec')];
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
-    /* Révèle toute section entrée à l'écran OU déjà dépassée (défilement rapide, saut d'ancre) : aucune ne reste invisible */
-    const show=sc=>{if(!sc.classList.contains('rv')||sc.classList.contains('in'))return; sc.classList.add('in'); setTimeout(()=>sc.classList.remove('rv','in'),1600);};
-    const check=()=>{secs.forEach(sc=>{if(sc.getClientRects().length&&sc.getBoundingClientRect().top<innerHeight*.88)show(sc);}); if(!secs.some(sc=>sc.classList.contains('rv')&&!sc.classList.contains('in')))removeEventListener('scroll',onScroll);};
-    let raf=0; const onScroll=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;check();});};
-    secs.forEach(sc=>{sc.querySelectorAll('.flow > .st').forEach((st,i)=>st.style.setProperty('--i',i)); sc.classList.add('rv');});
-    addEventListener('scroll',onScroll,{passive:true}); $('#guide').addEventListener('toggle',check); requestAnimationFrame(check);
-  }
-  const flows=[...document.querySelectorAll('#guide .flow')], narr=$('#gNarr');
-  const stop=()=>{clearTimeout(gTimer);gTimer=null;flows.forEach(f=>{f.classList.remove('play');f.querySelectorAll('.on,.cur').forEach(e=>e.classList.remove('on','cur'));});narr.textContent='';btn.textContent='▶ Voir en animation';};
-  btn.onclick=()=>{
-    if(gTimer){stop();return;}
-    secs.forEach(sc=>sc.classList.remove('rv','in'));
-    const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const seq=[]; flows.forEach((f,fi)=>{const titre=f.parentElement.querySelector('.ban')?.textContent||''; [...f.children].forEach(el=>seq.push({f,el,titre}));});
-    flows.forEach(f=>f.classList.add('play')); btn.textContent='■ Arrêter'; let i=0;
-    const step=()=>{
-      if(!document.body.contains(btn)){clearTimeout(gTimer);gTimer=null;return;}
-      if(i>=seq.length){gTimer=null;btn.textContent='↻ Rejouer';document.querySelectorAll('#guide .cur').forEach(e=>e.classList.remove('cur'));narr.textContent='Fin. Le détail reste affiché ci-dessus.';return;}
-      const {f,el,titre}=seq[i++]; document.querySelectorAll('#guide .cur').forEach(e=>e.classList.remove('cur')); el.classList.add('on');
-      if(el.classList.contains('st')){el.classList.add('cur');
-        const t=[...el.querySelectorAll('b.t,.qui,.muted')].map(x=>x.textContent.trim()).filter(Boolean);
-        narr.innerHTML=`<b>${esc(titre)}</b> — <b>${esc(t[0]||'')}</b> · ${esc(t[1]||'')} : ${esc(t.slice(2).join(' '))}`;
-        if(!reduce) el.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'});}
-      gTimer=setTimeout(step,el.classList.contains('st')?(reduce?2000:1200):120);
-    };
-    step();
-  };
-}
+/* Guide de la démarche : affichage statique, sans animation (ni lecture animée, ni apparition au défilement). */
+function bindGuide(){}
 
 /* ---------- 1. Contexte ---------- */
 function vContexte(){

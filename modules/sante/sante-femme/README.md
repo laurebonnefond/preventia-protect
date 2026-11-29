@@ -14,6 +14,7 @@ Ce module rassemble six outils de prévention, des étapes de vie des femmes au 
 | **Postes à aménager en priorité** | `analyse-postes.html` | Infirmier·e, médecin du travail, RH, CSE | Croise les résultats des enquêtes et les postes pour cibler les aménagements |
 | Enquête anonyme | `enquete.html` · `enquetes.js` | Salariées (réponse) | Page de réponse commune aux enquêtes par lien ou QR code |
 | **Dossier de présentation** | `presentation.html` | Direction du SPSTI, financeurs | Document généré à partir du module (nombre d'outils, de fiches, de symptômes à jour), modifiable, imprimable en PDF |
+| **Projet pilote** | `projet-pilote.html` · `illustrations/` | Jury Station [e]-Santé, direction, partenaires | Enjeux sourcés, correspondance avec les rapports Sénat 2023, Rist 2025 et le PST 2026-2030, gouvernance, données, protocole d'évaluation, feuille de route. Illustrations vectorielles animées (`illustrations/*.svg`) |
 
 ---
 

@@ -202,12 +202,19 @@ details.acteur summary::-webkit-details-marker{display:none}
 .guide > summary h3{font-family:var(--f-display);font-weight:400;font-size:1.25rem}
 .flow{display:flex;align-items:stretch;gap:0;overflow-x:auto;padding:6px 8px 12px;margin:0 -8px}
 .flow .st{flex:1 1 0;min-width:118px;background:var(--card);border:1px solid var(--line);box-shadow:0 1px 2px rgb(15 30 60/.06),0 4px 12px -4px rgb(15 30 60/.14);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;font-size:12.5px}
-.flow .st b.t{font-size:14px}
+.flow .st b.t{font-size:13.5px;letter-spacing:-.01em;overflow-wrap:normal;word-break:keep-all}
 .flow .st > .tag{margin-top:auto}
 .flow .st .n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--acc);color:var(--on-accent);font-size:12.5px;font-weight:700;flex:none}
 .flow .st .qui{color:var(--acc);font-weight:700}
 .flow .ar{flex:none;align-self:center;color:var(--muted);font-size:18px;padding:0 4px}
-.flow .tag{display:inline-block;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;border-radius:99px;padding:3px 10px;background:var(--card);border:1px solid var(--line);box-shadow:0 1px 2px rgb(15 30 60/.06);width:max-content}
+.flow .st{overflow-wrap:break-word}
+.flow .st > .tag{max-width:100%;white-space:normal;line-height:1.3;text-align:left}
+.flow a.st{color:inherit;text-decoration:none;cursor:pointer;transition:transform .2s cubic-bezier(.2,.7,.2,1),box-shadow .2s}
+.flow a.st:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgb(15 30 60/.08),0 12px 24px -10px rgb(15 30 60/.28)}
+.flow a.st:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.flow .st .open{margin-left:auto;color:var(--acc);font-weight:700;opacity:.55;transition:transform .2s,opacity .2s}
+.flow a.st:hover .open{opacity:1;transform:translateX(3px)}
+.flow .tag{display:inline-block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.02em;border-radius:99px;padding:3px 8px;background:var(--card);border:1px solid var(--line);box-shadow:0 1px 2px rgb(15 30 60/.06);width:max-content}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
 /* Apparition au défilement, rapide : la section monte en fondu, le ruban glisse, puis les cases arrivent l'une après l'autre (--i = rang).
    Pas de lecture animée. Désactivé si l'utilisateur a réduit les mouvements. */
@@ -700,7 +707,9 @@ function guideDemarche(){
     key:'<circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.3-9.3M17 6l3 3M14 9l2 2"/>',save:'<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/>',
     arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>'};
   const ic=(k,c='ico')=>`<svg class="${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[k]}</svg>`;
-  const box=(n,t,qui,how,tag,ico)=>`<div class="st"><div class="hd">${n?`<span class="n">${n}</span>`:''}${ico?ic(ico):''}</div><b class="t">${t}</b><span class="qui">${qui}</span><span class="muted">${how}</span>${tag?`<span class="tag">${ic(tag[0],'')}${tag[1]}</span>`:''}</div>`;
+  /* Les cases numérotées 1 à 7 sont des liens vers l'étape correspondante (la 6 mène au lien et au QR code salariés) */
+  const box=(n,t,qui,how,tag,ico)=>{const k=typeof n==='number'?TABS[n-1]?.[0]:null, el=k?'a':'div';
+    return `<${el} class="st${k?' go':''}"${k?` href="#${k}" data-go="${k}" title="Ouvrir l'étape ${n} · ${t}"`:''}><div class="hd">${n?`<span class="n">${n}</span>`:''}${ico?ic(ico):''}${k?'<span class="open" aria-hidden="true">→</span>':''}</div><b class="t">${t}</b><span class="qui">${qui}</span><span class="muted">${how}</span>${tag?`<span class="tag">${ic(tag[0],'')}${tag[1]}</span>`:''}</${el}>`;};
   const flow=a=>`<div class="flow">${a.join('<span class="ar" aria-hidden="true">→</span>')}</div>`;
   let gk=0; const sec=(i,titre,sous,body)=>`<section class="gsec g${++gk}"><div class="ban">${ic(i,'')}<span>${titre}${sous?` <small>${sous}</small>`:''}</span></div>${body}</section>`;
   return `<details class="card acteur guide" id="guide" ${S.ctx.entreprise&&!S.demo?'':'open'}>
@@ -712,7 +721,7 @@ function guideDemarche(){
     box(3,'Remontées','IST','Faits rapportés en entretien, par le CSE, les managers, le référent. Sans nom',['pen','saisie IST'],'mega'),
     box(4,'Grille RPS-DU','Groupe de travail par équipe','Salariés et encadrant, animé par l\'IST : réponse délibérée',['users','réunion'],'grid'),
     box(5,'Avis des acteurs','Direction, RH, CSE, MdT…','Chacun cote les 7 familles ; l\'IST reporte',['pen','saisie IST'],'chat'),
-    box(6,'Questionnaires','Chaque salarié, seul','Baromètre (4 min) ou COPSOQ (10 min), anonymes',['link','lien / QR code'],'clip'),
+    box(6,'Questionnaires','Chaque salarié, seul','Baromètre (4 min) ou COPSOQ (10 min), anonymes',['link','lien · QR code'],'clip'),
     box(7,'Synthèse','L\'outil calcule, l\'IST interprète','Avec le MdT, restitution au COPIL et au CSE',['arrow','DUERP'],'report')])
   +`<div class="legend"><span>${ic('users','')}temps collectif</span><span>${ic('pen','')}l'IST saisit dans l'outil</span><span>${ic('link','')}la personne répond elle-même via un lien, sans compte</span></div>`)}
 
@@ -740,6 +749,7 @@ function guideDemarche(){
 /* Guide de la démarche : apparition rapide des sections au défilement. Pas de lecture animée (retirée le 29/11/2026).
    Toute section entrée à l'écran ou déjà dépassée est révélée : aucune ne reste invisible. */
 function bindGuide(){
+  document.querySelectorAll('#guide a.st[data-go]').forEach(a=>a.onclick=e=>{if(a.dataset.go==='barometre'){goDist=1;} });
   const g=$('#guide'); if(!g||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const secs=[...g.querySelectorAll('.gsec')];
   const show=sc=>{if(!sc.classList.contains('rv')||sc.classList.contains('in'))return; sc.classList.add('in'); setTimeout(()=>sc.classList.remove('rv','in'),900);};
@@ -770,7 +780,7 @@ function vContexte(){
       <div class="grid" id="eqs">${c.equipes.map((e,i)=>`<div class="row"><input class="i" style="flex:2" data-eq="${i}" data-p="n" value="${esc(e.n)}" aria-label="Nom de l'équipe ${i+1}"><input class="i num" style="flex:1;max-width:110px" type="number" min="0" data-eq="${i}" data-p="eff" value="${esc(e.eff)}" placeholder="Effectif" aria-label="Effectif"><button class="btn ghost sm" data-del="${i}" aria-label="Supprimer">✕</button></div>`).join('')}</div>
       <button class="btn ghost sm" id="addEq" style="justify-self:start">+ Ajouter une équipe</button>
       <div class="note"><b>Questionnaires salariés.</b> Le lien à envoyer (et son QR code) se crée à l'étape 6. Les équipes saisies ici sont celles que les salariés choisiront : finalisez-les avant de créer le lien.
-        <div style="margin-top:8px"><button class="btn sm" id="goDist">Créer le lien salariés →</button></div></div>
+        <div style="margin-top:8px"><button class="btn sm" id="goDist">Créer le lien et le QR code salariés →</button></div></div>
       <div class="secret"><b>Confidentialité.</b> L'infirmier·e est tenu·e au secret professionnel. Cet outil ne contient que des données collectives : aucun nom de salarié ne doit y figurer.</div>
     </div>
   </div>
@@ -1070,7 +1080,9 @@ function vDistance(){
   const cs=S.camps;
   return `<div class="card grid" id="dist" style="scroll-margin-top:110px"><div><p class="eyebrow">À distance · sans compte</p><h3>Envoyer un lien aux salariés</h3>
     <p class="muted small">Chaque salarié répond seul, sur son téléphone ou son ordinateur, en ouvrant un lien ou en flashant un QR code. Les réponses sont déposées anonymement (serveur Supabase en Union européenne) : ni nom, ni e-mail, ni heure. Vous les importez ici avec un code secret, à partir de ${SEUIL_ANONYMAT} réponses ; par équipe, le seuil de ${SEUIL_ANONYMAT} reste appliqué à l'affichage.</p></div>
-    ${S.demo?`<div class="note">Vous êtes sur les données d'exemple. Démarrez une évaluation vierge (bandeau en haut) et renseignez les équipes à l'étape 1 pour créer un vrai lien.</div>`:`
+    ${S.demo?`<div class="note" style="display:grid;gap:8px"><div><b>Le lien et le QR code se créent sur une vraie évaluation.</b> Vous êtes sur les données d'exemple : ici, rien ne peut être envoyé aux salariés.</div>
+      <ol class="small" style="margin:0;padding-left:1.1rem"><li>Démarrez une évaluation vierge.</li><li>À l'étape 1, saisissez l'entreprise et les équipes.</li><li>Revenez ici : « Créer le lien » affiche le lien à envoyer et son QR code, à imprimer ou à projeter.</li></ol>
+      <div><button class="btn sm" type="button" id="newEval2">Démarrer une évaluation vierge</button></div></div>`:`
     <div class="row" style="flex-wrap:wrap;gap:8px"><select class="i" id="d-k" style="max-width:240px"><option value="baro">Baromètre PréventIA (4 min)</option><option value="copsoq">COPSOQ (10 min)</option></select>
       <label class="small muted">Clôture le <input class="i" type="date" id="d-fin" style="width:auto"></label>
       <button class="btn" id="d-go">Créer le lien</button><span id="d-st" class="small"></span></div>
@@ -1145,6 +1157,7 @@ function depuisForms(rows,k){
     return k==='copsoq'?{eq,a:v}:{eq,a:v.slice(0,ITEMS.length),h:v.slice(ITEMS.length)};}).filter(Boolean);
 }
 function bindDistance(){
+  const n2=$('#newEval2'); if(n2) n2.onclick=()=>{if(n2.dataset.c){S=blank();save();location.hash='contexte';route();scrollTo(0,0);}else{n2.dataset.c=1;n2.textContent='Confirmer : effacer l\'exemple';n2.classList.add('danger');}};
   const cp=(b,t,l)=>{try{navigator.clipboard.writeText(t).then(()=>{b.textContent='Copié';setTimeout(()=>b.textContent=l,1500)},()=>prompt('Copiez :',t))}catch(e){prompt('Copiez :',t)}};
   const fk=()=>$('#f-k').value;
   $('#f-gs').onclick=e=>cp(e.target,scriptGoogle(fk()),'Copier le script Google Forms');

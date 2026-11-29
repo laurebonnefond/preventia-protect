@@ -7,7 +7,6 @@
 <link rel="icon" href="../../../assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <style>
 /* PréventIA Protect · Santé · Repérage des manifestations d'épuisement professionnel — charte du Diagnostic RPS (rps.html) :
    bandeau navy, frise collante des 6 dimensions, une couleur par dimension (--acc) sur ruban, fond de section et cases */
@@ -32,7 +31,7 @@
   --d-ee:oklch(72% .12 182); --d-dp:oklch(72% .12 280); --d-ap:oklch(74% .13 145); --d-org:oklch(76% .13 70); --d-soc:oklch(72% .13 30); --d-sig:oklch(72% .12 245);
   --shadow:none; color-scheme:dark}}
 *{box-sizing:border-box}
-html{scroll-padding-top:70px}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:14.5px;line-height:1.5}
 h1,h2,h3,h4{margin:0;line-height:1.2;text-wrap:balance}
@@ -107,10 +106,37 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 @media (max-width:640px){.lk{gap:4px}.lk button span{display:none}.lk button{padding:9px 0}.scale-note{display:block!important}}
 .scale-note{display:none;font-size:11px;color:var(--muted);margin-top:6px}
 
+/* Apparition au défilement, rapide : la section monte en fondu, le ruban glisse, puis les questions arrivent l'une après l'autre */
+.gsec.rv{opacity:0;transform:translateY(16px);transition:opacity .35s ease,transform .4s cubic-bezier(.2,.7,.2,1)}
+.gsec.rv .ban{opacity:0;transform:translateX(-24px);transition:opacity .3s ease .08s,transform .35s cubic-bezier(.2,.7,.2,1) .08s}
+.gsec.rv .q{opacity:0;transform:translateY(10px);transition:opacity .3s ease,transform .3s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0) * 45ms + .12s)}
+.gsec.rv.in,.gsec.rv.in .ban,.gsec.rv.in .q{opacity:1;transform:none}
+
+/* Restitution : répartition des réponses par fréquence (pas de moyenne, pas de score) */
+.fq{--f0:oklch(93% .01 250);--f1:oklch(84% .05 200);--f2:oklch(68% .11 200);--f3:oklch(48% .12 210)}
+@media (prefers-color-scheme: dark){.fq{--f0:oklch(32% .02 250);--f1:oklch(45% .06 200);--f2:oklch(60% .11 200);--f3:oklch(76% .11 200)}}
+.dim-card .hd{font-size:26px;font-weight:700;color:var(--acc);line-height:1.1}
+.dim-card .hd small{font-size:12px;color:var(--muted);font-weight:500}
+.dim-card .what{font-size:12.5px;color:var(--muted);line-height:1.35;margin-top:2px}
+.stack{display:flex;height:10px;border-radius:6px;overflow:hidden;margin-top:9px;background:var(--f0)}
+.stack i{display:block;height:100%}
+.legend-f{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted);margin:6px 0 2px}
+.legend-f span{display:inline-flex;align-items:center;gap:6px}
+.legend-f i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.hm{display:grid;gap:6px}
+.hm .r{display:grid;grid-template-columns:minmax(110px,170px) 1fr;gap:10px;align-items:center}
+.hm .r > b{font-size:12.5px;color:var(--acc)}
+.hm .cells{display:flex;gap:5px;flex-wrap:wrap}
+.hm .c{min-width:42px;padding:5px 6px;border-radius:7px;font-size:11.5px;font-weight:700;text-align:center;color:var(--ink);cursor:help}
+.hm .c.b2,.hm .c.b3{color:#fff}
+@media (prefers-color-scheme: dark){.hm .c.b3{color:oklch(17% .02 250)}}
+.hm .c.inv{outline:1.5px dashed var(--muted);outline-offset:-1.5px}
+@media (max-width:520px){.hm .r{grid-template-columns:1fr;gap:4px}}
+
 /* Boutons */
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0}
 .btn{border:0;border-radius:12px;padding:13px 20px;font-weight:700;background:var(--grad);color:#fff;font-size:15px;display:inline-flex;align-items:center;gap:8px;box-shadow:0 6px 16px -8px oklch(45% .1 200/.8);transition:transform .15s}
-.btn:hover{filter:brightness(1.05)}
+.btn:hover{transform:translateY(-1px)}
 .btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:none;font-weight:600;font-size:14px}
 .btn.ghost:hover{border-color:var(--l3);color:var(--l3)}
 .btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
@@ -136,6 +162,13 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .reco-block li{font-size:13px;color:var(--muted);line-height:1.65}
 .ai-box{background:var(--card-2);border-radius:10px;padding:14px;min-height:80px;font-size:14px;line-height:1.75;white-space:pre-wrap}
 .ai-box.loading{color:var(--teal);font-style:italic}
+.how{display:flex;align-items:stretch;overflow-x:auto;gap:0;margin-top:14px;padding-bottom:4px}
+.how > div{flex:1 1 0;min-width:104px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:12.5px;display:flex;flex-direction:column;gap:4px}
+.how > div svg{width:26px;height:26px;color:var(--teal)}
+.how > div b{font-size:13px}
+.how > i{flex:none;align-self:center;font-style:normal;color:var(--muted);padding:0 5px}
+.how > div.stop{background:var(--card-2);border-style:dashed}
+.how > div.stop svg{color:var(--muted)}
 .cadre{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:0 var(--r) var(--r) 0;padding:14px 18px;font-size:13.5px;display:grid;gap:6px;margin-top:14px}
 .cadre b{font-size:14px}
 .obs{display:grid;gap:8px;margin:0;padding:0;list-style:none}
@@ -164,13 +197,20 @@ footer a{color:var(--muted)}
 
 <main class="gut"><div class="wrap">
   <div class="intro">
-    <div><p class="eyebrow">22 questions · 5 minutes · rien n'est enregistré</p>
+    <div style="min-width:0"><p class="eyebrow">22 questions · 5 minutes · rien n'est enregistré</p>
       <h2>Repérage des manifestations d'épuisement professionnel</h2>
       <p class="muted">Cet outil permet d'explorer les manifestations ressenties, les facteurs organisationnels et les ressources disponibles dans le contexte professionnel. Pour chaque affirmation, choisissez la fréquence qui correspond à ce que vous vivez ces derniers mois.</p>
       <div class="cadre"><b>Ce que c'est, ce que ce n'est pas</b>
         <span>Un outil de repérage et de support à l'entretien, et non un instrument diagnostique ou une échelle clinique validée.</span>
         <span>Les résultats sont une synthèse descriptive de vos réponses. Ils ne permettent pas de conclure à un burn-out, d'évaluer une aptitude au travail ou de déterminer un niveau de risque clinique.</span>
         <span>En cas de difficultés persistantes, un échange avec le médecin du travail ou un professionnel de santé est recommandé.</span></div>
+      <div class="how" role="list" aria-label="Comment fonctionne l'outil">
+        <div role="listitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg><b>Vous répondez</b><span class="muted">22 situations, à quelle fréquence</span></div><i aria-hidden="true">→</i>
+        <div role="listitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="4" height="16" rx="1"/><rect x="10" y="9" width="4" height="11" rx="1"/><rect x="17" y="13" width="4" height="7" rx="1"/></svg><b>L'outil trie</b><span class="muted">ce qui revient chaque semaine ou chaque jour</span></div><i aria-hidden="true">→</i>
+        <div role="listitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><b>Points à discuter</b><span class="muted">avec les questions concernées</span></div><i aria-hidden="true">→</i>
+        <div role="listitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><b>Échange</b><span class="muted">médecin ou infirmier·e du travail</span></div><i aria-hidden="true">|</i>
+        <div class="stop" role="listitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg><b>Pas de diagnostic</b><span class="muted">ni score, ni niveau de risque</span></div>
+      </div>
       <p class="count"><span>Progression :</span><b id="progress-label">0 / 22</b><span id="progress-pct">0 %</span></p></div>
     <div class="ref"><b>Questionnaire inspiré</b> du modèle de Maslach : ce n'est pas le MBI, instrument sous licence. Les 22 items et les 6 regroupements sont une construction PréventIA, non validée. Repères : INRS ED 6140 ; HAS, syndrome d'épuisement professionnel (2017) ; modèles de Karasek et Siegrist.</div>
   </div>
@@ -186,10 +226,11 @@ footer a{color:var(--muted)}
 
   <section id="results" class="gsec" style="--acc:var(--teal)">
     <div class="ban"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg><span>Synthèse descriptive de vos réponses</span></div>
-    <p class="muted small" style="margin:10px 0 14px">Pour chaque regroupement : la fréquence moyenne que vous avez indiquée, sur l'échelle des questions (0 = jamais, 6 = chaque jour). Ce n'est ni un score clinique ni un niveau de risque, et aucun seuil n'est appliqué.</p>
+    <p class="muted small" style="margin:10px 0 6px">Pour chaque regroupement : combien de situations vous vivez <b>au moins une fois par semaine</b>, et la répartition de toutes vos réponses. Ce n'est ni un score clinique ni un niveau de risque.</p>
+    <div class="legend-f fq"><span><i style="background:var(--f0)"></i>Jamais ou quelques fois par an</span><span><i style="background:var(--f1)"></i>Une ou quelques fois par mois</span><span><i style="background:var(--f2)"></i>Une ou quelques fois par semaine</span><span><i style="background:var(--f3)"></i>Chaque jour</span></div>
     <div class="grid-dim" id="dim-scores"></div>
     <div class="panel"><h3>Points de vigilance identifiés dans vos réponses</h3><ul class="obs" id="obs"></ul></div>
-    <div class="panel"><h3>Représentation de vos réponses</h3><p class="muted small" style="margin:0 0 8px">Fréquence moyenne par regroupement (0 à 6). Pour l'accomplissement, les items sont positifs : une valeur élevée est ici favorable.</p><div style="position:relative;height:290px"><canvas id="radarChart"></canvas></div></div>
+    <div class="panel"><h3>La carte de vos 22 réponses</h3><p class="muted small" style="margin:0 0 10px">Une case par question, colorée selon la fréquence choisie. Survolez ou touchez une case pour relire la question. Les cases en pointillé sont des affirmations positives (ex. « je me sens efficace ») : pour elles, une case claire mérite l'attention. Pratique pour choisir, en entretien, les situations à approfondir.</p><div class="hm fq" id="heatmap"></div></div>
     <div class="panel"><h3>Pistes pour la suite</h3><div id="recos"></div>
       <p class="sos-line"><b>Vous avez des idées suicidaires, ou vous pensez qu'une personne est en danger ?</b> Appelez le <b>3114</b> (gratuit, 24 h/24) ; en cas de danger immédiat, le <b>15</b> ou le <b>112</b>. <a href="reperer-agir.html#urgence">Conduite à tenir</a></p></div>
     <p class="source-note"><b>Repères :</b> INRS, <i>Le syndrome d'épuisement professionnel ou burnout</i> (ED 6140) · HAS, <i>Repérage et prise en charge cliniques du syndrome d'épuisement professionnel</i> (2017) · modèles de Karasek et Siegrist.<br>
@@ -267,6 +308,7 @@ function buildForm() {
   });
   document.getElementById('form-area').innerHTML=html;
   renderTabs();
+  bindReveal();
 }
 
 /* Frise : une pastille par dimension, pleine quand toutes ses questions ont une réponse ; dimension visible en pilule colorée */
@@ -283,6 +325,15 @@ function trackCurrent(){
   if(k!==current){current=k;renderTabs();}
 }
 
+/* Apparition au défilement (rapide), sans section oubliée en cas de défilement rapide */
+function bindReveal(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const secs=[...document.querySelectorAll('#form-area .gsec')];
+  secs.forEach(s=>{s.classList.add('rv'); s.querySelectorAll('.q').forEach((q,i)=>q.style.setProperty('--i',i));});
+  const check=()=>secs.forEach(s=>{if(s.classList.contains('rv')&&!s.classList.contains('in')&&s.getBoundingClientRect().top<innerHeight*.92){
+    s.classList.add('in'); setTimeout(()=>s.classList.remove('rv','in'),1000);}});
+  addEventListener('scroll',()=>requestAnimationFrame(check),{passive:true}); requestAnimationFrame(check);
+}
 addEventListener('scroll',()=>requestAnimationFrame(trackCurrent),{passive:true});
 
 function selectAnswer(qid, val) {
@@ -299,37 +350,36 @@ function updateProgress() {
   document.getElementById('progress-bar').style.width=pct+'%';
 }
 
-/* Synthèse descriptive : moyenne des fréquences déclarées par regroupement (0 à 6), sans pondération, sans seuil ni niveau de risque.
-   Points de vigilance : on cite les réponses fréquentes (« une fois par semaine » ou plus, soit ≥ 4), et pour les items positifs les réponses rares (≤ 2).
-   Ces règles sont descriptives : elles disent ce que la personne a répondu, pas ce qu'elle a. */
-const FREQ=4, RARE=2;
-const moyenne=k=>{const qs=QUESTIONS.filter(q=>q.dim===k);return qs.reduce((a,q)=>a+answers[q.id],0)/qs.length;};
-const libelle=v=>ECHELLE[Math.round(v)].toLowerCase();
-const fr=v=>v.toLocaleString('fr-FR',{maximumFractionDigits:1});
+/* Restitution par répartition des fréquences (pas de moyenne, pas de pondération, pas de seuil clinique).
+   Bandes : 0-1 rarement · 2-3 mensuel · 4-5 hebdomadaire · 6 quotidien.
+   Chiffre clé par regroupement : nombre de situations vécues au moins une fois par semaine (≥ 4) ;
+   pour les items positifs (accomplissement), nombre de satisfactions présentes au plus quelques fois par mois (≤ 3) — dans ce cas, « peu présentes ».
+   Le repère « une fois par semaine » est un choix de lisibilité, pas un seuil validé : il est affiché tel quel. */
+const FREQ=4, RARE=3;
+const band=v=>v<=1?0:v<=3?1:v<=5?2:3;
+const of=k=>QUESTIONS.filter(q=>q.dim===k);
 function calculateBurnout() {
   const missing=QUESTIONS.filter(q=>answers[q.id]===undefined);
   if(missing.length>0){
     alert(`Veuillez répondre à toutes les questions (${missing.length} réponse(s) manquante(s)).`);
-    document.getElementById('block-'+missing[0].id)?.scrollIntoView({block:'center'});
+    document.getElementById('block-'+missing[0].id)?.scrollIntoView({behavior:'smooth',block:'center'});
     return;
   }
-  const m={}; DIMS_DEF.forEach(d=>m[d.key]=moyenne(d.key));
-  lastScores=m;
-  document.getElementById('dim-scores').innerHTML=DIMS_DEF.map(d=>`<div class="dim-card d-${d.key}"><div class="l">${d.short}</div><div class="v">${fr(m[d.key])} <small>/ 6</small></div><div class="bar"><i style="width:${m[d.key]/6*100}%;background:${accent(d.key)}"></i></div><div class="muted small">en moyenne : ${libelle(m[d.key])}</div></div>`).join('');
-
-  if(window._rc)window._rc.destroy();
-  const t=accent('ee');
-  window._rc=new Chart(document.getElementById('radarChart').getContext('2d'),{
-    type:'radar',
-    data:{labels:DIMS_DEF.map(d=>d.short),datasets:[{label:'Fréquence moyenne',data:DIMS_DEF.map(d=>+m[d.key].toFixed(2)),
-      backgroundColor:'rgba(29,158,117,0.14)',borderColor:t,pointBackgroundColor:DIMS_DEF.map(d=>accent(d.key)),pointBorderColor:'#fff',pointRadius:6,borderWidth:2}]},
-    options:{responsive:true,maintainAspectRatio:false,animation:false,
-      scales:{r:{min:0,max:6,ticks:{stepSize:1,font:{size:10},color:'#888',backdropColor:'transparent'},pointLabels:{font:{size:innerWidth<520?9.5:12,weight:'600'},color:DIMS_DEF.map(d=>accent(d.key)),callback:l=>innerWidth<520?l.replace('Épuisement émot.','Épuis.').replace('Dépersonnalisation','Distance').replace('Accomplissement','Accompl.').replace('Facteurs org.','Organis.').replace('Soutien social','Soutien').replace('Manifestations','Manif.'):l},grid:{color:'rgba(128,128,128,.25)'},angleLines:{color:'rgba(128,128,128,.25)'}}},
-      plugins:{legend:{display:false}}}
-  });
+  const res={};
+  DIMS_DEF.forEach(d=>{const qs=of(d.key); const inv=qs.every(q=>q.inv);
+    const n=inv?qs.filter(q=>answers[q.id]<=3).length:qs.filter(q=>answers[q.id]>=FREQ).length;
+    const bands=[0,0,0,0]; qs.forEach(q=>bands[band(answers[q.id])]++);
+    res[d.key]={n,tot:qs.length,inv,bands};});
+  lastScores=res;
+  document.getElementById('dim-scores').innerHTML=DIMS_DEF.map(d=>{const r=res[d.key];
+    return `<div class="dim-card d-${d.key} fq"><div class="l">${d.short}</div><div class="hd">${r.n} <small>sur ${r.tot}</small></div>
+    <div class="what">${r.inv?'satisfactions peu présentes (quelques fois par mois ou moins)':'situations vécues au moins une fois par semaine'}</div>
+    <div class="stack" role="img" aria-label="Répartition : ${r.bands[0]} rarement, ${r.bands[1]} chaque mois, ${r.bands[2]} chaque semaine, ${r.bands[3]} chaque jour">${r.bands.map((c,i)=>c?`<i style="width:${c/r.tot*100}%;background:var(--f${i})"></i>`:'').join('')}</div></div>`;}).join('');
+  document.getElementById('heatmap').innerHTML=DIMS_DEF.map(d=>`<div class="r d-${d.key}"><b>${d.short}</b><div class="cells">${of(d.key).map(q=>{const v=answers[q.id];
+    return `<span class="c b${band(v)}${q.inv?' inv':''}" style="background:var(--f${band(v)})" title="${q.id.toUpperCase()} · ${q.text.replace(/"/g,'&quot;')} → ${ECHELLE[v]}" tabindex="0">${q.id.toUpperCase()}</span>`;}).join('')}</div></div>`).join('');
   document.getElementById('obs').innerHTML=buildObs();
   document.getElementById('recos').innerHTML=buildRecos();
-  const r=document.getElementById('results'); r.style.display='block'; r.scrollIntoView({block:'start'});
+  const r=document.getElementById('results'); r.style.display='block'; r.scrollIntoView({behavior:'smooth',block:'start'});
 }
 
 /* Une phrase par regroupement où au moins 2 réponses sont fréquentes (ou rares pour les items positifs) */
@@ -344,7 +394,7 @@ function buildObs(){
   const out=[];
   DIMS_DEF.forEach(d=>{
     const qs=QUESTIONS.filter(q=>q.dim===d.key&&(q.inv?answers[q.id]<=RARE:answers[q.id]>=FREQ));
-    if(qs.length>=2) out.push(`<li>${PHRASES[d.key]}<small>${qs.length} réponse${qs.length>1?'s':''} sur ${QUESTIONS.filter(q=>q.dim===d.key).length} : ${qs.map(q=>q.id.toUpperCase()).join(', ')}</small></li>`);
+    if(qs.length>=2) out.push(`<li>${PHRASES[d.key]}<small>${qs.map(q=>`${q.id.toUpperCase()} « ${q.text.replace(/\.$/,'')} » : ${ECHELLE[answers[q.id]].toLowerCase()}`).join('<br>')}</small></li>`);
   });
   if(answers.q22>=FREQ) out.push(`<li>Vous indiquez souvent avoir envie de quitter votre poste à cause de la souffrance au travail. C'est un élément à aborder avec le médecin ou l'infirmier·e du travail.<small>Q22</small></li>`);
   return out.length?out.join('') : '<li>Aucun regroupement ne réunit plusieurs réponses fréquentes. Si quelque chose vous préoccupe malgré tout, vous pouvez en parler au service de santé au travail.</li>';
@@ -354,7 +404,7 @@ function buildObs(){
 function buildRecos(){
   const m=lastScores, items=[];
   items.push({t:'En parler avec un professionnel',pts:['Ces éléments peuvent constituer des points de vigilance à discuter avec le médecin du travail ou l\'infirmier·e en santé au travail.','Vous pouvez demander une visite à tout moment, sans passer par l\'employeur (Code du travail, art. R4624-34).','Vous pouvez imprimer cette synthèse pour préparer l\'échange : elle vous appartient.']});
-  if(m.org>=3||m.soc>=3) items.push({t:'Regarder du côté du travail',pts:['Il peut être utile de rechercher les facteurs professionnels susceptibles d\'être modifiés : charge, horaires, priorités, marges de manœuvre, soutien.','Dans l\'entreprise, ces facteurs relèvent de l\'évaluation des risques psychosociaux du DUERP, menée collectivement.']});
+  if(m.org.n>=1||m.soc.n>=1) items.push({t:'Regarder du côté du travail',pts:['Il peut être utile de rechercher les facteurs professionnels susceptibles d\'être modifiés : charge, horaires, priorités, marges de manœuvre, soutien.','Dans l\'entreprise, ces facteurs relèvent de l\'évaluation des risques psychosociaux du DUERP, menée collectivement.']});
   items.push({t:'Prendre soin de sa récupération',pts:['Des exercices de respiration ou de relaxation peuvent aider sur le moment ; ils ne remplacent pas une action sur les causes.']});
   return items.map(r=>`<div class="reco-block" style="border-left-color:var(--teal)"><h4>${r.t}</h4><ul>${r.pts.map(p=>`<li>${p}</li>`).join('')}</ul></div>`).join('')
     +'<div class="actions" style="margin:12px 0 0"><button class="btn ghost" type="button" onclick="window.print()">🖨 Imprimer ma synthèse</button><a class="btn ghost" href="detente.html">Respirer</a></div>';

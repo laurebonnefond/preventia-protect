@@ -10,7 +10,7 @@
 <style>
 /* PréventIA Protect · Santé · Hub « Santé mentale »
    Layout : hero navy (titre, accès urgence, 4 piliers), bande « ce que fait / ne fait pas », puis 4 parcours Évaluer → Repérer → Récupérer → Revenir.
-   Chaque carte : rôle, public, statut méthodologique, limite. Aucune animation (pas d'effet de mouvement au survol ni au défilement). */
+   Chaque carte : rôle, public, statut méthodologique, limite. Cartes qui se soulèvent au survol ; aucune vidéo ni lecture animée. */
 :root{
   --navy:oklch(22% .06 258); --navy-2:oklch(30% .08 255);
   --teal:oklch(52% .1 182); --teal-l:oklch(74% .12 182); --orange:oklch(70% .17 50);
@@ -55,8 +55,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .hero h1 em{font-style:italic;color:var(--teal-l)}
 .hero .sub{max-width:62ch;color:rgb(255 255 255/.78);font-size:1.05rem}
 .paths{display:flex;gap:10px;flex-wrap:wrap}
-.paths a{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;padding:10px 16px 10px 10px;border-radius:14px;background:rgb(255 255 255/.07);border:1px solid rgb(255 255 255/.14);}
-.paths a:hover{background:rgb(255 255 255/.14)}
+.paths a{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;padding:10px 16px 10px 10px;border-radius:14px;background:rgb(255 255 255/.07);border:1px solid rgb(255 255 255/.14);backdrop-filter:blur(6px);transition:background .2s,transform .2s}
+.paths a:hover{background:rgb(255 255 255/.14);transform:translateY(-2px)}
 .paths .n{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-weight:700;font-size:13px;background:var(--c);color:#fff}
 .paths b{display:block;font-size:14px}
 .paths small{display:block;font-size:12px;color:rgb(255 255 255/.65)}
@@ -82,8 +82,8 @@ main{padding-block:44px 64px;display:flex;flex-direction:column;gap:48px}
 .sec-h h2{font-size:1.35rem}
 .sec-h p{color:var(--muted);font-size:.92rem}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
-.card{position:relative;background:var(--card);border:0;border-radius:20px;padding:24px;box-shadow:var(--elev);text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:12px;min-width:0;overflow:hidden}
-.card:hover{box-shadow:var(--elev-hover)}
+.card{position:relative;background:var(--card);border:0;border-radius:20px;padding:24px;box-shadow:var(--elev);text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:12px;min-width:0;overflow:hidden;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);box-shadow:var(--elev-hover)}
 .card.feat{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px;align-items:center}
 @media (max-width:700px){.card.feat{grid-template-columns:1fr}}
 .ic{position:relative;width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(145deg,color-mix(in oklch,var(--c) 72%,white),var(--c) 55%,color-mix(in oklch,var(--c) 80%,black));color:#fff;flex:none;box-shadow:inset 0 1px 0 rgb(255 255 255/.4),inset 0 -2px 6px rgb(0 0 0/.12),0 10px 20px -10px var(--c)}
@@ -95,7 +95,8 @@ main{padding-block:44px 64px;display:flex;flex-direction:column;gap:48px}
 .chip{font-size:11.5px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--card-2);color:var(--muted)}
 .chip.who{background:color-mix(in oklch,var(--c) 12%,transparent);color:var(--c)}
 .go{display:flex;align-items:center;gap:6px;font-weight:700;font-size:14px;color:var(--c)}
-.go svg{width:16px;height:16px}
+.go svg{width:16px;height:16px;transition:transform .2s}
+.card:hover .go svg{transform:translateX(4px)}
 .feat-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .feat-list li{display:grid;grid-template-columns:22px 1fr;gap:8px;font-size:.92rem;align-items:start}
 .feat-list svg{width:18px;height:18px;color:var(--c);margin-top:2px}
@@ -137,6 +138,20 @@ main{padding-block:44px 64px;display:flex;flex-direction:column;gap:48px}
 @media (prefers-color-scheme: dark){.chip.st-ref{background:oklch(30% .05 182);color:oklch(85% .08 182)}.chip.st-exp{background:oklch(30% .05 70);color:oklch(86% .09 70)}.chip.st-ped{background:oklch(30% .04 258);color:oklch(86% .05 258)}}
 .foot dl{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;margin:8px 0 0}
 .foot dt{font-weight:700;display:inline}.foot dd{display:inline;margin:0 0 0 4px}
+
+/* Schéma « qui voit quoi » : horizontal, de gauche à droite (défilable sur mobile) */
+.wsee{background:var(--card);border-radius:20px;padding:22px 24px;box-shadow:var(--elev);display:grid;gap:14px}
+.wsee h2{font-size:1.15rem}
+.wsee .fl{display:flex;align-items:stretch;gap:0;overflow-x:auto;padding-bottom:4px}
+.wsee .nd{flex:1 0 190px;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px;background:color-mix(in oklch,var(--c) 10%,var(--card))}
+.wsee .nd svg{width:34px;height:34px;color:var(--c)}
+.wsee .nd b{font-size:.98rem;color:var(--c)}
+.wsee .nd span{font-size:.85rem}
+.wsee .ar{flex:0 0 120px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;font-size:.76rem;color:var(--muted);padding:0 6px;gap:4px}
+.wsee .ar svg{width:100%;height:14px;color:var(--muted)}
+.wsee .never{display:flex;gap:10px;align-items:center;font-size:.9rem;border-radius:12px;padding:10px 14px;background:oklch(96% .03 20);color:oklch(42% .15 20)}
+@media (prefers-color-scheme: dark){.wsee .never{background:oklch(28% .06 20);color:oklch(85% .08 20)}}
+.wsee .never svg{width:22px;height:22px;flex:none}
 </style>
 </head>
 <body>
@@ -175,6 +190,18 @@ main{padding-block:44px 64px;display:flex;flex-direction:column;gap:48px}
       <li>Aucun calcul d'aptitude, aucune probabilité de burn-out</li>
       <li>Aucune qualification juridique des faits</li>
       <li>Aucune donnée de santé individuelle transmise à l'employeur</li></ul></div>
+  </div>
+
+  <div class="wsee">
+    <h2>Qui voit quoi ?</h2>
+    <div class="fl" role="list">
+      <div class="nd" role="listitem" style="--c:var(--c-psy)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="currentColor" opacity=".3"/><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c.8-4 4-6 8-6s7.2 2 8 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><b>Le salarié</b><span>Ses réponses et ses notes restent sur son appareil. Il choisit ce qu'il montre.</span></div>
+      <div class="ar" aria-hidden="true">s'il le souhaite<svg viewBox="0 0 120 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 7h112M106 1l8 6-8 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>en entretien</div>
+      <div class="nd" role="listitem" style="--c:var(--c-rec)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="3" fill="currentColor" opacity=".25"/><path d="M12 9v6M9 12h6M8 5V3.5h8V5M5 5h14a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Le service de santé au travail</b><span>Médecin, infirmier·e : secret médical. Rassemble les questionnaires anonymes de l'équipe.</span></div>
+      <div class="ar" aria-hidden="true">résultats collectifs, dès 5 réponses<svg viewBox="0 0 120 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 7h112M106 1l8 6-8 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>besoins d'organisation</div>
+      <div class="nd" role="listitem" style="--c:var(--c-eval)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9l9-6 9 6v12z" fill="currentColor" opacity=".25"/><path d="M3 21V9l9-6 9 6v12M9 21v-6h6v6M3 21h18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Employeur, manager, CSE</b><span>Agissent sur le travail : plan d'action, DUERP, aménagements.</span></div>
+    </div>
+    <p class="never"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5.6 5.6l12.8 12.8" stroke="currentColor" stroke-width="2"/></svg><span><b>Jamais transmis à l'employeur :</b> une réponse individuelle, un score, une information de santé.</span></p>
   </div>
 
   <section class="sec" id="evaluer" style="--c:var(--c-eval)">

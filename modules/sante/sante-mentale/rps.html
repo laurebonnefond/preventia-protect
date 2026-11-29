@@ -209,6 +209,12 @@ details.acteur summary::-webkit-details-marker{display:none}
 .flow .ar{flex:none;align-self:center;color:var(--muted);font-size:18px;padding:0 4px}
 .flow .tag{display:inline-block;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;border-radius:99px;padding:3px 10px;background:var(--card);border:1px solid var(--line);box-shadow:0 1px 2px rgb(15 30 60/.06);width:max-content}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+/* Apparition au défilement, rapide : la section monte en fondu, le ruban glisse, puis les cases arrivent l'une après l'autre (--i = rang).
+   Pas de lecture animée. Désactivé si l'utilisateur a réduit les mouvements. */
+.gsec.rv{opacity:0;transform:translateY(18px);transition:opacity .35s ease,transform .4s cubic-bezier(.2,.7,.2,1)}
+.gsec.rv .ban{opacity:0;transform:translateX(-24px);transition:opacity .3s ease .08s,transform .35s cubic-bezier(.2,.7,.2,1) .08s}
+.gsec.rv .flow > .st{opacity:0;transform:translateY(10px);transition:opacity .3s ease,transform .3s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0) * 45ms + .15s)}
+.gsec.rv.in,.gsec.rv.in .ban,.gsec.rv.in .flow > .st{opacity:1;transform:none}
 .kiosk{position:fixed;inset:0;z-index:100;background:var(--bg);overflow:auto;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 .kiosk .in{max-width:640px;margin:0 auto;padding-block:20px 40px;display:flex;flex-direction:column;gap:18px;min-height:100%}
 .kq{font-family:var(--f-display);font-size:1.6rem;line-height:1.25}
@@ -646,8 +652,17 @@ function guideDemarche(){
   </details>`;
 }
 
-/* Guide de la démarche : affichage statique, sans animation (ni lecture animée, ni apparition au défilement). */
-function bindGuide(){}
+/* Guide de la démarche : apparition rapide des sections au défilement. Pas de lecture animée (retirée le 29/11/2026).
+   Toute section entrée à l'écran ou déjà dépassée est révélée : aucune ne reste invisible. */
+function bindGuide(){
+  const g=$('#guide'); if(!g||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const secs=[...g.querySelectorAll('.gsec')];
+  const show=sc=>{if(!sc.classList.contains('rv')||sc.classList.contains('in'))return; sc.classList.add('in'); setTimeout(()=>sc.classList.remove('rv','in'),900);};
+  const check=()=>{secs.forEach(sc=>{if(sc.getClientRects().length&&sc.getBoundingClientRect().top<innerHeight*.9)show(sc);}); if(!secs.some(sc=>sc.classList.contains('rv')&&!sc.classList.contains('in')))removeEventListener('scroll',onScroll);};
+  let raf=0; const onScroll=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;check();});};
+  secs.forEach(sc=>{sc.querySelectorAll('.flow > .st').forEach((st,i)=>st.style.setProperty('--i',i)); sc.classList.add('rv');});
+  addEventListener('scroll',onScroll,{passive:true}); g.addEventListener('toggle',check); requestAnimationFrame(check);
+}
 
 /* ---------- 1. Contexte ---------- */
 function vContexte(){

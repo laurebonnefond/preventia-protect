@@ -126,7 +126,7 @@ footer dl{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:6px} footer dt{dis
     <thead><tr><th>Outil</th><th>Finalité</th><th>Statut</th><th>Ce qui est calculé</th><th>Limite affichée</th></tr></thead>
     <tbody>
       <tr><td><b>Diagnostic RPS</b><br><span class="muted">infirmier·e, comité de pilotage</span></td><td>Démarche collective de prévention des RPS, de la collecte au plan d'action du DUERP</td><td><span class="tag t-ref">Grille RPS-DU (INRS ED 6403)</span><span class="tag t-ref">Indicateurs INRS ED 6012</span><span class="tag t-ref">COPSOQ, version française</span><span class="tag t-exp">Pondérations, seuils, criticité</span></td><td>Exposition 0-100 par famille de facteurs (7 familles) à partir de 5 sources pondérées ; criticité et priorité P1 à P4 ; indice de fiabilité. Détail dans le <a href="https://github.com/laurebonnefond/preventia-protect/blob/main/modules/sante/sante-mentale/README.md">README du module</a></td><td>Repères de méthode, pas des normes ; les indicateurs AT/MP et d'absentéisme ne sont pas des marqueurs de santé mentale</td></tr>
-      <tr><td><b>Repérage des manifestations d'épuisement professionnel</b><br><span class="muted">salarié, ou en entretien</span></td><td>Explorer ce qui est ressenti, l'organisation et le soutien ; préparer un échange</td><td><span class="tag t-exp">Questionnaire inspiré du modèle de Maslach</span></td><td>Fréquence moyenne déclarée par regroupement (0 à 6), sans pondération ni seuil. Points de vigilance : au moins 2 réponses « une fois par semaine » ou plus dans un regroupement (« quelques fois par mois » ou moins pour les items positifs)</td><td>Pas de score clinique, pas de niveau de risque, pas de conclusion de burn-out ni d'aptitude</td></tr>
+      <tr><td><b>Repérage des manifestations d'épuisement professionnel</b><br><span class="muted">salarié, ou en entretien</span></td><td>Explorer ce qui est ressenti, l'organisation et le soutien ; préparer un échange</td><td><span class="tag t-exp">Questionnaire inspiré du modèle de Maslach</span></td><td>Aucune moyenne ni score. Par regroupement : nombre de situations vécues au moins une fois par semaine, répartition des réponses en 4 bandes (rarement, chaque mois, chaque semaine, chaque jour) et carte des 22 réponses. Point de vigilance : au moins 2 situations hebdomadaires dans un regroupement (pour les items positifs : satisfactions présentes quelques fois par mois ou moins)</td><td>Pas de score clinique, pas de niveau de risque, pas de conclusion de burn-out ni d'aptitude</td></tr>
       <tr><td><b>Préventeur santé mentale</b><br><span class="muted">managers, RH, CSE, collègues</span></td><td>Repérer des changements, aborder la personne, conduite à tenir en urgence à 3 niveaux</td><td><span class="tag t-ped">Information</span></td><td>Niveau de vigilance selon les changements cochés ; tout signal d'urgence renvoie vers le 3114, le 15 ou le 112</td><td>Support d'orientation, pas un outil diagnostique</td></tr>
       <tr><td><b>Violentomètre au travail</b><br><span class="muted">salariés</span></td><td>Décrire des faits, les mettre en mots, trouver les interlocuteurs</td><td><span class="tag t-ped">Outil pédagogique original</span></td><td>Repères d'intensité des faits rapportés (1 à 5), synthèse rédigée par règles fixes</td><td>Ni qualification juridique, ni diagnostic, ni enquête</td></tr>
       <tr><td><b>Mes 100 premiers jours</b><br><span class="muted">nouveaux salariés</span></td><td>Accompagner l'intégration</td><td><span class="tag t-ped">Pédagogique</span></td><td>Suivi personnel, facultatif</td><td>Pas d'évaluation de la personne</td></tr>
@@ -134,6 +134,20 @@ footer dl{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:6px} footer dt{dis
       <tr><td><b>Reprendre pied</b><br><span class="muted">salarié, manager, infirmier·e</span></td><td>Préparer le retour et le maintien en emploi</td><td><span class="tag t-ped">Information</span><span class="tag t-ref">Repères réglementaires cités</span></td><td>Rien : notes, liste de tâches, message, trame</td><td>Les conditions de reprise relèvent du médecin du travail</td></tr>
     </tbody>
   </table></div>
+  
+  <div class="grid g2">
+    <div class="card"><h3>Pourquoi l'outil ne pose pas de diagnostic de burn-out</h3><ul class="small">
+      <li><b>Le burn-out n'est pas une maladie répertoriée.</b> L'OMS le classe dans la CIM-11 comme un phénomène lié au travail (QD85), pas comme une maladie : il n'a pas de critères diagnostiques reconnus.</li>
+      <li><b>Le diagnostic est clinique.</b> La HAS (2017) le confie au médecin, après un entretien et un examen. Il doit écarter d'autres causes : dépression, trouble anxieux, maladie somatique (thyroïde, anémie, apnée du sommeil…).</li>
+      <li><b>Aucun questionnaire ne suffit.</b> Même le MBI a été conçu pour la recherche, pas pour diagnostiquer une personne. Le questionnaire PréventIA n'est pas validé.</li>
+      <li><b>Les conséquences seraient lourdes.</b> Une conclusion automatique peut inquiéter à tort ou rassurer à tort. Elle peut aussi peser sur l'arrêt de travail ou l'aptitude, qui sont des décisions médicales.</li>
+      <li><b>Le cadre réglementaire change.</b> Un logiciel qui pose un diagnostic peut relever des dispositifs médicaux (règlement européen 2017/745), avec un marquage CE et des essais cliniques.</li></ul></div>
+    <div class="card"><h3>Pourquoi une répartition plutôt qu'une moyenne</h3><ul class="small">
+      <li>Une moyenne écrase les écarts : « jamais » à deux questions et « chaque jour » aux deux autres donnent 3 sur 6, comme quatre réponses « quelques fois par mois ».</li>
+      <li>« 3 situations sur 4 vécues chaque semaine » se lit tout seul et se discute en entretien, question par question.</li>
+      <li>Le repère « une fois par semaine » sert à la lisibilité : ce n'est pas un seuil clinique validé, et il est affiché tel quel.</li>
+      <li>Une échelle validée et libre comme le CBI (Copenhagen Burnout Inventory) donnerait un score de 0 à 100, comparable entre personnes. Cela n'en ferait pas pour autant un diagnostic. C'est la piste à étudier si le repérage doit servir à des comparaisons collectives.</li></ul></div>
+  </div>
   <p class="note"><b>Le questionnaire d'épuisement n'est pas le MBI.</b> Le Maslach Burnout Inventory est un instrument sous licence. Les items 1 à 12 de PréventIA restent proches de ses formulations : avant toute diffusion large, il faudra soit les reformuler, soit passer à une échelle libre et validée, par exemple le Copenhagen Burnout Inventory (CBI), et documenter ce choix ici.</p>
 </section>
 
@@ -225,7 +239,7 @@ footer dl{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:6px} footer dt{dis
   <div class="grid g3">
     <div class="card"><h3>Responsabilités</h3><ul class="small"><li>Responsable éditoriale : Laure Bonnefond, IDE-ST, SPSTI 23/87</li><li>Contributeurs et professionnels relecteurs : à désigner</li><li>Validation médicale : à formaliser ; elle ne sera affichée qu'une fois réalisée</li></ul></div>
     <div class="card"><h3>Révision</h3><ul class="small"><li>Relecture des contenus : une fois par an, ou dès qu'un référentiel change</li><li>Erreur signalée : correction ou retrait, consigné dans l'historique</li><li>Procédure proposée, à adopter avec le médecin du travail référent</li></ul></div>
-    <div class="card"><h3>Historique</h3><ul class="small"><li><b>0.9 · 29/11/2026</b> : terminologie de l'audit, synthèse descriptive du repérage d'épuisement, IA retirée de cet outil, parcours d'urgence à 3 niveaux, présentation sans animation, création de cette page</li><li><b>0.8 · 11/2026</b> : Diagnostic RPS (RPS-DU, COPSOQ), Reprendre pied</li></ul></div>
+    <div class="card"><h3>Historique</h3><ul class="small"><li><b>0.9 · 29/11/2026</b> : terminologie de l'audit ; repérage d'épuisement restitué par répartition des fréquences, sans score ni IA ; parcours d'urgence à 3 niveaux ; schémas « qui voit quoi » et « quel niveau d'urgence » ; lecture animée du Diagnostic RPS retirée ; création de cette page</li><li><b>0.8 · 11/2026</b> : Diagnostic RPS (RPS-DU, COPSOQ), Reprendre pied</li></ul></div>
   </div>
 </section>
 
@@ -269,7 +283,7 @@ footer dl{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:6px} footer dt{dis
   <div class="tw"><table>
     <thead><tr><th>Priorité</th><th>Action</th><th>État</th></tr></thead>
     <tbody>
-      <tr><td>P1 · Sécurisation</td><td>Repérage d'épuisement : nouveau nom, cadrage, score sur 100 et niveaux de risque retirés, synthèse descriptive</td><td><span class="tag t-ok">Fait</span></td></tr>
+      <tr><td>P1 · Sécurisation</td><td>Repérage d'épuisement : nouveau nom, cadrage, score sur 100 et niveaux de risque retirés, répartition des fréquences et carte des réponses</td><td><span class="tag t-ok">Fait</span></td></tr>
       <tr><td>P1</td><td>Violentomètre : « diagnostic » et « gravité » remplacés par « synthèse des faits déclarés » et « repères de vigilance »</td><td><span class="tag t-ok">Fait</span></td></tr>
       <tr><td>P1</td><td>Parcours d'urgence à 3 niveaux, accessible depuis l'accueil et chaque outil ; règle de confidentialité</td><td><span class="tag t-ok">Fait</span></td></tr>
       <tr><td>P1</td><td>Promesses d'anonymat remplacées par un relevé outil par outil</td><td><span class="tag t-ok">Fait</span></td></tr>
@@ -277,7 +291,7 @@ footer dl{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:6px} footer dt{dis
       <tr><td>P1</td><td>Relecture des conduites à tenir en urgence par un médecin du travail</td><td><span class="tag t-todo">À faire</span></td></tr>
       <tr><td>P2 · Gouvernance</td><td>Page méthode, données et sources ; historique des versions</td><td><span class="tag t-ok">Fait</span></td></tr>
       <tr><td>P2</td><td>Processus de validation médicale formalisé ; validation de l'AIPD par le DPO</td><td><span class="tag t-todo">À faire</span></td></tr>
-      <tr><td>P3 · Interface</td><td>Accueil réorganisé en 4 piliers, rôle et limite sur chaque carte, présentation sans animation</td><td><span class="tag t-ok">Fait</span></td></tr>
+      <tr><td>P3 · Interface</td><td>Accueil réorganisé en 4 piliers, rôle et limite sur chaque carte, schéma « qui voit quoi », lecture animée retirée</td><td><span class="tag t-ok">Fait</span></td></tr>
       <tr><td>P3</td><td>Audit d'accessibilité (contrastes, clavier, lecteur d'écran) ; harmonisation avec Santé de la femme</td><td><span class="tag t-todo">À faire</span></td></tr>
       <tr><td>P4 · Évaluation</td><td>Tests avec des IDE-ST, des médecins du travail et des salariés ; jeu de tests IA</td><td><span class="tag t-todo">À faire</span></td></tr>
     </tbody>
@@ -298,6 +312,7 @@ footer dl{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:6px} footer dt{dis
     <li><b>Leightley D., Williamson C., Korbacz A., Curcin V., Marshall I. J., Greenberg N., <i>Effectiveness of AI-based interventions in workplace mental health: a systematic review and narrative synthesis</i></b>, British Medical Bulletin, 2026, 157:1–14, doi:10.1093/bmb/ldag007 · consultée le 29/11/2026<span class="u">Usage : positionnement et limites de l'IA, protocole d'évaluation, suivi des effets indésirables.</span></li>
     <li><b>Code du travail</b> : L4121-1 et R4121-1 (évaluation des risques, DUERP), L1152-1 et suivants, L1153-1 et suivants (harcèlement), R4624-34 (visite à la demande)<span class="u">Usage : obligations rappelées dans le Violentomètre, le Préventeur et Reprendre pied.</span></li>
     <li><b>3114, numéro national de prévention du suicide</b> ; <b>PSSM France</b> ; <b>Psycom</b><span class="u">Usage : orientation et ressources du parcours d'urgence.</span></li>
+    <li><b>OMS, CIM-11</b>, code QD85 « Burn-out » (phénomène lié au travail) ; <b>Règlement (UE) 2017/745</b> relatif aux dispositifs médicaux<span class="u">Usage : raisons pour lesquelles l'outil ne pose pas de diagnostic.</span></li>
     <li><b>CNIL</b>, recommandations sur les données de santé et la pseudonymisation<span class="u">Usage : principes de la section Données.</span></li>
   </ol>
 </section>

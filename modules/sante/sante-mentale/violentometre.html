@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Violentomètre au travail — PréventIA Protect</title>
-<meta name="description" content="Diagnostic des violences et tensions relationnelles au travail : thermomètre de gravité, profil par source, retentissement sur la santé et contacts dans l'entreprise.">
+<meta name="description" content="Outil pédagogique de repérage et de mise en mots des violences et tensions relationnelles au travail : repères de vigilance, profil par source, retentissement sur la santé et contacts dans l'entreprise.">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="sm.css">
 <style>
@@ -110,9 +110,10 @@
 
 <header class="sm-head"><div class="in">
   <div class="crumb"><a href="../../../index.html">Protect</a> › Santé › <a href="index.html">Santé mentale</a> › Violentomètre au travail</div>
-  <div class="sm-eyebrow">Diagnostic · Risques psychosociaux · Relations au travail</div>
+  <div class="sm-eyebrow">Outil pédagogique · Repérage · Mise en mots</div>
   <h1>Violentomètre au travail</h1>
-  <p>Des incivilités du quotidien jusqu’aux violences graves : cochez les faits vécus ou observés <b>dans le cadre du travail</b>. Le thermomètre situe leur gravité, le diagnostic décrit la situation et indique qui contacter dans l’entreprise.</p>
+  <p>Des incivilités du quotidien jusqu’aux violences graves : cochez les faits vécus ou observés <b>dans le cadre du travail</b>. Le thermomètre donne des repères sur l’intensité des faits rapportés, la synthèse les décrit et indique qui contacter dans l’entreprise.</p>
+  <p style="font-size:13.5px;margin-top:.6rem;opacity:.9">Il aide à décrire des faits et à orienter vers les interlocuteurs compétents. Il ne constitue ni une évaluation juridique, ni un diagnostic psychologique, ni une enquête, et ne doit pas servir à tirer une conclusion sur une personne.</p>
 </div></header>
 
 <main>
@@ -134,30 +135,30 @@
     </div>
 
     <aside class="thermo-card" aria-live="polite">
-      <div class="sm-eyebrow" style="color:var(--muted)">Thermomètre de gravité</div>
+      <div class="sm-eyebrow" style="color:var(--muted)">Repères de vigilance</div>
       <div class="thermo">
         <div class="tube-wrap"><div class="tube"><div class="mercure" id="mercure"></div></div><div class="bulbe" id="bulbe"></div></div>
         <div class="graduations" id="graduations"></div>
       </div>
       <div class="verdict" id="verdict"></div>
       <div style="display:flex;gap:.5rem;margin-top:.9rem;flex-wrap:wrap">
-        <a class="btn p" href="#diagnostic">📋 Voir le diagnostic</a>
+        <a class="btn p" href="#diagnostic">📋 Voir la synthèse</a>
         <button class="btn" id="raz">↺ Effacer</button>
       </div>
     </aside>
   </div>
 
-  <div class="etape" id="diagnostic"><span class="num">3</span><h2>Le diagnostic</h2></div>
+  <div class="etape" id="diagnostic"><span class="num">3</span><h2>La synthèse des faits déclarés</h2></div>
   <div class="diag" id="diag"></div>
 
   <div class="etape"><span class="num">4</span><h2>Qui contacter dans l’entreprise ?</h2></div>
-  <p class="lead">Renseignez les noms et numéros : ils apparaissent dans les conseils et sur le diagnostic imprimé. Ils restent enregistrés sur cet ordinateur uniquement.</p>
+  <p class="lead">Renseignez les noms et numéros : ils apparaissent dans les conseils et sur la synthèse imprimée. Ils restent enregistrés sur cet ordinateur uniquement.</p>
   <div class="contacts" id="contacts"></div>
 
   <h2 style="margin-top:2.4rem">⚖️ Mettre les bons mots sur les faits</h2>
   <div class="grid">
-    <div class="box"><h3>Ce que mesure l’outil</h3><ul>
-      <li>La <b>nature</b>, la <b>gravité</b>, la <b>répétition</b> et les <b>effets sur la santé</b> des faits vécus au travail.</li>
+    <div class="box"><h3>Ce que décrit l’outil</h3><ul>
+      <li>La <b>nature</b>, l’<b>intensité rapportée</b>, la <b>répétition</b> et les <b>effets ressentis sur la santé</b> des faits vécus au travail, tels que la personne les déclare.</li>
       <li>Il aide à décrire et à orienter. Il ne <b>qualifie pas</b> juridiquement une situation.</li></ul></div>
     <div class="box"><h3>Un terme juridique</h3><ul>
       <li>Le <b>harcèlement moral</b> (L1152-1) ou <b>sexuel</b> (L1153-1) et l’<b>agissement sexiste</b> (L1142-2-1) répondent à des conditions précises.</li>
@@ -172,7 +173,7 @@
   </div>
 </main>
 <a class="mini" id="mini" href="#diagnostic"></a>
-<p class="foot">PréventIA Protect · Santé mentale · Violentomètre au travail — outil original de repérage des risques psychosociaux d’origine relationnelle, sans valeur juridique. Seuls les contacts de l’entreprise sont enregistrés, sur cet ordinateur.</p>
+<p class="foot">PréventIA Protect · Santé mentale · Violentomètre au travail — outil pédagogique original de repérage et de mise en mots, sans valeur juridique ni clinique, non validé comme instrument de mesure. Seuls les contacts de l’entreprise sont enregistrés, sur cet ordinateur.</p>
 
 <script>
 /* =====================================================================
@@ -329,7 +330,7 @@ function thermometre(A) {
 
 function diagnostic(A) {
   const d = document.getElementById('diag');
-  if (!A.coches.length) { d.innerHTML = '<p class="vide">Le diagnostic s’affichera ici dès que des faits seront cochés.</p>'; return; }
+  if (!A.coches.length) { d.innerHTML = '<p class="vide">La synthèse s’affichera ici dès que des faits seront cochés.</p>'; return; }
   const FREQ = ['non précisée', 'une seule fois', 'plusieurs fois', 'régulièrement'];
   const DUR = ['non précisée', 'moins d’un mois', '1 à 6 mois', 'plus de 6 mois'];
   const repete = A.freq >= 2, installe = A.duree >= 2;
@@ -338,7 +339,7 @@ function diagnostic(A) {
 
   /* --- Synthèse rédigée --- */
   const phr = [];
-  phr.push(`Le fait le plus grave relevé se situe au niveau <b style="color:${NIV[A.global].c}">${A.global} · ${NIV[A.global].nom}</b>.`);
+  phr.push(`Parmi les faits rapportés, le plus intense se situe au repère <b style="color:${NIV[A.global].c}">${A.global} · ${NIV[A.global].nom}</b>.`);
   if (principale) phr.push(`Les difficultés relèvent surtout de la rubrique <b>${principale.nom.toLowerCase()}</b>${sources.length > 1 ? `, et touchent aussi : ${sources.slice(1).map(s => s.nom.toLowerCase()).join(', ')}` : ''}.`);
   if (A.freq || A.duree) phr.push(`Les faits se produisent <b>${FREQ[A.freq]}</b>, depuis <b>${DUR[A.duree]}</b>${repete && installe ? ' : la situation est <b>installée</b>' : ''}.`);
   if (A.sante >= 3) phr.push(`Ils ont un <b>retentissement sur la santé</b> (niveau ${A.sante}) : un avis du médecin du travail est recommandé.`);
@@ -372,7 +373,7 @@ function diagnostic(A) {
       ${FAMILLES.map(F => { const p = A.parF[F.id], c = p.max ? NIV[p.max].c : 'var(--line)';
         return `<div class="profil-l"><span>${F.ic} ${F.nom}</span><div class="barre"><i style="width:${p.max / 5 * 100}%;background:${c}"></i></div><em>${p.max ? 'niveau ' + p.max : '—'} · ${p.n} fait${p.n > 1 ? 's' : ''}</em></div>`; }).join('')}
       <div class="indic">
-        <div><small>Gravité</small><b style="color:${NIV[A.global].c}">${A.global} / 5</b></div>
+        <div><small>Intensité rapportée</small><b style="color:${NIV[A.global].c}">${A.global} / 5</b></div>
         <div><small>Répétition</small><b>${A.freq ? FREQ[A.freq] : '—'}</b></div>
         <div><small>Durée</small><b>${A.duree ? DUR[A.duree] : '—'}</b></div>
       </div>
@@ -385,8 +386,8 @@ function diagnostic(A) {
   </div>
   ${A.global >= 4 ? `<div class="appel">${A.global >= 5 ? NUM.danger : ''}${NUM.vss}${NUM.detresse}</div>` : ''}
   <div style="display:flex;gap:.5rem;margin-top:1.2rem;flex-wrap:wrap">
-    <button class="btn p" onclick="window.print()">🖨 Imprimer le diagnostic</button>
-    <span style="font-size:12px;color:var(--muted);align-self:center">Diagnostic du ${new Date().toLocaleDateString('fr-FR')} · aucune donnée enregistrée</span>
+    <button class="btn p" onclick="window.print()">🖨 Imprimer la synthèse</button>
+    <span style="font-size:12px;color:var(--muted);align-self:center">Synthèse du ${new Date().toLocaleDateString('fr-FR')} · faits cochés non enregistrés</span>
   </div>`;
 }
 
@@ -401,7 +402,7 @@ function maj() {
   thermometre(A); diagnostic(A);
   const mini = document.getElementById('mini');
   mini.classList.toggle('on', A.global > 0);
-  if (A.global) { mini.textContent = `🌡️ Niveau ${A.global} · ${NIV[A.global].court} — voir le diagnostic`; mini.style.setProperty('--mc', NIV[A.global].c); }
+  if (A.global) { mini.textContent = `🌡️ Niveau ${A.global} · ${NIV[A.global].court} — voir la synthèse`; mini.style.setProperty('--mc', NIV[A.global].c); }
 }
 
 zone.addEventListener('change', maj);

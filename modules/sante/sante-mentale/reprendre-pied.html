@@ -222,6 +222,7 @@ const ENTRETIEN=[['Accueillir','« Je suis content·e de te revoir. » Un lieu c
 const PASDIRE=['Demander le diagnostic, le traitement ou les raisons de l\'arrêt.','« Alors, ça va mieux ? » répété, ou « tu as bonne mine ».','Annoncer à l\'équipe des informations de santé.','Rattraper le retard ou confier « un petit dossier urgent » le premier jour.','Mettre la personne à l\'écart « pour la ménager » sans le lui demander.'];
 function vManager(){
   $('#manager').innerHTML=`<h2>Côté manager</h2><p class="lead">Le rôle du manager n'est pas de soigner : c'est d'organiser un retour où la personne peut retrouver sa place. On parle de travail, jamais de santé.</p>
+  <div class="note"><b>Ce que cet outil ne permet pas.</b> Le manager n'a accès à aucune note, météo ou réponse du salarié : rien n'est partagé entre les espaces. Il n'y a aucun score psychologique. L'outil ne décide ni d'un temps partiel thérapeutique, ni d'une compatibilité avec le poste, ni des conditions de reprise : elles relèvent du médecin traitant et du médecin du travail. Le manager agit sur le travail : accueil, organisation, charge, horaires, priorités, points de suivi.</div>
   <div class="g2" style="align-items:start">
     <div class="box"><h3>L'entretien de retour, en 5 temps</h3>${ENTRETIEN.map(([t,p],i)=>`<div class="step" style="margin:.6rem 0"><div class="n">${i+1}</div><div class="b"><h4>${t}</h4><p>${p}</p></div></div>`).join('')}</div>
     <div class="stack">

@@ -133,12 +133,13 @@ Légende : 🟢 **Nouveau** (version récente, utilisable) · 🟠 **Prototype**
 |---|---|
 | `rps.html` | Diagnostic RPS à 5 sources : indicateurs (mode essentiel 9 ou complet 27, tous facultatifs ; TF et TG comparés au secteur par code NAF, non interprétés sous 50 salariés), remontées, grille RPS-DU, avis des acteurs, questionnaires anonymes (baromètre PréventIA 28 items, COPSOQ lu par rapport à la référence française). Criticité Anact, rapport, **envoi des risques au DUERP**. Étapes et calculs : [`README du module`](modules/sante/sante-mentale/README.md) |
 | `indicateurs-rps.html` · `enquete-rps.html` | Saisie des indicateurs par les RH par lien sécurisé · questionnaire anonyme des salariés (aucun résultat sous 5 réponses, puis par paliers de 5) |
-| `burnout.html` | Pré-dépistage du risque de burn-out |
-| `violentometre.html` | Violentomètre centré sur les incivilités et la souffrance au travail |
-| `reperer-agir.html` | Repérer une personne en difficulté et conduite à tenir en urgence |
+| `burnout.html` | Repérage des manifestations d'épuisement professionnel (synthèse descriptive, sans score clinique) |
+| `violentometre.html` | Violentomètre : outil pédagogique de mise en mots des faits, synthèse des faits déclarés, sans qualification juridique |
+| `reperer-agir.html` | Préventeur santé mentale : repérer, dialoguer, conduite à tenir en urgence à 3 niveaux, confidentialité |
 | `premiers-jours.html` | « Mes 100 premiers jours » : accompagnement de l'intégration des nouveaux salariés, questionnaire mensuel, courbe d'évolution, conseils adaptés et aides complémentaires (hygiène de vie, ressources) |
 | `reprendre-pied.html` | « Reprendre pied » : préparer la reprise après un arrêt, fiche servant de base de réflexion pour échanger avec la santé au travail |
 | `detente.html` | Cohérence cardiaque et relaxation guidée |
+| `methodologie.html` | Méthode, données et sources : finalité et statut de chaque outil, données saisies et où elles restent, usage encadré de l'IA et jeu de tests, gouvernance, protocole d'évaluation, contexte (CESE 2025, revue BMB 2026) |
 
 </details>
 
@@ -268,7 +269,7 @@ flowchart LR
 
 **Limites assumées.** Les pondérations et la plupart des seuils sont des **conventions PréventIA**, inspirées de l'INRS et de l'Anact, non validées. Le baromètre est un outil de repérage, en cours de fiabilisation (cohérence interne, corrélation avec le COPSOQ). Le diagnostic aide l'employeur ; il ne remplace ni son évaluation des risques ni l'avis du médecin du travail.
 
-**Les autres outils du hub santé mentale** : pré-dépistage du burn-out, violentomètre, repérer et agir face à une personne en difficulté, « Mes 100 premiers jours » (intégration), « Reprendre pied » (retour après un arrêt, message au manager rédigé sans aucune information de santé), cohérence cardiaque.
+**Les autres outils du hub santé mentale** : repérage des manifestations d'épuisement professionnel, violentomètre, repérer et agir face à une personne en difficulté, « Mes 100 premiers jours » (intégration), « Reprendre pied » (retour après un arrêt, message au manager rédigé sans aucune information de santé), cohérence cardiaque.
 
 📄 Étapes, formules et exemples chiffrés : [`modules/sante/sante-mentale/README.md`](modules/sante/sante-mentale/README.md)
 

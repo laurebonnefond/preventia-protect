@@ -133,6 +133,25 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .hm .c.inv{outline:1.5px dashed var(--muted);outline-offset:-1.5px}
 @media (max-width:520px){.hm .r{grid-template-columns:1fr;gap:4px}}
 
+/* « En bref » : la suite conseillée, ce qui revient, ce qui va bien, quoi faire */
+.bref{background:linear-gradient(135deg,color-mix(in oklch,var(--tc) 12%,var(--card)),var(--card));border-radius:var(--r);padding:18px 20px;margin-top:14px;display:grid;gap:14px;border:1px solid color-mix(in oklch,var(--tc) 30%,var(--line))}
+.bref .tier{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--tc)}
+.bref .tier i{width:10px;height:10px;border-radius:50%;background:var(--tc)}
+.bref .head{font-family:var(--f-display);font-size:clamp(1.15rem,3.6vw,1.4rem);line-height:1.25;margin:4px 0 0}
+.bref .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:760px){.bref .cols{grid-template-columns:1fr}}
+.bref .col{background:var(--card);border-radius:12px;padding:12px 14px;display:grid;gap:8px;align-content:start;border-top:3px solid var(--cc)}
+.bref .col h4{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--cc);margin:0}
+.bref .col ul,.bref .col ol{margin:0;padding-left:1.1rem;display:grid;gap:6px;font-size:13.5px}
+.det{margin-top:16px}
+.det > summary{cursor:pointer;font-weight:700;font-size:15px;padding:10px 0;list-style:none;display:flex;align-items:center;gap:8px}
+.det > summary::-webkit-details-marker{display:none}
+.det > summary::before{content:'▸';color:var(--teal);transition:transform .2s}
+.det[open] > summary::before{transform:rotate(90deg)}
+.prep{display:grid;gap:6px;font-size:13.5px;margin:0;padding-left:1.1rem}
+/* Couleurs conservées à l'impression */
+.bref,.dim-card,.stack,.stack i,.hm .c,.legend-f i,.sos-line{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+
 /* Boutons */
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0}
 .btn{border:0;border-radius:12px;padding:13px 20px;font-weight:700;background:var(--grad);color:#fff;font-size:15px;display:inline-flex;align-items:center;gap:8px;box-shadow:0 6px 16px -8px oklch(45% .1 200/.8);transition:transform .15s}
@@ -181,7 +200,7 @@ footer a{color:var(--muted)}
 
 /* Apparition au défilement : la section monte en fondu, le ruban glisse, puis les questions arrivent l'une après l'autre */
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-@media print{.pp-top,.tabs,.actions,#form-area,.intro,#ai-panel{display:none!important}#results{display:block!important}body{background:#fff}}
+@media print{.pp-top,.tabs,.actions,#form-area,.intro,#ai-panel,.det > summary{display:none!important}#results{display:block!important}body{background:#fff}.panel,.bref,.dim-card{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -225,16 +244,21 @@ footer a{color:var(--muted)}
   </div>
 
   <section id="results" class="gsec" style="--acc:var(--teal)">
-    <div class="ban"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg><span>Synthèse descriptive de vos réponses</span></div>
-    <p class="muted small" style="margin:10px 0 6px">Pour chaque regroupement : combien de situations vous vivez <b>au moins une fois par semaine</b>, et la répartition de toutes vos réponses. Ce n'est ni un score clinique ni un niveau de risque.</p>
+    <div class="ban"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg><span>Votre synthèse</span></div>
+    <div class="bref" id="bref"></div>
+    <details class="det" id="det"><summary>Le détail de vos réponses</summary>
+    <p class="muted small" style="margin:4px 0 6px">Pour chaque regroupement : combien de situations vous vivez <b>au moins une fois par semaine</b>, et la répartition de toutes vos réponses. Ce n'est ni un score clinique ni un niveau de risque.</p>
     <div class="legend-f fq"><span><i style="background:var(--f0)"></i>Jamais ou quelques fois par an</span><span><i style="background:var(--f1)"></i>Une ou quelques fois par mois</span><span><i style="background:var(--f2)"></i>Une ou quelques fois par semaine</span><span><i style="background:var(--f3)"></i>Chaque jour</span></div>
     <div class="grid-dim" id="dim-scores"></div>
-    <div class="panel"><h3>Points de vigilance identifiés dans vos réponses</h3><ul class="obs" id="obs"></ul></div>
-    <div class="panel"><h3>La carte de vos 22 réponses</h3><p class="muted small" style="margin:0 0 10px">Une case par question, colorée selon la fréquence choisie. Survolez ou touchez une case pour relire la question. Les cases en pointillé sont des affirmations positives (ex. « je me sens efficace ») : pour elles, une case claire mérite l'attention. Pratique pour choisir, en entretien, les situations à approfondir.</p><div class="hm fq" id="heatmap"></div></div>
-    <div class="panel"><h3>Pistes pour la suite</h3><div id="recos"></div>
-      <p class="sos-line"><b>Vous avez des idées suicidaires, ou vous pensez qu'une personne est en danger ?</b> Appelez le <b>3114</b> (gratuit, 24 h/24) ; en cas de danger immédiat, le <b>15</b> ou le <b>112</b>. <a href="reperer-agir.html#urgence">Conduite à tenir</a></p></div>
+    <div class="panel"><h3>Ce qui revient dans vos réponses, question par question</h3><ul class="obs" id="obs"></ul></div>
+    <div class="panel"><h3>La carte de vos 22 réponses</h3><p class="muted small" style="margin:0 0 10px">Une case par question, colorée selon la fréquence choisie. Survolez ou touchez une case pour relire la question. Les cases en pointillé sont des affirmations positives (ex. « je me sens efficace ») : pour elles, une case claire mérite l'attention.</p><div class="hm fq" id="heatmap"></div></div>
+    <div class="panel"><h3>Préparer l'échange</h3><p class="muted small" style="margin:0 0 8px">Quelques notes suffisent : elles aident le médecin ou l'infirmier·e du travail à comprendre votre situation.</p>
+      <ol class="prep"><li>Depuis quand ces difficultés sont-elles présentes ? Quelque chose a-t-il changé dans le travail ?</li><li>Deux ou trois situations de travail concrètes qui pèsent le plus (une journée type, une tâche, une relation).</li><li>Ce qui vous aide aujourd'hui, au travail ou en dehors.</li><li>Ce qui pourrait changer pour que ça aille mieux.</li></ol></div>
+    </details>
+    <p class="sos-line"><b>Vous avez des idées suicidaires, ou vous pensez qu'une personne est en danger ?</b> Appelez le <b>3114</b> (gratuit, 24 h/24) ; en cas de danger immédiat, le <b>15</b> ou le <b>112</b>. <a href="reperer-agir.html#urgence">Conduite à tenir</a></p>
+    <div class="actions" style="margin:14px 0 0"><button class="btn ghost" type="button" onclick="document.getElementById('det').open=true;window.print()">🖨 Imprimer ma synthèse</button><a class="btn ghost" href="detente.html">Respirer</a></div>
     <p class="source-note"><b>Repères :</b> INRS, <i>Le syndrome d'épuisement professionnel ou burnout</i> (ED 6140) · HAS, <i>Repérage et prise en charge cliniques du syndrome d'épuisement professionnel</i> (2017) · modèles de Karasek et Siegrist.<br>
-      <b>Pas de rédaction par l'IA :</b> la synthèse ci-dessus est produite par des règles fixes, lisibles dans la <a href="methodologie.html#outils">page Méthode</a>. Une synthèse rédigée par IA ne sera proposée qu'après validation d'un jeu de tests.</p>
+      <b>Pas de rédaction par l'IA :</b> la synthèse est produite par des règles fixes, lisibles dans la <a href="methodologie.html#outils">page Méthode</a>. Une synthèse rédigée par IA ne sera proposée qu'après validation d'un jeu de tests.</p>
   </section>
 </div></main>
 
@@ -335,6 +359,7 @@ function bindReveal(){
   addEventListener('scroll',()=>requestAnimationFrame(check),{passive:true}); requestAnimationFrame(check);
 }
 addEventListener('scroll',()=>requestAnimationFrame(trackCurrent),{passive:true});
+addEventListener('beforeprint',()=>{const d=document.getElementById('det'); if(d) d.open=true;});
 
 function selectAnswer(qid, val) {
   answers[qid]=val;
@@ -378,7 +403,7 @@ function calculateBurnout() {
   document.getElementById('heatmap').innerHTML=DIMS_DEF.map(d=>`<div class="r d-${d.key}"><b>${d.short}</b><div class="cells">${of(d.key).map(q=>{const v=answers[q.id];
     return `<span class="c b${band(v)}${q.inv?' inv':''}" style="background:var(--f${band(v)})" title="${q.id.toUpperCase()} · ${q.text.replace(/"/g,'&quot;')} → ${ECHELLE[v]}" tabindex="0">${q.id.toUpperCase()}</span>`;}).join('')}</div></div>`).join('');
   document.getElementById('obs').innerHTML=buildObs();
-  document.getElementById('recos').innerHTML=buildRecos();
+  document.getElementById('bref').outerHTML=buildBref();
   const r=document.getElementById('results'); r.style.display='block'; r.scrollIntoView({behavior:'smooth',block:'start'});
 }
 
@@ -400,14 +425,43 @@ function buildObs(){
   return out.length?out.join('') : '<li>Aucun regroupement ne réunit plusieurs réponses fréquentes. Si quelque chose vous préoccupe malgré tout, vous pouvez en parler au service de santé au travail.</li>';
 }
 
-/* Pistes : toujours orientées vers le travail et vers un professionnel ; jamais d'arrêt, d'aptitude ni de traitement */
-function buildRecos(){
-  const m=lastScores, items=[];
-  items.push({t:'En parler avec un professionnel',pts:['Ces éléments peuvent constituer des points de vigilance à discuter avec le médecin du travail ou l\'infirmier·e en santé au travail.','Vous pouvez demander une visite à tout moment, sans passer par l\'employeur (Code du travail, art. R4624-34).','Vous pouvez imprimer cette synthèse pour préparer l\'échange : elle vous appartient.']});
-  if(m.org.n>=1||m.soc.n>=1) items.push({t:'Regarder du côté du travail',pts:['Il peut être utile de rechercher les facteurs professionnels susceptibles d\'être modifiés : charge, horaires, priorités, marges de manœuvre, soutien.','Dans l\'entreprise, ces facteurs relèvent de l\'évaluation des risques psychosociaux du DUERP, menée collectivement.']});
-  items.push({t:'Prendre soin de sa récupération',pts:['Des exercices de respiration ou de relaxation peuvent aider sur le moment ; ils ne remplacent pas une action sur les causes.']});
-  return items.map(r=>`<div class="reco-block" style="border-left-color:var(--teal)"><h4>${r.t}</h4><ul>${r.pts.map(p=>`<li>${p}</li>`).join('')}</ul></div>`).join('')
-    +'<div class="actions" style="margin:12px 0 0"><button class="btn ghost" type="button" onclick="window.print()">🖨 Imprimer ma synthèse</button><a class="btn ghost" href="detente.html">Respirer</a></div>';
+/* « En bref » : une suite conseillée (orientation, pas un niveau de risque) et des actions concrètes.
+   Règles : « rapidement » si Q22 au moins une fois par semaine, ou si ≥ 3 situations sur 4 hebdomadaires à la fois en épuisement émotionnel et en manifestations ;
+   « prochainement » si un regroupement réunit ≥ 2 situations hebdomadaires (≥ 2 satisfactions peu présentes pour les items positifs) ; sinon « garder un œil ». */
+const OK={ee:'Peu de fatigue émotionnelle dans vos réponses.',dp:'Vous gardez le lien avec les personnes de votre travail.',ap:'Le sentiment d\'être efficace et utile reste présent.',org:'L\'organisation du travail ne ressort pas comme une difficulté.',soc:'Vous vous sentez soutenu·e et reconnu·e.',sig:'Peu de troubles du sommeil, de fatigue physique ou de concentration.'};
+function buildBref(){
+  const m=lastScores, a=answers;
+  const plusieurs=DIMS_DEF.filter(d=>m[d.key].n>=2);
+  const vite=a.q22>=FREQ||(m.ee.n>=3&&m.sig.n>=3);
+  const tier=vite?{k:'vite',c:'var(--l2,#c2410c)',t:'Échanger rapidement',h:'Plusieurs difficultés reviennent chaque semaine. Il est conseillé d\'en parler rapidement au service de santé au travail.'}
+    :plusieurs.length?{k:'parler',c:'var(--l1,#a16207)',t:'En parler prochainement',h:'Certaines difficultés reviennent régulièrement. Il peut être utile d\'en parler lors d\'un prochain échange avec le service de santé au travail.'}
+    :{k:'veille',c:'var(--teal)',t:'Garder un œil',h:'Peu de difficultés reviennent souvent dans vos réponses. Restez attentif·ve à leur évolution.'};
+  const COURT={ee:'Fatigue émotionnelle, difficulté à récupérer',dp:'Prise de distance avec les personnes du travail',ap:'Moins le sentiment d\'être efficace ou utile',org:'Charge, autonomie ou exigences du travail',soc:'Manque de soutien ou de reconnaissance',sig:'Sommeil, fatigue physique, concentration'};
+  const revient=plusieurs.map(d=>`${COURT[d.key]} <small class="muted">(${m[d.key].n} sur ${m[d.key].tot})</small>`);
+  if(a.q22>=FREQ) revient.push('Envie de quitter votre poste à cause de la souffrance au travail');
+  const bien=DIMS_DEF.filter(d=>m[d.key].n===0).map(d=>OK[d.key]);
+  const travail=m.org.n>=1||m.soc.n>=1;
+  const faire=[];
+  if(tier.k==='vite'){
+    faire.push('Demandez un rendez-vous au service de santé au travail dans les prochains jours. C\'est possible sans passer par l\'employeur (art. R4624-34), qui n\'en connaîtra pas le contenu.');
+    if(m.sig.n>=2) faire.push('Si le sommeil, la fatigue ou votre santé physique vous inquiètent, consultez aussi votre médecin traitant.');
+  } else if(tier.k==='parler'){
+    faire.push('Parlez-en lors de votre prochaine visite, ou demandez un échange avec le médecin ou l\'infirmier·e du travail.');
+  } else {
+    faire.push('Refaites ce repérage dans quelques mois, ou si votre situation de travail change.');
+  }
+  if(tier.k!=='veille') faire.push('Imprimez cette synthèse et notez les points de « Préparer l\'échange » : elle vous appartient.');
+  if(travail) faire.push('Repérez 2 ou 3 situations de travail qui pèsent (charge, horaires, relations) : c\'est sur elles qu\'on peut agir, avec l\'entreprise.');
+  faire.push('Sur le moment, un exercice de respiration peut aider ; il ne remplace pas une action sur les causes.');
+  return `<div class="bref" id="bref" style="--tc:${tier.c}">
+    <div><span class="tier"><i></i>Suite conseillée · ${tier.t}</span><p class="head">${tier.h}</p></div>
+    <div class="cols">
+      <div class="col" style="--cc:${tier.c}"><h4>Ce qui revient souvent</h4>${revient.length?`<ul>${revient.map(x=>`<li>${x}</li>`).join('')}</ul>`:'<p class="small muted" style="margin:0">Aucune difficulté ne revient chaque semaine dans plusieurs réponses.</p>'}</div>
+      <div class="col" style="--cc:var(--l0,#15803d)"><h4>Ce qui va plutôt bien</h4>${bien.length?`<ul>${bien.map(x=>`<li>${x}</li>`).join('')}</ul>`:'<p class="small muted" style="margin:0">Aucun regroupement sans difficulté fréquente : c\'est un élément à aborder lors de l\'échange.</p>'}</div>
+      <div class="col" style="--cc:var(--teal)"><h4>Ce que vous pouvez faire</h4><ol>${faire.map(x=>`<li>${x}</li>`).join('')}</ol></div>
+    </div>
+    <p class="small muted" style="margin:0">Cette synthèse décrit vos réponses : ce n'est pas un diagnostic et elle ne dit pas si vous êtes en burn-out. La « suite conseillée » suit des règles fixes, expliquées dans la <a href="methodologie.html#outils">page Méthode</a>.</p>
+  </div>`;
 }
 
 function resetForm() {

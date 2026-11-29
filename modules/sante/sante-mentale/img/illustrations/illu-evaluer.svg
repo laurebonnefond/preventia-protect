@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img"><title>Évaluer</title><desc>Illustration d'analyse et de graphiques</desc><style>:root{--il-sauge:#D8EFEB;--il-rose:#F3E9E9;--il-mauve:#EDE9F8;--il-sable:#F4F1EA;--il-line:#145D59}.fx{fill:var(--f)}.ln{fill:none;stroke:var(--il-line);stroke-linecap:round;stroke-linejoin:round}.ln1{stroke-width:4}.ln2{stroke-width:3}</style>
+<ellipse cx="430" cy="300" rx="270" ry="220" class="fx" style="--d:0;--f:var(--il-sauge)"/><ellipse cx="235" cy="390" rx="120" ry="130" class="fx" style="--d:0;--f:var(--il-rose)"/>
+<path class="ln ln1" pathLength="1" style="--d:0" d="M170 420 L170 220 Q170 195 195 195 L545 195 Q570 195 570 220 L570 420 Z"/>
+<path class="ln ln2" pathLength="1" style="--d:1" d="M220 370 L220 315 L260 315 L260 370 M290 370 L290 270 L330 270 L330 370 M360 370 L360 235 L400 235 L400 370"/>
+<path class="ln ln2" pathLength="1" style="--d:2" d="M440 280 L485 250 L520 300 L485 345 L440 330 Z M455 290 L480 270 L505 300 L480 325 Z"/>
+<path class="ln ln1" pathLength="1" style="--d:3" d="M140 450 L600 450 L630 480 L110 480 Z"/>
+<path class="ln ln2" pathLength="1" style="--d:4" d="M650 420 C630 370 630 325 655 290 C680 255 710 245 730 250 M655 330 C630 310 605 300 585 305 M680 285 C690 260 710 240 735 225"/><path class="ln ln2" pathLength="1" style="--d:5" d="M455 365 L540 365 M455 385 L520 385 M455 405 L530 405"/></svg>

@@ -69,6 +69,22 @@ nav .links a:hover{color:var(--petrol);border-bottom-color:var(--teal-l)}
 .trust b{display:block;font-family:'DM Serif Display',serif;font-weight:400;font-size:32px;color:var(--petrol);line-height:1.1}
 .hero-art{max-width:1400px;margin:28px auto 0;padding:0 8px;--sw:1.25}
 
+/* accès direct aux modules : une pastille par module, 4 teintes, défilement horizontal sur mobile */
+.quick{margin-top:8px;padding:0 0 8px}
+.hero .quick .wrap{max-width:1180px}
+.qrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:12px}
+@media(min-width:1000px){.qrow{grid-template-columns:repeat(7,minmax(0,1fr))}}
+.q{display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 8px 16px;border-radius:20px;background:var(--card);border:1px solid var(--line);text-decoration:none;color:var(--petrol);font-size:13.5px;font-weight:500;line-height:1.25;text-align:center;transition:border-color .3s,transform .3s,background .3s}
+.q:hover,.q:focus-visible{transform:translateY(-3px);border-color:color-mix(in oklch,var(--q) 45%,var(--line));background:color-mix(in oklch,var(--q) 5%,white)}
+.q i{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:var(--q);background:color-mix(in oklch,var(--q) 11%,white);box-shadow:inset 0 0 0 1px color-mix(in oklch,var(--q) 26%,white)}
+.q i svg{display:block}
+@media(max-width:720px){
+  .quick .wrap{padding:0}
+  .qrow{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:24px;padding:4px 24px 12px;scrollbar-width:none}
+  .qrow::-webkit-scrollbar{display:none}
+  .q{flex:0 0 104px;scroll-snap-align:start}
+}
+
 /* ---------- SECTIONS ---------- */
 section{padding:112px 0}
 .kicker{font-size:14px;font-weight:500;color:var(--teal)}
@@ -230,6 +246,7 @@ footer a{color:var(--teal);text-decoration:none}
     </div>
   </div>
   <div class="hero-art" data-ill="respire" aria-hidden="true"></div>
+  <div class="quick" role="navigation" aria-label="Accès direct aux modules"><div class="wrap"><div class="qrow" id="quick"></div></div></div>
 </header>
 
 <!-- ================= ÉCOSYSTÈME ================= -->
@@ -424,6 +441,11 @@ function picto(id, size){
   const p = PICTOS[id]; if (!p) return '';
   return `<svg viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${p}</g></svg>`;
 }
+
+/* ---------- 2 bis. Accès direct sous l'accueil (4 teintes : santé, évaluer et risques, équipements, coactivité et environnement) ---------- */
+const QTEINTE = { sante:'oklch(58% .1 10)', evaluer:'oklch(60% .11 45)', risques:'oklch(60% .11 45)', equip:'oklch(54% .09 185)', coact:'oklch(54% .06 145)', env:'oklch(54% .06 145)' };
+document.getElementById('quick').innerHTML = MODULES.map(m =>
+  `<a class="q" href="${m.href}" style="--q:${QTEINTE[m.dom]}"><i>${PICTOS[m.id] ? picto(m.id,24) : m.ic}</i>${m.short}</a>`).join('');
 
 /* ---------- 2. Cartes + filtres ---------- */
 document.querySelectorAll('.persona .e[data-p]').forEach(e => e.innerHTML = picto(e.dataset.p, 24));

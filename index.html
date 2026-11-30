@@ -57,17 +57,18 @@ nav .links a:hover{color:var(--petrol);border-bottom-color:var(--teal-l)}
 .btn .bi svg{display:block}
 
 /* ---------- ACCUEIL ---------- */
-.hero{position:relative;padding:56px 0 0;text-align:center;overflow:hidden}
-.hero .wrap{max-width:980px}
+.hero{position:relative;padding:48px 0 0;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:center}
 .eyebrow{display:inline-flex;gap:8px;align-items:center;padding:7px 16px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-size:13.5px;font-weight:500;color:var(--teal)}
 .eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--teal-l)}
-.hero h1{font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(36px,4.8vw,58px);line-height:1.08;margin:24px auto 20px;color:var(--petrol);max-width:22ch;text-wrap:balance}
+.hero h1{font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(36px,4.4vw,56px);line-height:1.08;margin:22px 0 20px;color:var(--petrol);max-width:15ch;text-wrap:balance}
 .hero h1 em{font-style:italic;color:var(--teal)}
-.hero p.lead{font-size:18.5px;color:var(--muted);max-width:600px;margin:0 auto 34px;text-wrap:pretty}
-.hero-btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
-.trust{display:flex;gap:44px;justify-content:center;flex-wrap:wrap;margin-top:36px;font-size:14px;color:var(--muted)}
+.hero p.lead{font-size:18px;color:var(--muted);max-width:520px;margin:0 0 32px;text-wrap:pretty}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+.trust{display:flex;gap:40px;flex-wrap:wrap;margin-top:36px;font-size:14px;color:var(--muted)}
 .trust b{display:block;font-family:'DM Serif Display',serif;font-weight:400;font-size:32px;color:var(--petrol);line-height:1.1}
-.hero-art{max-width:1400px;margin:28px auto 0;padding:0 8px;--sw:1.25}
+.hero-art{--sw:2.8;margin-right:-24px}
+.quick{margin-top:40px!important}
 
 /* accès direct aux modules : une pastille par module, 4 teintes, défilement horizontal sur mobile */
 .quick{margin-top:8px;padding:0 0 8px}
@@ -113,6 +114,27 @@ section{padding:112px 0}
 .eco .node text.lb{font-size:15.5px;font-weight:500;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
 .eco .dot-new{fill:var(--terra);stroke:#fff;stroke-width:2.5}
 .eco .legende text{font-size:13px;fill:var(--muted);dominant-baseline:central}
+.eco .halo{fill:url(#halo)}
+.eco .port{fill:var(--card);stroke:var(--c);stroke-width:1.5;opacity:0;transition:opacity .6s var(--d),r .25s}
+#hub.on .port{opacity:1}
+.eco .node{transition:opacity .8s ease-out var(--d),transform .3s}
+.eco .node:hover,.eco .node:focus-visible,.eco .node.act{transform:translateY(-3px)}
+.eco .node.act .disc{fill:color-mix(in oklch,var(--c) 24%,white);stroke:var(--c);stroke-width:1.8}
+.eco .link.act{stroke-opacity:1;stroke-width:2.2}
+.eco .port.act{r:6;fill:var(--c)}
+.eco .node:focus{outline:none}
+.eco .core-txt{transition:opacity .25s}
+#hub.hov .core-def{opacity:0}#hub:not(.hov) .core-mod{opacity:0}
+.eco-list{display:none}
+@media(max-width:720px){
+  .eco svg#hub{display:none}
+  .eco-list{display:grid;gap:22px;margin-top:32px;text-align:left}
+  .eco-list h3{font-size:14px;font-weight:600;color:var(--c);margin-bottom:10px;display:flex;gap:8px;align-items:center}
+  .eco-list h3::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--c)}
+  .eco-list div.r{display:flex;flex-wrap:wrap;gap:8px}
+  .eco-list a{display:inline-flex;align-items:center;gap:8px;padding:8px 14px 8px 8px;min-height:44px;border-radius:99px;border:1px solid var(--line);text-decoration:none;font-size:14.5px;color:var(--petrol);background:var(--card)}
+  .eco-list a i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:var(--c);background:color-mix(in oklch,var(--c) 11%,white)}
+}
 .eco .core-ring{fill:none;stroke:var(--teal-l);stroke-width:1.2;stroke-dasharray:1;stroke-dashoffset:1}
 #hub.on .core-ring{stroke-dashoffset:0;transition:stroke-dashoffset 1.6s cubic-bezier(.45,.05,.35,1)}
 
@@ -213,7 +235,7 @@ footer a{color:var(--teal);text-decoration:none}
   .who-grid,.data,.cta{grid-template-columns:1fr}
   .who-art{max-width:360px}.cta-art{max-width:320px}
   .data{padding:40px 26px}.cta{padding:40px 26px}
-  .hero-art{--sw:1.1}
+  .hero-grid{grid-template-columns:1fr;gap:12px}.hero-txt{text-align:center}.hero h1,.hero p.lead{margin-inline:auto}.hero-btns,.trust{justify-content:center}.hero-art{max-width:560px;margin:0 auto;--sw:3.2}
 }
 @media(max-width:560px){
   .logo small,nav .btn{display:none}
@@ -239,7 +261,7 @@ footer a{color:var(--teal);text-decoration:none}
 
 <!-- ================= HERO ================= -->
 <header class="hero">
-  <div class="wrap">
+  <div class="wrap hero-grid"><div class="hero-txt">
     <span class="eyebrow"><i></i>Plateforme de prévention augmentée par l’IA</span>
     <h1>Toute la santé-sécurité de l’entreprise, <em>sur un seul cockpit</em></h1>
     <p class="lead">DUERP, habilitations, EPI, infirmerie, coactivité, ICPE et RSE : des modules reliés entre eux, conçus par une infirmière de santé au travail préventrice.</p>
@@ -253,7 +275,7 @@ footer a{color:var(--teal);text-decoration:none}
       <div><b>CSV</b>prêt Power BI</div>
     </div>
   </div>
-  <div class="hero-art" data-ill="respire" aria-hidden="true"></div>
+  <div class="hero-art" data-ill="dos-a-dos" aria-hidden="true"></div></div>
   <div class="quick" role="navigation" aria-label="Accès direct aux modules"><div class="wrap"><div class="qrow" id="quick"></div></div></div>
 </header>
 
@@ -267,6 +289,7 @@ footer a{color:var(--teal);text-decoration:none}
     <svg id="hub" viewBox="0 -10 980 640" role="img" aria-label="Carte des modules PréventIA Protect"></svg>
     <div class="eco-fig eco-h" data-ill="duo-homme" aria-hidden="true"></div>
   </div>
+  <div class="eco-list" id="ecoList"></div>
 </div></section>
 
 <!-- ================= MODULES ================= -->
@@ -483,31 +506,65 @@ filters.onclick = e => {
    Pictogrammes au trait (grille 24 × 24) : une seule famille graphique pour toute la couronne.
    Pour un nouveau module : ajouter son id ici, sinon l'emoji du module est utilisé. */
 (function hub(){
-  const svg = document.getElementById('hub'), cx = 490, cy = 300, rx = 400, ry = 245, n = MODULES.length, R = 96;
-  let s = `<circle cx="${cx}" cy="${cy}" r="${R+18}" fill="oklch(95.5% .025 185)"/>
-    <circle class="core-ring" pathLength="1" cx="${cx}" cy="${cy}" r="${R+30}"/>
-    <text x="${cx}" y="${cy-6}" text-anchor="middle" fill="oklch(38% .06 205)" style="font:30px 'DM Serif Display',serif">PréventIA</text>
-    <text x="${cx}" y="${cy+26}" text-anchor="middle" fill="oklch(38% .06 205)" style="font:30px 'DM Serif Display',serif">Protect</text>
-    <text x="${cx}" y="${cy+56}" text-anchor="middle" fill="oklch(54% .09 185)" style="font:500 12px 'DM Sans'">santé · sécurité · environnement</text>`;
+  const svg = document.getElementById('hub'), cx = 490, cy = 300, rx = 400, ry = 245, n = MODULES.length, R = 96, RING = R + 30;
+  /* phrase courte pour le centre : début de la description, coupé au mot */
+  const court = p => { const t = p.split('. ')[0]; return t.length > 80 ? t.slice(0, 78).replace(/\s+\S*$/, '') + '…' : t; };
+  const lignes = (t, max) => { const out = []; let l = ''; t.split(' ').forEach(w => { if ((l + ' ' + w).trim().length > max) { out.push(l.trim()); l = w; } else l += ' ' + w; }); if (l.trim()) out.push(l.trim()); return out.slice(0, 3); };
+  let s = `<defs><radialGradient id="halo"><stop offset=".55" stop-color="oklch(92% .05 200)" stop-opacity=".55"/><stop offset="1" stop-color="oklch(92% .05 200)" stop-opacity="0"/></radialGradient></defs>
+    <circle class="halo" cx="${cx}" cy="${cy}" r="${R+70}"/>
+    <circle cx="${cx}" cy="${cy}" r="${R+12}" fill="oklch(97% .02 190)" stroke="oklch(88% .04 190)" stroke-width="1"/>
+    <circle class="core-ring" pathLength="1" cx="${cx}" cy="${cy}" r="${RING}"/>
+    <g class="core-txt core-def">
+      <text x="${cx}" y="${cy-6}" text-anchor="middle" fill="oklch(38% .06 205)" style="font:30px 'DM Serif Display',serif">PréventIA</text>
+      <text x="${cx}" y="${cy+26}" text-anchor="middle" fill="oklch(38% .06 205)" style="font:30px 'DM Serif Display',serif">Protect</text>
+      <text x="${cx}" y="${cy+56}" text-anchor="middle" fill="oklch(54% .09 185)" style="font:500 12px 'DM Sans'">survolez un module</text></g>
+    <g class="core-txt core-mod" id="coreMod"></g>`;
+  const ports = [], links = [];
   const nodes = MODULES.map((m,i) => {
     const a = -Math.PI/2 + i * 2*Math.PI/n, x = cx + rx*Math.cos(a), y = cy + ry*Math.sin(a);
     const c = DOMAINS[m.dom].color, d = (0.25 + i*0.09).toFixed(2);
-    // trait courbe, du cercle central au bord du module (comme dessiné à main levée)
-    const sx = cx + (R+34)*Math.cos(a), sy = cy + (R+34)*Math.sin(a);
+    const sx = cx + RING*Math.cos(a), sy = cy + RING*Math.sin(a);
     const dx = x-sx, dy = y-sy, L = Math.hypot(dx,dy), ex = x - dx/L*38, ey = y - dy/L*38;
     const mx = (sx+ex)/2 - dy/L*22, my = (sy+ey)/2 + dx/L*22;
-    s += `<path class="link" pathLength="1" style="--c:${c};--d:${d}s" d="M${sx.toFixed(1)} ${sy.toFixed(1)}Q${mx.toFixed(1)} ${my.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}"/>`;
+    links.push(`<path class="link" data-i="${i}" pathLength="1" style="--c:${c};--d:${d}s" d="M${sx.toFixed(1)} ${sy.toFixed(1)}Q${mx.toFixed(1)} ${my.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}"/>`);
+    ports.push(`<circle class="port" data-i="${i}" style="--c:${c};--d:${(+d+0.9).toFixed(2)}s" cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="4"/>`);
     const pic = PICTOS[m.id]
       ? `<g class="pic" transform="translate(${x-13} ${y-13}) scale(1.083)"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${PICTOS[m.id]}</g></g>`
       : `<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" style="font-size:24px">${m.ic}</text>`;
-    return `<a href="${m.href}" class="node" style="--c:${c};--d:${(+d+0.6).toFixed(2)}s"><title>${m.t}</title>
+    return `<a href="${m.href}" class="node" data-i="${i}" style="--c:${c};--d:${(+d+0.6).toFixed(2)}s"><title>${m.t}</title>
       <circle class="disc" cx="${x}" cy="${y}" r="32"/>${pic}
       <text class="lb" x="${x}" y="${y+50}">${m.short}</text>
       ${m.st==='new'?`<circle class="dot-new" cx="${x+24}" cy="${y-24}" r="6"/>`:''}</a>`;
   });
   const legende = `<g class="legende"><circle class="dot-new" cx="26" cy="8" r="6"/><text x="40" y="8">Nouveau module</text></g>`;
-  svg.innerHTML = s + nodes.join('') + legende;
+  svg.innerHTML = s + links.join('') + ports.join('') + nodes.join('') + legende;
+
+  /* survol / focus : le module s'élève, sa liaison et son point s'éclairent, le centre affiche sa description */
+  const core = svg.querySelector('#coreMod');
+  const actif = i => {
+    svg.querySelectorAll('.act').forEach(e => e.classList.remove('act'));
+    if (i == null) { svg.classList.remove('hov'); return; }
+    svg.querySelectorAll(`[data-i="${i}"]`).forEach(e => e.classList.add('act'));
+    const m = MODULES[i], c = DOMAINS[m.dom].color;
+    const L = lignes(court(m.p), 24);
+    core.innerHTML = `<text x="${cx}" y="${cy-40}" text-anchor="middle" fill="${c}" style="font:500 11.5px 'DM Sans'">${DOMAINS[m.dom].label}</text>
+      <text x="${cx}" y="${cy-12}" text-anchor="middle" fill="oklch(38% .06 205)" style="font:21px 'DM Serif Display',serif">${m.short}</text>
+      ${L.map((l,k)=>`<text x="${cx}" y="${cy+14+k*17}" text-anchor="middle" fill="oklch(45% .03 215)" style="font:12.5px 'DM Sans'">${l}</text>`).join('')}`;
+    svg.classList.add('hov');
+  };
+  svg.querySelectorAll('.node').forEach(a => {
+    const i = a.dataset.i;
+    a.addEventListener('mouseenter', () => actif(i)); a.addEventListener('focus', () => actif(i));
+    a.addEventListener('mouseleave', () => actif(null)); a.addEventListener('blur', () => actif(null));
+  });
+
+  /* mobile : la carte devient une liste par domaine */
+  document.getElementById('ecoList').innerHTML = Object.entries(DOMAINS).map(([k,D]) => {
+    const ms = MODULES.filter(m => m.dom === k); if (!ms.length) return '';
+    return `<div style="--c:${D.color}"><h3>${D.label}</h3><div class="r">${ms.map(m => `<a href="${m.href}"><i>${PICTOS[m.id] ? picto(m.id,18) : m.ic}</i>${m.short}</a>`).join('')}</div></div>`;
+  }).join('');
 })();
+
 
 /* ---------- 4. Cockpit : lit les données des modules (localStorage), sinon démo ---------- */
 (function cockpit(){

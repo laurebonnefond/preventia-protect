@@ -123,9 +123,17 @@ section{padding:112px 0}
 .eco .port.act{r:6;fill:var(--c)}
 .eco .node:focus{outline:none}
 .eco .core-txt{transition:opacity .25s}
+.eco .link.trunk{stroke-width:2;stroke-opacity:.7}
+.eco .link.trunk.act{stroke-width:3}
+.eco .dom{cursor:pointer;opacity:0;transition:opacity .8s ease-out var(--d),transform .3s}
+#hub.on .dom{opacity:1}
+.eco .dom rect{fill:color-mix(in oklch,var(--c) 10%,white);stroke:color-mix(in oklch,var(--c) 40%,white);stroke-width:1.2;transition:fill .25s,stroke .25s}
+.eco .dom text{font:600 13.5px 'DM Sans',sans-serif;fill:var(--c);text-anchor:middle;dominant-baseline:central}
+.eco .dom:hover rect,.eco .dom:focus-visible rect,.eco .dom.act rect{fill:color-mix(in oklch,var(--c) 22%,white);stroke:var(--c)}
+.eco .dom:focus{outline:none}
 #hub.hov .core-def{opacity:0}#hub:not(.hov) .core-mod{opacity:0}
 .eco-list{display:none}
-@media(max-width:720px){
+@media(max-width:560px){
   .eco svg#hub{display:none}
   .eco-list{display:grid;gap:22px;margin-top:32px;text-align:left}
   .eco-list h3{font-size:14px;font-weight:600;color:var(--c);margin-bottom:10px;display:flex;gap:8px;align-items:center}
@@ -334,7 +342,7 @@ footer a{color:var(--teal);text-decoration:none}
   <p class="sub">Chaque module alimente les autres : une habilitation expirée remonte au cockpit, un AT de l’infirmerie nourrit le DUERP, un plan de prévention s’appuie sur le référentiel des entreprises extérieures.</p>
   <div class="eco-stage">
     <div class="eco-fig eco-f" data-ill="duo-femme" aria-hidden="true"></div>
-    <svg id="hub" viewBox="0 -10 980 640" role="img" aria-label="Carte des modules PréventIA Protect"></svg>
+    <svg id="hub" viewBox="0 0 1000 720" role="img" aria-label="Carte des modules PréventIA Protect"></svg>
     <div class="eco-fig eco-h" data-ill="duo-homme" aria-hidden="true"></div>
   </div>
   <div class="eco-list" id="ecoList"></div>
@@ -525,64 +533,104 @@ filters.onclick = e => {
    Pictogrammes au trait (grille 24 × 24) : une seule famille graphique pour toute la couronne.
    Pour un nouveau module : ajouter son id ici, sinon l'emoji du module est utilisé. */
 (function hub(){
-  const svg = document.getElementById('hub'), cx = 490, cy = 300, rx = 400, ry = 245, n = MODULES.length, R = 96, RING = R + 30;
-  /* phrase courte pour le centre : début de la description, coupé au mot */
+  /* Étoile ramifiée : cockpit au centre → 6 familles → leurs modules.
+     Tout se construit depuis DOMAINS et MODULES : un nouveau module trouve sa place tout seul. */
+  const svg = document.getElementById('hub'), cx = 500, cy = 360, R = 78, RING = 100;
+  const DRX = 248, DRY = 170, MRX = 432, MRY = 292;
+  const COURT = { evaluer:'Évaluer', equip:'Équipements', sante:'Santé', coact:'Coactivité', env:'Environnement', risques:'Risques' };
   const court = p => { const t = p.split('. ')[0]; return t.length > 80 ? t.slice(0, 78).replace(/\s+\S*$/, '') + '…' : t; };
   const lignes = (t, max) => { const out = []; let l = ''; t.split(' ').forEach(w => { if ((l + ' ' + w).trim().length > max) { out.push(l.trim()); l = w; } else l += ' ' + w; }); if (l.trim()) out.push(l.trim()); return out.slice(0, 3); };
-  let s = `<defs><radialGradient id="halo"><stop offset=".55" stop-color="oklch(92% .05 200)" stop-opacity=".55"/><stop offset="1" stop-color="oklch(92% .05 200)" stop-opacity="0"/></radialGradient></defs>
-    <circle class="halo" cx="${cx}" cy="${cy}" r="${R+70}"/>
-    <circle cx="${cx}" cy="${cy}" r="${R+12}" fill="oklch(97% .02 190)" stroke="oklch(88% .04 190)" stroke-width="1"/>
+  const P = (rx, ry, a) => [cx + rx*Math.cos(a), cy + ry*Math.sin(a)];
+  const courbe = (x1,y1,x2,y2,bend) => { const dx=x2-x1, dy=y2-y1, L=Math.hypot(dx,dy)||1;
+    return `M${x1.toFixed(1)} ${y1.toFixed(1)}Q${((x1+x2)/2 - dy/L*bend).toFixed(1)} ${((y1+y2)/2 + dx/L*bend).toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`; };
+  const raccourcir = (x1,y1,x2,y2,a,b) => { const dx=x2-x1, dy=y2-y1, L=Math.hypot(dx,dy)||1; return [x1+dx/L*a, y1+dy/L*a, x2-dx/L*b, y2-dy/L*b]; };
+
+  /* répartition des angles : un secteur par famille, proportionnel à son nombre de modules */
+  const doms = Object.keys(DOMAINS).filter(k => MODULES.some(m => m.dom === k));
+  const GAP = 0.16, slot = (2*Math.PI - GAP*doms.length) / MODULES.length;
+  let ang = -Math.PI/2 - slot*1.5;
+  const place = [];                      // [{m, i, a}]
+  const domA = {};
+  doms.forEach(k => {
+    const ms = MODULES.map((m,i) => ({m,i})).filter(o => o.m.dom === k);
+    const a0 = ang;
+    ms.forEach(o => { place.push({ ...o, a: ang + slot/2 }); ang += slot; });
+    domA[k] = (a0 + ang) / 2; ang += GAP;
+  });
+
+  let defs = `<defs><radialGradient id="halo"><stop offset=".5" stop-color="oklch(92% .05 200)" stop-opacity=".6"/><stop offset="1" stop-color="oklch(92% .05 200)" stop-opacity="0"/></radialGradient></defs>`;
+  let core = `<circle class="halo" cx="${cx}" cy="${cy}" r="${R+80}"/>
+    <circle cx="${cx}" cy="${cy}" r="${R+10}" fill="oklch(97% .02 190)" stroke="oklch(88% .04 190)" stroke-width="1"/>
     <circle class="core-ring" pathLength="1" cx="${cx}" cy="${cy}" r="${RING}"/>
     <g class="core-txt core-def">
-      <text x="${cx}" y="${cy-6}" text-anchor="middle" fill="oklch(38% .06 205)" style="font:30px 'DM Serif Display',serif">PréventIA</text>
-      <text x="${cx}" y="${cy+26}" text-anchor="middle" fill="oklch(38% .06 205)" style="font:30px 'DM Serif Display',serif">Protect</text>
-      <text x="${cx}" y="${cy+56}" text-anchor="middle" fill="oklch(54% .09 185)" style="font:500 12px 'DM Sans'">survolez un module</text></g>
+      <text x="${cx}" y="${cy-4}" text-anchor="middle" fill="oklch(38% .06 205)" style="font:26px 'DM Serif Display',serif">PréventIA</text>
+      <text x="${cx}" y="${cy+24}" text-anchor="middle" fill="oklch(38% .06 205)" style="font:26px 'DM Serif Display',serif">Protect</text>
+      <text x="${cx}" y="${cy+48}" text-anchor="middle" fill="oklch(54% .09 185)" style="font:500 11px 'DM Sans'">survolez un module</text></g>
     <g class="core-txt core-mod" id="coreMod"></g>`;
-  const ports = [], links = [];
-  const nodes = MODULES.map((m,i) => {
-    const a = -Math.PI/2 + i * 2*Math.PI/n, x = cx + rx*Math.cos(a), y = cy + ry*Math.sin(a);
-    const c = DOMAINS[m.dom].color, d = (0.25 + i*0.09).toFixed(2);
-    const sx = cx + RING*Math.cos(a), sy = cy + RING*Math.sin(a);
-    const dx = x-sx, dy = y-sy, L = Math.hypot(dx,dy), ex = x - dx/L*38, ey = y - dy/L*38;
-    const mx = (sx+ex)/2 - dy/L*22, my = (sy+ey)/2 + dx/L*22;
-    links.push(`<path class="link" data-i="${i}" pathLength="1" style="--c:${c};--d:${d}s" d="M${sx.toFixed(1)} ${sy.toFixed(1)}Q${mx.toFixed(1)} ${my.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}"/>`);
-    ports.push(`<circle class="port" data-i="${i}" style="--c:${c};--d:${(+d+0.9).toFixed(2)}s" cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="4"/>`);
-    const pic = PICTOS[m.id]
-      ? `<g class="pic" transform="translate(${x-13} ${y-13}) scale(1.083)"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${PICTOS[m.id]}</g></g>`
-      : `<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" style="font-size:24px">${m.ic}</text>`;
-    return `<a href="${m.href}" class="node" data-i="${i}" style="--c:${c};--d:${(+d+0.6).toFixed(2)}s"><title>${m.t}</title>
-      <circle class="disc" cx="${x}" cy="${y}" r="32"/>${pic}
-      <text class="lb" x="${x}" y="${y+50}">${m.short}</text>
-      ${m.st==='new'?`<circle class="dot-new" cx="${x+24}" cy="${y-24}" r="6"/>`:''}</a>`;
-  });
-  const legende = `<g class="legende"><circle class="dot-new" cx="26" cy="8" r="6"/><text x="40" y="8">Nouveau module</text></g>`;
-  svg.innerHTML = s + links.join('') + ports.join('') + nodes.join('') + legende;
+  const links = [], ports = [], domNodes = [], nodes = [];
 
-  /* survol / focus : le module s'élève, sa liaison et son point s'éclairent, le centre affiche sa description */
-  const core = svg.querySelector('#coreMod');
-  const actif = i => {
-    svg.querySelectorAll('.act').forEach(e => e.classList.remove('act'));
-    if (i == null) { svg.classList.remove('hov'); return; }
-    svg.querySelectorAll(`[data-i="${i}"]`).forEach(e => e.classList.add('act'));
-    const m = MODULES[i], c = DOMAINS[m.dom].color;
-    const L = lignes(court(m.p), 24);
-    core.innerHTML = `<text x="${cx}" y="${cy-40}" text-anchor="middle" fill="${c}" style="font:500 11.5px 'DM Sans'">${DOMAINS[m.dom].label}</text>
-      <text x="${cx}" y="${cy-12}" text-anchor="middle" fill="oklch(38% .06 205)" style="font:21px 'DM Serif Display',serif">${m.short}</text>
-      ${L.map((l,k)=>`<text x="${cx}" y="${cy+14+k*17}" text-anchor="middle" fill="oklch(45% .03 215)" style="font:12.5px 'DM Sans'">${l}</text>`).join('')}`;
+  /* 1er niveau : centre → familles */
+  doms.forEach((k, j) => {
+    const a = domA[k], c = DOMAINS[k].color, [dx, dy] = P(DRX, DRY, a), [sx, sy] = P(RING, RING, a);
+    const w = COURT[k].length * 7.4 + 30, d = (0.2 + j*0.12).toFixed(2);
+    const [x1,y1,x2,y2] = raccourcir(sx, sy, dx, dy, 0, Math.min(w/2, 26) + 4);
+    links.push(`<path class="link trunk" data-d="${k}" pathLength="1" style="--c:${c};--d:${d}s" d="${courbe(x1,y1,x2,y2,10)}"/>`);
+    ports.push(`<circle class="port" data-d="${k}" style="--c:${c};--d:${(+d+0.5).toFixed(2)}s" cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="4.5"/>`);
+    domNodes.push(`<a class="dom" href="#modules" data-f="${k}" data-d="${k}" style="--c:${c};--d:${(+d+0.6).toFixed(2)}s"><title>${DOMAINS[k].label}</title>
+      <rect x="${(dx-w/2).toFixed(1)}" y="${(dy-15).toFixed(1)}" width="${w.toFixed(1)}" height="30" rx="15"/>
+      <text x="${dx.toFixed(1)}" y="${dy.toFixed(1)}">${COURT[k]}</text></a>`);
+  });
+
+  /* 2e niveau : familles → modules */
+  place.forEach(({m, i, a}, n) => {
+    const k = m.dom, c = DOMAINS[k].color, [dx, dy] = P(DRX, DRY, domA[k]), [x, y] = P(MRX, MRY, a);
+    const w = COURT[k].length * 7.4 + 30, d = (1 + n*0.07).toFixed(2);
+    /* module au-dessus de sa famille : la branche arrive sous son nom, pour ne pas le barrer */
+    const dessus = y < dy - 30, ty = dessus ? y + 62 : y;
+    const [x1,y1,x2,y2] = raccourcir(dx, dy, x, ty, Math.min(w/2, 30), dessus ? 4 : 36);
+    links.push(`<path class="link" data-i="${i}" data-d="${k}" pathLength="1" style="--c:${c};--d:${d}s" d="${courbe(x1,y1,x2,y2,(a>domA[k]?-1:1)*14)}"/>`);
+    const pic = PICTOS[m.id]
+      ? `<g class="pic" transform="translate(${(x-13).toFixed(1)} ${(y-13).toFixed(1)}) scale(1.083)"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${PICTOS[m.id]}</g></g>`
+      : `<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" style="font-size:24px">${m.ic}</text>`;
+    nodes.push(`<a href="${m.href}" class="node" data-i="${i}" data-d="${k}" style="--c:${c};--d:${(+d+0.5).toFixed(2)}s"><title>${m.t}</title>
+      <circle class="disc" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="30"/>${pic}
+      <text class="lb" x="${x.toFixed(1)}" y="${(y+48).toFixed(1)}">${m.short}</text>
+      ${m.st==='new'?`<circle class="dot-new" cx="${(x+22).toFixed(1)}" cy="${(y-22).toFixed(1)}" r="6"/>`:''}</a>`);
+  });
+  const legende = `<g class="legende"><circle class="dot-new" cx="26" cy="14" r="6"/><text x="40" y="14">Nouveau module</text></g>`;
+  svg.setAttribute('viewBox', '0 0 1000 720');
+  svg.innerHTML = defs + core + links.join('') + ports.join('') + domNodes.join('') + nodes.join('') + legende;
+
+  /* survol / focus : la branche s'éclaire du centre jusqu'au module ; le centre affiche la description */
+  const coreMod = svg.querySelector('#coreMod');
+  const eteindre = () => { svg.querySelectorAll('.act').forEach(e => e.classList.remove('act')); svg.classList.remove('hov'); };
+  const montrer = (titre, sous, texte, c) => {
+    const L = lignes(texte, 22);
+    coreMod.innerHTML = `<text x="${cx}" y="${cy-34}" text-anchor="middle" fill="${c}" style="font:500 11px 'DM Sans'">${sous}</text>
+      <text x="${cx}" y="${cy-8}" text-anchor="middle" fill="oklch(38% .06 205)" style="font:19px 'DM Serif Display',serif">${titre}</text>
+      ${L.map((l,k)=>`<text x="${cx}" y="${cy+14+k*15}" text-anchor="middle" fill="oklch(45% .03 215)" style="font:11.5px 'DM Sans'">${l}</text>`).join('')}`;
     svg.classList.add('hov');
   };
-  svg.querySelectorAll('.node').forEach(a => {
-    const i = a.dataset.i;
-    a.addEventListener('mouseenter', () => actif(i)); a.addEventListener('focus', () => actif(i));
-    a.addEventListener('mouseleave', () => actif(null)); a.addEventListener('blur', () => actif(null));
-  });
+  const surModule = i => { eteindre(); const m = MODULES[i], k = m.dom;
+    svg.querySelectorAll(`[data-i="${i}"], .trunk[data-d="${k}"], .port[data-d="${k}"], .dom[data-d="${k}"]`).forEach(e => e.classList.add('act'));
+    montrer(m.short, DOMAINS[k].label, court(m.p), DOMAINS[k].color); };
+  const surFamille = k => { eteindre(); const ms = MODULES.filter(m => m.dom === k);
+    svg.querySelectorAll(`[data-d="${k}"]`).forEach(e => e.classList.add('act'));
+    montrer(DOMAINS[k].label, ms.length + (ms.length > 1 ? ' modules' : ' module'), ms.map(m => m.short).join(' · '), DOMAINS[k].color); };
+  svg.querySelectorAll('.node').forEach(a => { const i = a.dataset.i;
+    a.addEventListener('mouseenter', () => surModule(i)); a.addEventListener('focus', () => surModule(i));
+    a.addEventListener('mouseleave', eteindre); a.addEventListener('blur', eteindre); });
+  svg.querySelectorAll('.dom').forEach(a => { const k = a.dataset.f;
+    a.addEventListener('mouseenter', () => surFamille(k)); a.addEventListener('focus', () => surFamille(k));
+    a.addEventListener('mouseleave', eteindre); a.addEventListener('blur', eteindre);
+    /* clic sur une famille : on descend aux cartes, filtrées sur cette famille */
+    a.addEventListener('click', () => { const b = document.querySelector(`#filters button[data-f="${k}"]`); if (b) b.click(); }); });
 
-  /* mobile : la carte devient une liste par domaine */
-  document.getElementById('ecoList').innerHTML = Object.entries(DOMAINS).map(([k,D]) => {
-    const ms = MODULES.filter(m => m.dom === k); if (!ms.length) return '';
-    return `<div style="--c:${D.color}"><h3>${D.label}</h3><div class="r">${ms.map(m => `<a href="${m.href}"><i>${PICTOS[m.id] ? picto(m.id,18) : m.ic}</i>${m.short}</a>`).join('')}</div></div>`;
-  }).join('');
+  /* très petits écrans : liste par famille */
+  document.getElementById('ecoList').innerHTML = doms.map(k => { const D = DOMAINS[k], ms = MODULES.filter(m => m.dom === k);
+    return `<div style="--c:${D.color}"><h3>${D.label}</h3><div class="r">${ms.map(m => `<a href="${m.href}"><i>${PICTOS[m.id] ? picto(m.id,18) : m.ic}</i>${m.short}</a>`).join('')}</div></div>`; }).join('');
 })();
+
 
 
 /* ---------- 4. Cockpit : lit les données des modules (localStorage), sinon démo ---------- */

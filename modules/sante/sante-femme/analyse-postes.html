@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Conditions de travail par poste</title>
+<title>Pistes d'amélioration par poste</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap">
 <link rel="stylesheet" href="femme.css">
@@ -32,8 +32,8 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 <header class="pp-top gut"><div class="in">
   <a class="back" href="index.html">← Santé de la femme</a>
   <div class="ico" aria-hidden="true" style="background:linear-gradient(135deg,var(--acc),oklch(68% .12 50))"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div>
-  <div><small>PréventIA Protect · Santé de la femme</small><h1>Conditions de travail par poste</h1></div>
-  <span class="sp"></span><span class="pill">Analyse collective</span>
+  <div><small>PréventIA Protect · Santé de la femme</small><h1>Pistes d'amélioration par poste</h1></div>
+  <span class="sp"></span><span class="pill">Prévention collective</span>
 </div></header>
 <main class="gut" id="app"></main>
 <aside class="gut lecture" role="note"><div class="in"><span aria-hidden="true">⚕️</span><p><b>Aide à la décision, pas un diagnostic.</b> Les enquêtes reposent sur le volontariat : elles ne mesurent pas une fréquence dans l'entreprise et n'établissent aucun lien de cause avec le travail. Le classement sert à choisir où regarder d'abord, avec le médecin du travail, les salariées et le CSE.</p></div></aside>
@@ -145,7 +145,7 @@ function exemple(){
 function vue(){
   const T={endo:taux('endo'),meno:taux('meno')}, absEtab=+lire('pp_femme_abs_etab','')||null, L=(T.endo||T.meno)?scorer(T,absEtab):[];
   const camps=o=>lire(OUTILS[o].K,[]);
-  app.innerHTML=`<div class="intro"><div><p class="eyebrow">Analyse collective</p><h2>Où aménager en premier ?</h2>
+  app.innerHTML=`<div class="intro"><div><p class="eyebrow">Prévention collective</p><h2>Où agir en premier ?</h2>
     <p class="muted">Croise les résultats regroupés des enquêtes EndoPrév et MénoPrév avec la liste des postes (contraintes, effectif féminin, indicateurs) pour classer les postes à examiner en priorité. Chaque score est détaillé et expliqué. Les aménagements individuels restent décidés par le médecin du travail.</p></div></div>
   <div class="card grid"><h3>1. Résultats d'enquête</h3>
     ${['endo','meno'].map(o=>`<div class="src-l"><b>${OUTILS[o].l}</b>${RES[o]?`<span class="small">✓ ${esc(RES[o].label)}</span>`:'<span class="small muted">non chargé</span>'}

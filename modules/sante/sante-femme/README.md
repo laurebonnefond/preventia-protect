@@ -11,7 +11,7 @@ Ce module rassemble six outils de prévention, des étapes de vie des femmes au 
 | **MénoPrév** | `menoprev.html` · `meno-data.js` · `meno-metiers.js` | Salariées, infirmier·e, RH, CSE | Ménopause et travail : symptômes croisés avec le poste, suivi, enquête collective |
 | **MaterPrév** | `materprev.html` | Salariées, infirmier·e, employeur | Grossesse et allaitement : expositions interdites ou à aménager, droits, congé |
 | **Droits et aménagements** | `assistant-droits.html` · `droits-data.js` | Salariées, infirmier·e, managers | Assistant qui répond uniquement à partir de fiches vérifiées et cite chaque source |
-| **Postes à aménager en priorité** | `analyse-postes.html` | Infirmier·e, médecin du travail, RH, CSE | Croise les résultats des enquêtes et les postes pour cibler les aménagements |
+| **Conditions de travail par poste** | `analyse-postes.html` | Infirmier·e, médecin du travail, RH, CSE | Croise les résultats des enquêtes et les postes pour cibler les aménagements |
 | Enquête anonyme | `enquete.html` · `enquetes.js` | Salariées (réponse) | Page de réponse commune aux enquêtes par lien ou QR code |
 | **Dossier de présentation** | `presentation.html` | Direction du SPSTI, financeurs | Document généré à partir du module (nombre d'outils, de fiches, de symptômes à jour), modifiable, imprimable en PDF |
 | **Projet pilote** | `projet-pilote.html` · `illustrations/` | Jury Station [e]-Santé, direction, partenaires | Enjeux sourcés, correspondance avec les rapports Sénat 2023, Rist 2025 et le PST 2026-2030, gouvernance, données, protocole d'évaluation, feuille de route. Illustrations vectorielles animées (`illustrations/*.svg`) |
@@ -140,7 +140,7 @@ Question ──► Recherche dans les fiches vérifiées (mots-clés, sans IA)
 
 ---
 
-## 6. Analyse collective « Postes à aménager en priorité »
+## 6. Analyse collective « Conditions de travail par poste »
 
 **Ce qu'elle croise**
 

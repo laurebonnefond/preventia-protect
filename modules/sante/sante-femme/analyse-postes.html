@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Postes à aménager en priorité</title>
+<title>Conditions de travail par poste</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap">
 <link rel="stylesheet" href="femme.css">
 <style>
 /* Analyse collective : croise les résultats REGROUPÉS des enquêtes EndoPrév et MénoPrév avec les postes
-   (contraintes, effectif féminin, indicateurs) pour classer les postes à aménager en priorité.
+   (contraintes, effectif féminin, indicateurs) pour repérer les postes à examiner en priorité.
    Méthode détaillée dans README.md (§ Analyse collective). Aucune réponse individuelle n'est affichée ni conservée. */
 :root{--acc:oklch(52% .12 25)}
 .tw{overflow-x:auto}
@@ -32,7 +32,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 <header class="pp-top gut"><div class="in">
   <a class="back" href="index.html">← Santé de la femme</a>
   <div class="ico" aria-hidden="true" style="background:linear-gradient(135deg,var(--acc),oklch(68% .12 50))"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div>
-  <div><small>PréventIA Protect · Santé de la femme</small><h1>Postes à aménager en priorité</h1></div>
+  <div><small>PréventIA Protect · Santé de la femme</small><h1>Conditions de travail par poste</h1></div>
   <span class="sp"></span><span class="pill">Analyse collective</span>
 </div></header>
 <main class="gut" id="app"></main>
@@ -146,7 +146,7 @@ function vue(){
   const T={endo:taux('endo'),meno:taux('meno')}, absEtab=+lire('pp_femme_abs_etab','')||null, L=(T.endo||T.meno)?scorer(T,absEtab):[];
   const camps=o=>lire(OUTILS[o].K,[]);
   app.innerHTML=`<div class="intro"><div><p class="eyebrow">Analyse collective</p><h2>Où aménager en premier ?</h2>
-    <p class="muted">Croise les résultats regroupés des enquêtes EndoPrév et MénoPrév avec la liste des postes (contraintes, effectif féminin, indicateurs) pour classer les postes à examiner en priorité. Chaque score est détaillé et expliqué.</p></div></div>
+    <p class="muted">Croise les résultats regroupés des enquêtes EndoPrév et MénoPrév avec la liste des postes (contraintes, effectif féminin, indicateurs) pour classer les postes à examiner en priorité. Chaque score est détaillé et expliqué. Les aménagements individuels restent décidés par le médecin du travail.</p></div></div>
   <div class="card grid"><h3>1. Résultats d'enquête</h3>
     ${['endo','meno'].map(o=>`<div class="src-l"><b>${OUTILS[o].l}</b>${RES[o]?`<span class="small">✓ ${esc(RES[o].label)}</span>`:'<span class="small muted">non chargé</span>'}
       <div class="row">${camps(o).map((c,i)=>`<button class="btn sm ghost" data-ch="${o}:${i}">${esc(c.entreprise||c.code)}</button>`).join('')||`<span class="small muted">Aucune campagne enregistrée dans ce navigateur : créez-la dans <a href="${o==='endo'?'endoprev':'menoprev'}.html#collectif">${OUTILS[o].l}</a>, ou saisissez le code de lecture.</span>`}
@@ -182,7 +182,7 @@ function vue(){
       <td class="small">${x.sig.length?x.sig.join(', ')+` (+${x.S})`:'<span class="muted">aucun</span>'}</td>
       <td class="num">${x.conc==null?'–':x.conc+' / '+x.p.f}</td>
       <td class="small">${pistes(T,x.p).map(esc).join(' · ')||'–'}</td></tr>`).join('')}</table></div>
-    <p class="small muted">* Salariées du poste qui pourraient avoir besoin d'un aménagement si elles sont concernées : effectif féminin × taux de la contrainte la plus pénalisante. À lire comme un ordre de grandeur pour dimensionner les actions, pas comme une prévalence.</p>
+    <p class="small muted">* Salariées du poste qui susceptibles d'être concernées : effectif féminin × taux de la contrainte la plus pénalisante. À lire comme un ordre de grandeur pour dimensionner les actions, pas comme une prévalence.</p>
     <details class="small"><summary><b>Comment le score est calculé</b></summary><ul>
       <li><b>Impact</b> (0 à 100) = taux de la section 3 pour la contrainte la plus pénalisante du poste (le plus élevé des deux enquêtes). <b>Cumul</b> : +5 points par autre contrainte du poste dont le taux atteint 50 %, au plus 15.</li>
       <li><b>Signaux</b> (0 à 30) : +10 si l'absentéisme du poste dépasse 1,25 fois celui de l'établissement (ou 5 % s'il n'est pas renseigné), +10 si au moins une visite à la demande, +10 si au moins une demande d'aménagement en cours.</li>
@@ -211,7 +211,7 @@ async function rediger(T,L){
   const tab=L.filter(x=>x.P!=null).map(x=>`- ${x.p.n||'poste'} : priorité ${['','prioritaire','à planifier','à surveiller'][x.niv]} (score ${Math.round(x.P)}/100 ; impact ${Math.round(x.I)} ; signaux : ${x.sig.join(', ')||'aucun'}${x.C?' ; cumul de contraintes +'+x.C:''}) ; contraintes : ${(x.p.c||[]).map(u=>U[u].l).join(', ')} ; pistes : ${pistes(T,x.p).join(', ')||'à définir'}`).join('\n');
   try{
     NOTE.txt=await PIA.texte({max_tokens:900,
-      system:"Tu es préventeur en santé au travail en France. À partir d'un tableau REGROUPÉ et anonyme qui classe des postes selon le besoin d'aménagement lié aux règles douloureuses, à l'endométriose et à la ménopause, rédige une note courte (250 mots au plus) pour la direction et le CSE. Structure : 1) lecture prudente en 2 phrases (enquêtes volontaires, pas de prévalence, aucun lien de cause avec le travail) ; 2) les postes à traiter en premier et pourquoi, en reprenant uniquement les éléments du tableau ; 3) trois actions concrètes par poste prioritaire, choisies parmi les pistes fournies, avec un responsable et un délai proposés ; 4) une phrase sur l'association des salariées concernées et du médecin du travail. N'invente aucun chiffre, aucun poste, aucune piste absente du tableau. Pas de diagnostic. Français, phrases courtes.",
+      system:"Tu es préventeur en santé au travail en France. À partir d'un tableau REGROUPÉ et anonyme qui classe des postes selon les contraintes à examiner en priorité au regard des règles douloureuses, à l'endométriose et à la ménopause, rédige une note courte (250 mots au plus) pour la direction et le CSE. Structure : 1) lecture prudente en 2 phrases (enquêtes volontaires, pas de prévalence, aucun lien de cause avec le travail) ; 2) les postes à traiter en premier et pourquoi, en reprenant uniquement les éléments du tableau ; 3) trois actions concrètes par poste prioritaire, choisies parmi les pistes fournies, avec un responsable et un délai proposés ; 4) une phrase rappelant que les aménagements individuels relèvent du médecin du travail, et sur l'association des salariées concernées. N'invente aucun chiffre, aucun poste, aucune piste absente du tableau. Pas de diagnostic. Français, phrases courtes.",
       messages:[{role:'user',content:tab}]});
     NOTE.etat='';
   }catch(e){NOTE={txt:'',etat:'⚠ '+e.message};}

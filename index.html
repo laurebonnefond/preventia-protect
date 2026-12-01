@@ -35,7 +35,10 @@ a{color:inherit}
 .ill .strokes path{fill:none;stroke:var(--il-ink);stroke-width:var(--sw,1.6);stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
 .ill.on .fills path{opacity:1}
 .ill.on .strokes path{stroke-dashoffset:0;transition:stroke-dashoffset var(--t) cubic-bezier(.45,.05,.35,1) var(--d)}
-.f-bluel{fill:#e3f1fa}.f-blue{fill:#bfe0f3}.f-bluem{fill:#8cc9e6}.f-pale{fill:var(--il-pale)}.f-mintl{fill:var(--il-mintl)}.f-mint{fill:var(--il-mint)}.f-leaf{fill:var(--il-leaf)}.f-sun{fill:var(--il-sun)}.f-rose{fill:var(--il-rose)}.f-terra{fill:var(--il-terra)}.f-sage{fill:var(--il-sage)}
+.f-bluel{fill:#e3f1fa}.f-blue{fill:#bfe0f3}.f-bluem{fill:#8cc9e6}/* dessin du haut de page : tracé un peu plus rapide (≈ 2,5 s au lieu de 3,6 s) */
+.hero-art .ill.on .strokes path{transition-duration:calc(var(--t) * .7);transition-delay:calc(var(--d) * .7)}
+.hero-art .ill .fills path{transition-delay:.25s;transition-duration:1.4s}
+.f-pale{fill:var(--il-pale)}.f-mintl{fill:var(--il-mintl)}.f-mint{fill:var(--il-mint)}.f-leaf{fill:var(--il-leaf)}.f-sun{fill:var(--il-sun)}.f-rose{fill:var(--il-rose)}.f-terra{fill:var(--il-terra)}.f-sage{fill:var(--il-sage)}
 
 /* ---------- NAV ---------- */
 nav{position:sticky;top:0;z-index:100;background:color-mix(in oklch,var(--paper) 86%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}

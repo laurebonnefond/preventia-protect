@@ -35,10 +35,7 @@ a{color:inherit}
 .ill .strokes path{fill:none;stroke:var(--il-ink);stroke-width:var(--sw,1.6);stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
 .ill.on .fills path{opacity:1}
 .ill.on .strokes path{stroke-dashoffset:0;transition:stroke-dashoffset var(--t) cubic-bezier(.45,.05,.35,1) var(--d)}
-.f-bluel{fill:#e3f1fa}.f-blue{fill:#bfe0f3}.f-bluem{fill:#8cc9e6}/* dessin du haut de page : tracé un peu plus rapide (≈ 2,5 s au lieu de 3,6 s) */
-.hero-art .ill.on .strokes path{transition-duration:calc(var(--t) * .7);transition-delay:calc(var(--d) * .7)}
-.hero-art .ill .fills path{transition-delay:.25s;transition-duration:1.4s}
-.f-pale{fill:var(--il-pale)}.f-mintl{fill:var(--il-mintl)}.f-mint{fill:var(--il-mint)}.f-leaf{fill:var(--il-leaf)}.f-sun{fill:var(--il-sun)}.f-rose{fill:var(--il-rose)}.f-terra{fill:var(--il-terra)}.f-sage{fill:var(--il-sage)}
+.f-bluel{fill:#e3f1fa}.f-blue{fill:#bfe0f3}.f-bluem{fill:#8cc9e6}.f-pale{fill:var(--il-pale)}.f-mintl{fill:var(--il-mintl)}.f-mint{fill:var(--il-mint)}.f-leaf{fill:var(--il-leaf)}.f-sun{fill:var(--il-sun)}.f-rose{fill:var(--il-rose)}.f-terra{fill:var(--il-terra)}.f-sage{fill:var(--il-sage)}
 
 /* ---------- NAV ---------- */
 nav{position:sticky;top:0;z-index:100;background:color-mix(in oklch,var(--paper) 86%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
@@ -107,7 +104,7 @@ section{padding:112px 0}
 .eco-h{-webkit-mask-image:linear-gradient(270deg,#000 78%,transparent);mask-image:linear-gradient(270deg,#000 78%,transparent)}
 @media(max-width:1100px){.eco-stage{grid-template-columns:1fr}.eco-fig{display:none}}
 .eco .link{fill:none;stroke:var(--c);stroke-opacity:.55;stroke-width:1.3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
-#hub.on .link{stroke-dashoffset:0;transition:stroke-dashoffset 1.2s cubic-bezier(.45,.05,.35,1) var(--d)}
+#hub.on .link{stroke-dashoffset:0;transition:stroke-dashoffset .9s cubic-bezier(.45,.05,.35,1) var(--d)}
 .eco .node{cursor:pointer;opacity:0;transition:opacity .8s ease-out var(--d)}
 #hub.on .node{opacity:1}
 .eco .node .disc{fill:color-mix(in oklch,var(--c) 12%,white);stroke:color-mix(in oklch,var(--c) 45%,white);stroke-width:1.2;transition:fill .3s}
@@ -119,7 +116,7 @@ section{padding:112px 0}
 .eco .halo{fill:url(#halo)}
 .eco .port{fill:var(--card);stroke:var(--c);stroke-width:1.5;opacity:0;transition:opacity .6s var(--d),r .25s}
 #hub.on .port{opacity:1}
-.eco .node{transition:opacity .8s ease-out var(--d),transform .3s}
+.eco .node{transition:opacity .6s ease-out var(--d),transform .3s}
 .eco .node:hover,.eco .node:focus-visible,.eco .node.act{transform:translateY(-3px)}
 .eco .node.act .disc{fill:color-mix(in oklch,var(--c) 24%,white);stroke:var(--c);stroke-width:1.8}
 .eco .link.act{stroke-opacity:1;stroke-width:2.2}
@@ -128,7 +125,7 @@ section{padding:112px 0}
 .eco .core-txt{transition:opacity .25s}
 .eco .link.trunk{stroke-width:2;stroke-opacity:.7}
 .eco .link.trunk.act{stroke-width:3}
-.eco .dom{cursor:pointer;opacity:0;transition:opacity .8s ease-out var(--d),transform .3s}
+.eco .dom{cursor:pointer;opacity:0;transition:opacity .6s ease-out var(--d),transform .3s}
 #hub.on .dom{opacity:1}
 .eco .dom rect{fill:color-mix(in oklch,var(--c) 10%,white);stroke:color-mix(in oklch,var(--c) 40%,white);stroke-width:1.2;transition:fill .25s,stroke .25s}
 .eco .dom text{font:600 13.5px 'DM Sans',sans-serif;fill:var(--c);text-anchor:middle;dominant-baseline:central}
@@ -146,7 +143,7 @@ section{padding:112px 0}
   .eco-list a i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:var(--c);background:color-mix(in oklch,var(--c) 11%,white)}
 }
 .eco .core-ring{fill:none;stroke:var(--teal-l);stroke-width:1.2;stroke-dasharray:1;stroke-dashoffset:1}
-#hub.on .core-ring{stroke-dashoffset:0;transition:stroke-dashoffset 1.6s cubic-bezier(.45,.05,.35,1)}
+#hub.on .core-ring{stroke-dashoffset:0;transition:stroke-dashoffset 1.1s cubic-bezier(.45,.05,.35,1)}
 
 /* ---------- MODULES ---------- */
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin:36px 0 32px}
@@ -575,11 +572,11 @@ filters.onclick = e => {
   /* 1er niveau : centre → familles */
   doms.forEach((k, j) => {
     const a = domA[k], c = DOMAINS[k].color, [dx, dy] = P(DRX, DRY, a), [sx, sy] = P(RING, RING, a);
-    const w = COURT[k].length * 7.4 + 30, d = (0.2 + j*0.12).toFixed(2);
+    const w = COURT[k].length * 7.4 + 30, d = (0.1 + j*0.08).toFixed(2);
     const [x1,y1,x2,y2] = raccourcir(sx, sy, dx, dy, 0, Math.min(w/2, 26) + 4);
     links.push(`<path class="link trunk" data-d="${k}" pathLength="1" style="--c:${c};--d:${d}s" d="${courbe(x1,y1,x2,y2,10)}"/>`);
-    ports.push(`<circle class="port" data-d="${k}" style="--c:${c};--d:${(+d+0.5).toFixed(2)}s" cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="4.5"/>`);
-    domNodes.push(`<a class="dom" href="#modules" data-f="${k}" data-d="${k}" style="--c:${c};--d:${(+d+0.6).toFixed(2)}s"><title>${DOMAINS[k].label}</title>
+    ports.push(`<circle class="port" data-d="${k}" style="--c:${c};--d:${(+d+0.3).toFixed(2)}s" cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="4.5"/>`);
+    domNodes.push(`<a class="dom" href="#modules" data-f="${k}" data-d="${k}" style="--c:${c};--d:${(+d+0.35).toFixed(2)}s"><title>${DOMAINS[k].label}</title>
       <rect x="${(dx-w/2).toFixed(1)}" y="${(dy-15).toFixed(1)}" width="${w.toFixed(1)}" height="30" rx="15"/>
       <text x="${dx.toFixed(1)}" y="${dy.toFixed(1)}">${COURT[k]}</text></a>`);
   });
@@ -587,7 +584,7 @@ filters.onclick = e => {
   /* 2e niveau : familles → modules */
   place.forEach(({m, i, a}, n) => {
     const k = m.dom, c = DOMAINS[k].color, [dx, dy] = P(DRX, DRY, domA[k]), [x, y] = P(MRX, MRY, a);
-    const w = COURT[k].length * 7.4 + 30, d = (1 + n*0.07).toFixed(2);
+    const w = COURT[k].length * 7.4 + 30, d = (0.55 + n*0.045).toFixed(2);
     /* module au-dessus de sa famille : la branche arrive sous son nom, pour ne pas le barrer */
     const dessus = y < dy - 30, ty = dessus ? y + 62 : y;
     const [x1,y1,x2,y2] = raccourcir(dx, dy, x, ty, Math.min(w/2, 30), dessus ? 4 : 36);
@@ -595,7 +592,7 @@ filters.onclick = e => {
     const pic = PICTOS[m.id]
       ? `<g class="pic" transform="translate(${(x-13).toFixed(1)} ${(y-13).toFixed(1)}) scale(1.083)"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${PICTOS[m.id]}</g></g>`
       : `<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" style="font-size:24px">${m.ic}</text>`;
-    nodes.push(`<a href="${m.href}" class="node" data-i="${i}" data-d="${k}" style="--c:${c};--d:${(+d+0.5).toFixed(2)}s"><title>${m.t}</title>
+    nodes.push(`<a href="${m.href}" class="node" data-i="${i}" data-d="${k}" style="--c:${c};--d:${(+d+0.35).toFixed(2)}s"><title>${m.t}</title>
       <circle class="disc" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="30"/>${pic}
       <text class="lb" x="${x.toFixed(1)}" y="${(y+48).toFixed(1)}">${m.short}</text>
       ${m.st==='new'?`<circle class="dot-new" cx="${(x+22).toFixed(1)}" cy="${(y-22).toFixed(1)}" r="6"/>`:''}</a>`);

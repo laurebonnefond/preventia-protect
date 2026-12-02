@@ -1417,7 +1417,7 @@ function iaCorpus(){
   const vers=Object.fromEntries(Object.entries(lab).filter(([,v])=>/^Équipe [A-Z]$/.test(v)).map(([k,v])=>[v,k]));
   return {n,txt,bilan,vers};
 }
-const iaReel=(t,vers)=>String(t||'').replace(/\*\*/g,'').replace(/([ée]quipe)\s+([A-Z])(?![A-Za-zÀ-ÿ])/gi,(m,w,l)=>vers?.['Équipe '+l.toUpperCase()]?`${m} (${vers['Équipe '+l.toUpperCase()]})`:m); // pseudonymes → noms réels, à l'affichage local seulement
+const iaReel=(t,vers)=>String(t||'').replace(/\*+([^*\n]+)\*+/g,'$1').replace(/^#+\s*/gm,'').replace(/([ée]quipe)\s+([A-Z])(?![A-Za-zÀ-ÿ])/gi,(m,w,l)=>vers?.['Équipe '+l.toUpperCase()]?`${m} (${vers['Équipe '+l.toUpperCase()]})`:m); // pseudonymes → noms réels, à l'affichage local seulement
 const IA_SYS=`Tu aides une infirmière en santé au travail à lire des remontées sur les risques psychosociaux, déjà pseudonymisées (équipes A, B…, [masqué], [personne]).
 Pour chaque équipe : 1) thèmes récurrents, rattachés aux familles de facteurs indiquées ; 2) signaux d'alerte précoce à vérifier ; 3) ressources ou éléments protecteurs cités.
 Termine par 2 ou 3 points transversaux à toutes les équipes.

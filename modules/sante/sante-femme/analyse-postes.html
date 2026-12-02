@@ -182,7 +182,7 @@ function vue(){
       <td class="small">${x.sig.length?x.sig.join(', ')+` (+${x.S})`:'<span class="muted">aucun</span>'}</td>
       <td class="num">${x.conc==null?'–':x.conc+' / '+x.p.f}</td>
       <td class="small">${pistes(T,x.p).map(esc).join(' · ')||'–'}</td></tr>`).join('')}</table></div>
-    <p class="small muted">* Salariées du poste qui susceptibles d'être concernées : effectif féminin × taux de la contrainte la plus pénalisante. À lire comme un ordre de grandeur pour dimensionner les actions, pas comme une prévalence.</p>
+    <p class="small muted">* Salariées du poste susceptibles d'être concernées : effectif féminin × taux de la contrainte la plus pénalisante. À lire comme un ordre de grandeur pour dimensionner les actions, pas comme une prévalence.</p>
     <details class="small"><summary><b>Comment le score est calculé</b></summary><ul>
       <li><b>Impact</b> (0 à 100) = taux de la section 3 pour la contrainte la plus pénalisante du poste (le plus élevé des deux enquêtes). <b>Cumul</b> : +5 points par autre contrainte du poste dont le taux atteint 50 %, au plus 15.</li>
       <li><b>Signaux</b> (0 à 30) : +10 si l'absentéisme du poste dépasse 1,25 fois celui de l'établissement (ou 5 % s'il n'est pas renseigné), +10 si au moins une visite à la demande, +10 si au moins une demande d'aménagement en cours.</li>

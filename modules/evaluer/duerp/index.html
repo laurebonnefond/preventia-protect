@@ -10,7 +10,7 @@
 <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'DM Sans',system-ui,sans-serif;background:#f1f5f9;color:#1e293b;line-height:1.5;font-size:13px}
+body{font-family:'DM Sans',system-ui,sans-serif;background:#f1f5f9;color:#1e293b;line-height:1.5;font-size:14px}
 .sf{font-family:'DM Serif Display',serif}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media print{header,.noP,.tabs{display:none!important}main{padding:0!important}}
@@ -18,6 +18,35 @@ body{font-family:'DM Sans',system-ui,sans-serif;background:#f1f5f9;color:#1e293b
 button{font-family:inherit;cursor:pointer}
 input,select,textarea{font-family:inherit;font-size:13px;padding:7px 10px;border:1px solid #cbd5e1;border-radius:8px;width:100%;box-sizing:border-box}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 2px rgba(15,118,110,.15)}
+/* ═══ Tableau d'évaluation (lisibilité) ═══ */
+.dt{width:100%;border-collapse:separate;border-spacing:0;background:white;border-radius:14px;overflow:hidden;box-shadow:0 1px 4px rgba(12,30,60,.08)}
+.dt thead th{background:var(--navy);color:white;font-size:12.5px;font-weight:600;padding:14px 12px;text-align:center;line-height:1.3;position:sticky;top:0;z-index:1}
+.dt thead th.l{text-align:left}
+.dt tbody td{padding:14px 12px;font-size:13.5px;vertical-align:middle;border-bottom:1px solid #e9eef5}
+.dt tbody tr:hover td{background:#f8fafc}
+.dt tbody tr:last-child td{border-bottom:none}
+.dt .band{width:10px;padding:0}
+.dt .muted{color:#64748b;font-size:12px}
+.dt .cat{display:inline-block;font-size:11px;font-weight:600;color:#0f766e;background:#ecfdf5;padding:2px 8px;border-radius:20px;margin-bottom:4px}
+/* Pastille de cotation : un <select> déguisé en bouton coloré, modifiable directement dans le tableau */
+.chip{appearance:none;-webkit-appearance:none;border:none;border-radius:10px;padding:10px 6px;width:112px;font-size:12.5px;font-weight:700;text-align:center;text-align-last:center;cursor:pointer;box-shadow:0 2px 4px rgba(0,0,0,.12);transition:transform .1s}
+.chip:hover{transform:translateY(-1px)}
+.chip option{background:white;color:#1e293b;font-weight:500}
+.crit{display:flex;flex-direction:column;align-items:center;justify-content:center;width:110px;min-height:64px;margin:auto;border-radius:12px;color:white;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.crit b{font-size:24px;line-height:1}
+.crit span{font-size:10.5px;font-weight:600;margin-top:4px;opacity:.95}
+.gtag{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:600;padding:4px 9px;border-radius:20px;white-space:nowrap}
+/* Échelles de cotation cliquables (formulaire) */
+.scale{display:grid;gap:6px}
+.scale button{border:2px solid transparent;border-radius:10px;padding:9px 8px;text-align:left;background:#f8fafc;transition:all .12s}
+.scale button:hover{border-color:#cbd5e1}
+.scale button b{display:block;font-size:13px}
+.scale button small{display:block;font-size:11px;color:#64748b;line-height:1.3;margin-top:2px}
+.flbl{font-size:12px;font-weight:700;color:#334155;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.seg{display:inline-flex;background:#f1f5f9;border-radius:10px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{border:none;background:transparent;padding:6px 12px;border-radius:8px;font-size:12px;font-weight:600;color:#475569}
+.seg button.on{background:white;color:var(--teal);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+@media (max-width:900px){.dt thead{display:none}.dt,.dt tbody,.dt tr,.dt td{display:block;width:100%}.dt tr{border-bottom:6px solid #f1f5f9}.dt .band{height:6px}.dt td{border:none!important;text-align:left!important}.crit{margin:0}}
 </style>
 </head>
 <body>
@@ -44,8 +73,40 @@ const CATEGORIES=[
   "Risque chimique","Risque biologique","Risque électrique","Bruit / Vibrations",
   "Risque routier","Risque machine","Incendie / Explosion","Risque psychosocial (RPS)",
   "Travail isolé","Ambiance thermique / Rayonnements","Agents CMR","Risque lié au travail de nuit",
-  "Circulation interne / engins"
+  "Circulation interne / engins","Agissements sexistes / violences sexistes et sexuelles"
 ];
+/* Couleurs des niveaux de cotation (1 = vert … 4 = rouge) */
+const NIV_C=["#22c55e","#eab308","#f59e0b","#dc2626"];
+const NIV_TXT=["white","#422006","#422006","white"];
+const MAIT_C={1:"#22c55e",2:"#f59e0b",3:"#dc2626"};
+
+/* ═══ ÉVALUATION SEXUÉE (Art. L4121-3 : « impact différencié de l'exposition au risque en fonction du sexe ») ═══ */
+const GENRE=[
+  {v:"",l:"Non analysé",i:"❔",c:"#64748b",bg:"#f1f5f9"},
+  {v:"=",l:"Impact identique F/H",i:"⚖️",c:"#334155",bg:"#e2e8f0"},
+  {v:"F",l:"Femmes plus exposées",i:"🚺",c:"#9d174d",bg:"#fce7f3"},
+  {v:"H",l:"Hommes plus exposés",i:"🚹",c:"#1e40af",bg:"#dbeafe"},
+];
+const genreDe=v=>GENRE.find(g=>g.v===(v||""))||GENRE[0];
+/* Repères pour guider l'analyse sexuée — ce sont des questions à se poser, pas des conclusions */
+const GENRE_PISTES={
+  "Manutention manuelle / TMS":"Outils, hauteurs de plan et EPI conçus pour des gabarits moyens masculins ? Tâches répétitives « légères » souvent confiées aux femmes, sous-estimées. Port de charges : limite réglementaire de 25 kg pour les femmes (R4541-9).",
+  "Postures contraignantes":"Postes figés (caisse, assemblage fin, soins) plus souvent occupés par des femmes ; station debout prolongée à interroger en cas de grossesse.",
+  "Risque chimique":"Produits d'entretien, coiffure, esthétique, soins : expositions féminisées et souvent banalisées. Agents reprotoxiques : interdiction d'affectation des femmes enceintes ou allaitantes à certains travaux (D4152-10).",
+  "Agents CMR":"Repérer les agents toxiques pour la reproduction (H360, H361, H362) : enjeu pour les femmes ET les hommes (fertilité). Vigilance grossesse/allaitement.",
+  "Risque biologique":"Secteurs soin, petite enfance, laboratoires très féminisés ; certains agents (rubéole, CMV, toxoplasmose…) sont à risque pendant la grossesse.",
+  "Risque psychosocial (RPS)":"Contact avec le public, travail émotionnel, temps partiel subi, horaires fragmentés, double journée : expositions plus fréquentes chez les femmes. À croiser avec les violences externes.",
+  "Agissements sexistes / violences sexistes et sexuelles":"Interdits par le Code du travail (L1142-2-1, L1153-1). Repérer : isolement, public, hiérarchie, ambiance « blagues », locaux non sécurisés.",
+  "Bruit / Vibrations":"Secteurs souvent masculins (BTP, industrie) : penser aussi aux femmes isolées dans ces métiers (EPI et vestiaires adaptés ?). Vibrations : vigilance grossesse.",
+  "Travail isolé":"Travail isolé + public (aide à domicile, commerce) : risque de violences, plus souvent subi par des femmes.",
+  "Risque lié au travail de nuit":"Travail de nuit : la salariée enceinte peut demander une affectation de jour (L1225-9). Effets sur la santé à suivre pour tous.",
+  "Ambiance thermique / Rayonnements":"Rayonnements ionisants : limites spécifiques pendant la grossesse. EPI thermiques adaptés aux morphologies ?",
+  "Chute de hauteur":"Secteurs à prédominance masculine : accidents graves plus fréquents chez les hommes. Harnais adaptés aux morphologies ?",
+  "Risque machine":"Accidents graves plus fréquents chez les hommes ; EPI et commandes adaptés à toutes les morphologies ?",
+  "Risque routier":"Les hommes sont plus exposés aux accidents graves ; les trajets domicile-travail fragmentés concernent davantage les femmes.",
+};
+/* Catégories où la vigilance grossesse / allaitement est cochée par défaut */
+const VIGIL_GROSSESSE=["Risque chimique","Agents CMR","Risque biologique","Manutention manuelle / TMS","Bruit / Vibrations","Ambiance thermique / Rayonnements","Risque lié au travail de nuit","Postures contraignantes"];
 const GRAV=[{v:1,l:"Mineur",d:"Premiers soins, gêne légère"},{v:2,l:"Modéré",d:"Arrêt < 8 jours, soin médical"},{v:3,l:"Grave",d:"Arrêt > 8 jours, séquelles possibles"},{v:4,l:"Très grave",d:"IPP, décès, maladie irréversible"}];
 const FREQ=[{v:1,l:"Rare",d:"< 1 fois/an"},{v:2,l:"Occasionnel",d:"Quelques fois/an"},{v:3,l:"Fréquent",d:"Hebdomadaire"},{v:4,l:"Permanent",d:"Quotidien / continu"}];
 const MAIT=[{v:1,l:"Bonne",d:"Mesures existantes et efficaces",f:.5},{v:2,l:"Partielle",d:"Mesures insuffisantes ou non suivies",f:.8},{v:3,l:"Insuffisante",d:"Pas de mesure ou inadaptée",f:1}];
@@ -76,7 +137,9 @@ function App(){
     {k:"entreprise",l:"🏢 Entreprise"},
     {k:"uts",l:"🏭 Unités de travail"},
     {k:"risques",l:"⚠️ Évaluation"},
+    {k:"grille",l:"📐 Grille de cotation"},
     {k:"matrice",l:"📈 Matrice"},
+    {k:"genre",l:"👥 Lecture sexuée"},
     {k:"papripact",l:"📋 PAPRIPACT"},
     {k:"ia",l:"🤖 Assistant IA"},
   ];
@@ -92,18 +155,20 @@ function App(){
       </div>
     </header>
     <div className="tabs noP" style={{background:"white",borderBottom:"1px solid #e2e8f0",overflowX:"auto",whiteSpace:"nowrap"}}>
-      <div style={{maxWidth:1200,margin:"0 auto",display:"flex",gap:0}}>
-        {tabs.map(t=><button key={t.k} onClick={()=>setTab(t.k)} style={{padding:"10px 16px",border:"none",background:"transparent",fontSize:12,fontWeight:tab===t.k?700:400,color:tab===t.k?"var(--teal)":"#64748b",borderBottom:tab===t.k?"2px solid var(--teal)":"2px solid transparent"}}>{t.l}</button>)}
+      <div style={{maxWidth:1400,margin:"0 auto",display:"flex",gap:0}}>
+        {tabs.map(t=><button key={t.k} onClick={()=>setTab(t.k)} style={{padding:"12px 16px",border:"none",background:"transparent",fontSize:13,fontWeight:tab===t.k?700:400,color:tab===t.k?"var(--teal)":"#64748b",borderBottom:tab===t.k?"2px solid var(--teal)":"2px solid transparent"}}>{t.l}</button>)}
       </div>
     </div>
-    <main style={{maxWidth:1200,margin:"0 auto",padding:"16px"}}>
+    <main style={{maxWidth:1400,margin:"0 auto",padding:"16px"}}>
       {props.length>0&&tab!=="avalider"&&<div className="noP" style={{background:"#fef3c7",border:"1px solid #f59e0b",borderRadius:10,padding:"8px 14px",marginBottom:12,fontSize:12,display:"flex",gap:10,alignItems:"center",flexWrap:"wrap"}}><span>📥 <b>{props.length} risque{props.length>1?"s":""} proposé{props.length>1?"s":""}</b> par d'autres modules ({[...new Set(props.map(p=>p.source.label))].join(", ")}) attend{props.length>1?"ent":""} votre validation.</span><Btn small c="#b45309" onClick={()=>setTab("avalider")}>Voir</Btn></div>}
       {tab==="dashboard"&&<Dashboard data={data}/>}
       {tab==="avalider"&&<AValider data={data} update={update} props={props} refresh={refreshProps}/>}
       {tab==="entreprise"&&<Entreprise data={data} update={update}/>}
       {tab==="uts"&&<UTs data={data} update={update} onSelect={(id)=>{setSelUT(id);setTab("risques")}}/>}
       {tab==="risques"&&<Risques data={data} update={update} selUT={selUT} setSelUT={setSelUT}/>}
+      {tab==="grille"&&<Grille/>}
       {tab==="matrice"&&<Matrice data={data}/>}
+      {tab==="genre"&&<LectureSexuee data={data} onSelect={(id)=>{setSelUT(id);setTab("risques")}}/>}
       {tab==="papripact"&&<Papripact data={data} update={update}/>}
       {tab==="ia"&&<IAAssistant data={data} update={update}/>}
     </main>
@@ -125,12 +190,13 @@ function Dashboard({data}){
     {l:"Risques P2 (élevés)",v:p2,i:"🟠",c:"#ea580c"},
     {l:"Actions restantes",v:actTodo,i:"📋",c:"#2563eb"},
     {l:"Actions réalisées",v:actDone,i:"✅",c:"#22c55e"},
+    {l:"Analyse sexuée faite",v:(risques.length?Math.round(risques.filter(r=>r.genre).length/risques.length*100):0)+" %",i:"👥",c:"#9d174d"},
   ];
   return(<div>
     <h2 className="sf" style={{fontSize:20,marginBottom:12}}>Tableau de bord — {entreprise.nom||"Entreprise"}</h2>
     <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(160px,1fr))",gap:10,marginBottom:20}}>
       {cards.map((c,i)=><div key={i} style={{background:"white",borderRadius:12,padding:"14px 16px",boxShadow:"0 1px 3px rgba(0,0,0,.06)",borderLeft:`4px solid ${c.c}`}}>
-        <div style={{fontSize:10,color:"#64748b",fontWeight:600,marginBottom:4}}>{c.i} {c.l}</div>
+        <div style={{fontSize:12,color:"#64748b",fontWeight:600,marginBottom:4}}>{c.i} {c.l}</div>
         <div style={{fontSize:26,fontWeight:700,color:c.c}}>{c.v}</div>
       </div>)}
     </div>
@@ -157,7 +223,7 @@ function Dashboard({data}){
 function Entreprise({data,update}){
   const e=data.entreprise;
   const set=(k,v)=>update(d=>{d.entreprise[k]=v});
-  const fields=[["nom","Raison sociale *"],["siret","SIRET"],["effectif","Effectif"],["secteur","Secteur / NAF"],["redacteur","Rédacteur du DUERP"],["date","Date de rédaction","date"]];
+  const fields=[["nom","Raison sociale *"],["siret","SIRET"],["effectif","Effectif"],["secteur","Secteur / NAF"],["redacteur","Rédacteur·rice du DUERP"],["date","Date de rédaction","date"]];
   return(<div>
     <h2 className="sf" style={{fontSize:20,marginBottom:12}}>🏢 Informations entreprise</h2>
     <Card>
@@ -174,7 +240,8 @@ function Entreprise({data,update}){
 /* ═══ UNITÉS DE TRAVAIL ═══ */
 function UTs({data,update,onSelect}){
   const[show,setShow]=useState(false);
-  const[form,setForm]=useState({nom:"",effectif:"",responsable:"",localisation:""});
+  const UT0={nom:"",effectif:"",effectifF:"",effectifH:"",responsable:"",localisation:""};
+  const[form,setForm]=useState(UT0);
   const[editId,setEditId]=useState(null);
   function handleSave(){
     if(!form.nom.trim())return;
@@ -182,20 +249,24 @@ function UTs({data,update,onSelect}){
       if(editId){const idx=d.uts.findIndex(u=>u.id===editId);if(idx>=0)d.uts[idx]={...d.uts[idx],...form}}
       else d.uts.push({id:uid(),...form});
     });
-    setForm({nom:"",effectif:"",responsable:"",localisation:""});setEditId(null);setShow(false);
+    setForm(UT0);setEditId(null);setShow(false);
   }
-  function handleEdit(ut){setForm({nom:ut.nom,effectif:ut.effectif,responsable:ut.responsable,localisation:ut.localisation});setEditId(ut.id);setShow(true)}
+  function handleEdit(ut){setForm({...UT0,...ut});setEditId(ut.id);setShow(true)}
   function handleDel(id){if(confirm("Supprimer cette UT et tous ses risques ?")){update(d=>{d.uts=d.uts.filter(u=>u.id!==id);d.risques=d.risques.filter(r=>r.utId!==id)})}}
   return(<div>
     <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:12}}>
       <h2 className="sf" style={{fontSize:20}}>🏭 Unités de travail ({data.uts.length})</h2>
-      <Btn onClick={()=>{setForm({nom:"",effectif:"",responsable:"",localisation:""});setEditId(null);setShow(true)}} c="var(--teal)">+ Ajouter une UT</Btn>
+      <Btn onClick={()=>{setForm(UT0);setEditId(null);setShow(true)}} c="var(--teal)">+ Ajouter une UT</Btn>
     </div>
     {show&&<Card mb={12}>
       <h3 style={{fontSize:14,marginBottom:8}}>{editId?"Modifier":"Nouvelle"} unité de travail</h3>
       <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10}}>
         <label><span style={{fontSize:11,fontWeight:600,color:"#475569"}}>Nom de l'UT *</span><input value={form.nom} onChange={e=>setForm({...form,nom:e.target.value})} placeholder="Ex: Atelier mécanique" style={{marginTop:3}}/></label>
-        <label><span style={{fontSize:11,fontWeight:600,color:"#475569"}}>Effectif</span><input value={form.effectif} onChange={e=>setForm({...form,effectif:e.target.value})} placeholder="Ex: 12" style={{marginTop:3}}/></label>
+        <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:6}}>
+          <label><span style={{fontSize:11,fontWeight:600,color:"#9d174d"}}>🚺 Femmes</span><input type="number" min="0" value={form.effectifF} onChange={e=>{const f=e.target.value;setForm({...form,effectifF:f,effectif:(+f||0)+(+form.effectifH||0)||form.effectif})}} style={{marginTop:3}}/></label>
+          <label><span style={{fontSize:11,fontWeight:600,color:"#1e40af"}}>🚹 Hommes</span><input type="number" min="0" value={form.effectifH} onChange={e=>{const h=e.target.value;setForm({...form,effectifH:h,effectif:(+form.effectifF||0)+(+h||0)||form.effectif})}} style={{marginTop:3}}/></label>
+          <label><span style={{fontSize:11,fontWeight:600,color:"#475569"}}>Total</span><input value={form.effectif} onChange={e=>setForm({...form,effectif:e.target.value})} placeholder="Ex: 12" style={{marginTop:3}}/></label>
+        </div>
         <label><span style={{fontSize:11,fontWeight:600,color:"#475569"}}>Responsable</span><input value={form.responsable} onChange={e=>setForm({...form,responsable:e.target.value})} style={{marginTop:3}}/></label>
         <label><span style={{fontSize:11,fontWeight:600,color:"#475569"}}>Localisation</span><input value={form.localisation} onChange={e=>setForm({...form,localisation:e.target.value})} style={{marginTop:3}}/></label>
       </div>
@@ -209,14 +280,15 @@ function UTs({data,update,onSelect}){
         const top=ps.length?ps.reduce((a,b)=>b.n<a.n?b:a):null;
         return<div key={ut.id} style={{background:"white",borderRadius:12,padding:14,boxShadow:"0 1px 3px rgba(0,0,0,.06)",borderLeft:top?`4px solid ${top.c}`:"4px solid #e2e8f0"}}>
           <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start"}}>
-            <div><b style={{fontSize:14}}>{ut.nom}</b><br/><span style={{fontSize:11,color:"#64748b"}}>{ut.localisation}{ut.effectif?` — ${ut.effectif} pers.`:""}</span></div>
+            <div><b style={{fontSize:15}}>{ut.nom}</b><br/><span style={{fontSize:12,color:"#64748b"}}>{ut.localisation}{ut.effectif?` — ${ut.effectif} salarié·es`:""}</span></div>
             <div style={{display:"flex",gap:4}}>
               <button onClick={()=>handleEdit(ut)} style={{border:"none",background:"#f1f5f9",borderRadius:6,padding:"4px 8px",fontSize:11}}>✏️</button>
               <button onClick={()=>handleDel(ut.id)} style={{border:"none",background:"#fee2e2",borderRadius:6,padding:"4px 8px",fontSize:11}}>🗑️</button>
             </div>
           </div>
+          <BarreFH ut={ut}/>
           <div style={{marginTop:8,display:"flex",justifyContent:"space-between",alignItems:"center"}}>
-            <span style={{fontSize:11,color:"#64748b"}}>{nbR} risque(s) identifié(s)</span>
+            <span style={{fontSize:12,color:"#64748b"}}>{nbR} risque(s) identifié(s)</span>
             <Btn onClick={()=>onSelect(ut.id)} c="var(--teal)" small>Évaluer →</Btn>
           </div>
         </div>
@@ -228,7 +300,8 @@ function UTs({data,update,onSelect}){
 /* ═══ ÉVALUATION DES RISQUES ═══ */
 function Risques({data,update,selUT,setSelUT}){
   const[show,setShow]=useState(false);
-  const empty={categorie:CATEGORIES[0],danger:"",situation:"",dommage:"",gravite:2,frequence:2,maitrise:2,actions:[]};
+  const empty={categorie:CATEGORIES[0],danger:"",situation:"",dommage:"",gravite:2,frequence:2,maitrise:2,genre:"",grossesse:false,genreNote:"",actions:[]};
+  const[filtre,setFiltre]=useState("tous");
   const[form,setForm]=useState(empty);
   const[editId,setEditId]=useState(null);
   const ut=data.uts.find(u=>u.id===selUT);
@@ -236,13 +309,17 @@ function Risques({data,update,selUT,setSelUT}){
 
   function handleSave(){
     if(!form.danger.trim())return;
+    const{score:_s,...f}=form;
     update(d=>{
-      if(editId){const idx=d.risques.findIndex(r=>r.id===editId);if(idx>=0)d.risques[idx]={...d.risques[idx],...form}}
-      else d.risques.push({id:uid(),utId:selUT,...form});
+      if(editId){const idx=d.risques.findIndex(r=>r.id===editId);if(idx>=0)d.risques[idx]={...d.risques[idx],...f}}
+      else d.risques.push({id:uid(),utId:selUT,...f});
     });
     setForm(empty);setEditId(null);setShow(false);
   }
-  function handleEdit(r){setForm({categorie:r.categorie,danger:r.danger,situation:r.situation,dommage:r.dommage,gravite:r.gravite,frequence:r.frequence,maitrise:r.maitrise,actions:r.actions||[]});setEditId(r.id);setShow(true)}
+  function handleEdit(r){setForm({...empty,...r,actions:r.actions||[]});setEditId(r.id);setShow(true);window.scrollTo({top:0,behavior:"smooth"})}
+  /* Modification directe d'une cotation depuis le tableau */
+  const setVal=(id,k,v)=>update(d=>{d.risques=d.risques.map(r=>r.id===id?{...r,[k]:v}:r)});
+  const vus=risques.filter((FILTRES.find(f=>f.k===filtre)||FILTRES[0]).t);
   function handleDel(id){if(confirm("Supprimer ce risque et ses actions ?"))update(d=>{d.risques=d.risques.filter(r=>r.id!==id)})}
 
   const orphelins=data.risques.filter(r=>!data.uts.some(u=>u.id===r.utId));
@@ -275,47 +352,76 @@ function Risques({data,update,selUT,setSelUT}){
       <Btn onClick={()=>{setForm(empty);setEditId(null);setShow(true)}} c="var(--teal)">+ Ajouter un risque</Btn>
     </div>
 
-    {show&&<Card mb={12}>
-      <h3 style={{fontSize:14,marginBottom:10}}>{editId?"Modifier":"Nouveau"} risque</h3>
-      <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10}}>
-        <label><span style={{fontSize:11,fontWeight:600,color:"#475569"}}>Catégorie</span><select value={form.categorie} onChange={e=>setForm({...form,categorie:e.target.value})} style={{marginTop:3}}>{CATEGORIES.map(c=><option key={c}>{c}</option>)}</select></label>
-        <label><span style={{fontSize:11,fontWeight:600,color:"#475569"}}>Danger / Source *</span><input value={form.danger} onChange={e=>setForm({...form,danger:e.target.value})} placeholder="Ex: Sol mouillé" style={{marginTop:3}}/></label>
-        <label><span style={{fontSize:11,fontWeight:600,color:"#475569"}}>Situation dangereuse</span><input value={form.situation} onChange={e=>setForm({...form,situation:e.target.value})} placeholder="Ex: Passage en zone de lavage" style={{marginTop:3}}/></label>
-        <label><span style={{fontSize:11,fontWeight:600,color:"#475569"}}>Dommage potentiel</span><input value={form.dommage} onChange={e=>setForm({...form,dommage:e.target.value})} placeholder="Ex: Entorse, fracture" style={{marginTop:3}}/></label>
+    {show&&<Card mb={14}>
+      <h3 className="sf" style={{fontSize:18,marginBottom:12}}>{editId?"Modifier le":"Nouveau"} risque</h3>
+      <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(240px,1fr))",gap:12}}>
+        <label><span className="flbl">Famille de risque</span><select value={form.categorie} onChange={e=>{const c=e.target.value;setForm({...form,categorie:c,grossesse:editId?form.grossesse:VIGIL_GROSSESSE.includes(c)})}}>{CATEGORIES.map(c=><option key={c}>{c}</option>)}</select></label>
+        <label><span className="flbl">Danger / source *</span><input value={form.danger} onChange={e=>setForm({...form,danger:e.target.value})} placeholder="Ex : sol mouillé"/></label>
+        <label><span className="flbl">Situation dangereuse</span><input value={form.situation} onChange={e=>setForm({...form,situation:e.target.value})} placeholder="Ex : passage en zone de lavage"/></label>
+        <label><span className="flbl">Dommage potentiel</span><input value={form.dommage} onChange={e=>setForm({...form,dommage:e.target.value})} placeholder="Ex : entorse, fracture"/></label>
       </div>
-      {/* Cotation */}
-      <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr 160px",gap:10,marginTop:12,padding:12,background:"#f8fafc",borderRadius:10}}>
-        <label><span style={{fontSize:11,fontWeight:600,color:"#475569"}}>Gravité</span><select value={form.gravite} onChange={e=>setForm({...form,gravite:+e.target.value})} style={{marginTop:3}}>{GRAV.map(g=><option key={g.v} value={g.v}>{g.v} — {g.l}</option>)}</select></label>
-        <label><span style={{fontSize:11,fontWeight:600,color:"#475569"}}>Fréquence</span><select value={form.frequence} onChange={e=>setForm({...form,frequence:+e.target.value})} style={{marginTop:3}}>{FREQ.map(f=><option key={f.v} value={f.v}>{f.v} — {f.l}</option>)}</select></label>
-        <label><span style={{fontSize:11,fontWeight:600,color:"#475569"}}>Maîtrise</span><select value={form.maitrise} onChange={e=>setForm({...form,maitrise:+e.target.value})} style={{marginTop:3}}>{MAIT.map(m=><option key={m.v} value={m.v}>{m.v} — {m.l}</option>)}</select></label>
-        <div style={{display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center"}}>
-          <span style={{fontSize:10,fontWeight:600,color:"#64748b"}}>SCORE</span>
-          <span style={{fontSize:28,fontWeight:700,color:p.c}}>{score}</span>
-          <span style={{fontSize:9,fontWeight:600,color:p.c,background:p.bg,padding:"2px 8px",borderRadius:6,textAlign:"center"}}>{p.l}</span>
-          {p.plancher&&<span style={{fontSize:9,color:"#92400e",marginTop:3,textAlign:"center"}}>Gravité 4 : jamais sous P2</span>}
+
+      {/* Cotation : 3 échelles cliquables + résultat */}
+      <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(220px,1fr))",gap:14,marginTop:16,padding:14,background:"#f8fafc",borderRadius:12,alignItems:"start"}}>
+        <Echelle titre="⚠️ Gravité" items={GRAV} val={form.gravite} col={v=>NIV_C[v-1]} onPick={v=>setForm({...form,gravite:v})}/>
+        <Echelle titre="⏱️ Fréquence d'exposition" items={FREQ} val={form.frequence} col={v=>NIV_C[v-1]} onPick={v=>setForm({...form,frequence:v})}/>
+        <Echelle titre="🛡️ Maîtrise actuelle" items={MAIT} val={form.maitrise} col={v=>MAIT_C[v]} onPick={v=>setForm({...form,maitrise:v})}/>
+        <div style={{textAlign:"center",background:"white",borderRadius:12,padding:"14px 8px",boxShadow:"0 1px 3px rgba(0,0,0,.06)"}}>
+          <div className="flbl" style={{justifyContent:"center"}}>Criticité</div>
+          <div style={{fontSize:12,color:"#64748b"}}>{form.gravite} × {form.frequence} × {MAIT.find(m=>m.v===form.maitrise)?.f}</div>
+          <div className="crit" style={{background:p.c,margin:"8px auto"}}><b>{score}</b><span>{p.l.split("—")[1]}</span></div>
+          <div style={{fontSize:12,fontWeight:700,color:p.c}}>{p.l.split("—")[0]}</div>
+          {p.plancher&&<div style={{fontSize:11,color:"#92400e",marginTop:4}}>Gravité 4 : jamais sous P2</div>}
         </div>
       </div>
-      <div style={{marginTop:10,display:"flex",gap:8}}><Btn onClick={handleSave} c="var(--teal)">✅ {editId?"Modifier":"Enregistrer"}</Btn><Btn onClick={()=>{setShow(false);setEditId(null)}} c="#64748b" outline>Annuler</Btn></div>
+
+      {/* Analyse sexuée */}
+      <div style={{marginTop:14,padding:14,borderRadius:12,background:"#fdf2f8",border:"1px solid #fbcfe8"}}>
+        <div className="flbl" style={{color:"#9d174d"}}>👥 Impact différencié selon le sexe <span style={{fontWeight:500,textTransform:"none",letterSpacing:0,color:"#9d174d"}}>— Art. L4121-3</span></div>
+        <div style={{display:"flex",gap:10,flexWrap:"wrap",alignItems:"center"}}>
+          <div className="seg">{GENRE.map(g=><button key={g.v} className={(form.genre||"")===g.v?"on":""} onClick={()=>setForm({...form,genre:g.v})} style={(form.genre||"")===g.v?{color:g.c}:{}}>{g.i} {g.l}</button>)}</div>
+          <label style={{display:"flex",alignItems:"center",gap:6,fontSize:13,fontWeight:600,color:"#9d174d",cursor:"pointer",width:"auto"}}><input type="checkbox" checked={!!form.grossesse} onChange={e=>setForm({...form,grossesse:e.target.checked})} style={{width:"auto"}}/>🤰 Vigilance grossesse / allaitement</label>
+        </div>
+        {GENRE_PISTES[form.categorie]&&<p style={{fontSize:12.5,color:"#831843",marginTop:10,lineHeight:1.5}}>💡 <b>Questions à se poser :</b> {GENRE_PISTES[form.categorie]}</p>}
+        <input value={form.genreNote||""} onChange={e=>setForm({...form,genreNote:e.target.value})} placeholder="Précision (facultatif) : ex. postes de caisse occupés à 90 % par des femmes, EPI uniquement en tailles hommes…" style={{marginTop:10,background:"white"}}/>
+      </div>
+      <div style={{marginTop:14,display:"flex",gap:8}}><Btn onClick={handleSave} c="var(--teal)">✅ {editId?"Enregistrer les modifications":"Enregistrer"}</Btn><Btn onClick={()=>{setShow(false);setEditId(null)}} c="#64748b" outline>Annuler</Btn></div>
     </Card>}
 
+    {risques.length>0&&<div style={{display:"flex",gap:10,alignItems:"center",marginBottom:10,flexWrap:"wrap"}}>
+      <span style={{fontSize:12,fontWeight:600,color:"#64748b"}}>Afficher :</span>
+      <div className="seg">{FILTRES.map(f=><button key={f.k} className={filtre===f.k?"on":""} onClick={()=>setFiltre(f.k)}>{f.l} ({risques.filter(f.t).length})</button>)}</div>
+      <span style={{fontSize:11.5,color:"#94a3b8"}}>Astuce : cliquez sur une pastille pour modifier la cotation directement.</span>
+    </div>}
+
     {risques.length===0?<Card><p style={{color:"#64748b",textAlign:"center",padding:16}}>Aucun risque identifié pour cette UT. Ajoutez-en ou utilisez l'assistant IA.</p></Card>
-    :<div style={{overflowX:"auto"}}><table style={{width:"100%",borderCollapse:"collapse",background:"white",borderRadius:12,overflow:"hidden",boxShadow:"0 1px 3px rgba(0,0,0,.06)"}}>
-      <thead><tr style={{background:"var(--navy)",color:"white",fontSize:10,textTransform:"uppercase",letterSpacing:.5}}>
-        <th style={th}>Priorité</th><th style={th}>Catégorie</th><th style={th}>Danger</th><th style={th}>Situation</th><th style={th}>Dommage</th>
-        <th style={th}>G</th><th style={th}>F</th><th style={th}>M</th><th style={th}>Score</th><th style={th}>Actions</th><th style={th}></th>
+    :<div style={{overflowX:"auto"}}><table className="dt">
+      <thead><tr>
+        <th className="band"></th>
+        <th className="l" style={{minWidth:200}}>Risque</th>
+        <th className="l" style={{minWidth:240}}>Situation dangereuse<br/>et dommage</th>
+        <th>⚠️ Gravité</th><th>⏱️ Fréquence</th><th>🛡️ Maîtrise</th>
+        <th>Criticité</th>
+        <th>👥 Impact<br/>F / H</th>
+        <th>Actions</th><th></th>
       </tr></thead>
-      <tbody>{risques.map(r=>{const p2=prio(r.score,r.gravite);return<tr key={r.id} style={{borderBottom:"1px solid #f1f5f9",fontSize:11}}>
-        <td style={{...td,textAlign:"center"}}><span title={p2.plancher?"Relevé en P2 : gravité 4":""} style={{background:p2.bg,color:p2.c,padding:"2px 8px",borderRadius:6,fontSize:10,fontWeight:700,whiteSpace:"nowrap"}}>{p2.l.split("—")[0]}{p2.plancher?"↑":""}</span></td>
-        <td style={td}>{r.categorie}</td><td style={{...td,fontWeight:600}}>{r.danger}{r.source&&<div style={{fontSize:9,fontWeight:500,color:"#0f766e",marginTop:2}}>↳ {r.source.label}, {new Date(r.source.date).toLocaleDateString("fr-FR")}</div>}</td><td style={td}>{r.situation}</td><td style={td}>{r.dommage}</td>
-        <td style={{...td,textAlign:"center"}}>{r.gravite}</td><td style={{...td,textAlign:"center"}}>{r.frequence}</td><td style={{...td,textAlign:"center"}}>{r.maitrise}</td>
-        <td style={{...td,textAlign:"center",fontWeight:700,color:p2.c,fontSize:14}}>{r.score}</td>
-        <td style={{...td,textAlign:"center"}}>{(r.actions||[]).length}</td>
-        <td style={{...td,textAlign:"center"}}><div style={{display:"flex",gap:3}}><button onClick={()=>handleEdit(r)} style={ibtn}>✏️</button><button onClick={()=>handleDel(r.id)} style={{...ibtn,background:"#fee2e2"}}>🗑️</button></div></td>
+      <tbody>{vus.map(r=>{const p2=prio(r.score,r.gravite);const g=genreDe(r.genre);return<tr key={r.id}>
+        <td className="band" style={{background:p2.c}}></td>
+        <td><span className="cat">{r.categorie}</span><div style={{fontWeight:700}}>{r.danger}</div>{r.source&&<div style={{fontSize:11,fontWeight:500,color:"#0f766e",marginTop:2}}>↳ {r.source.label}, {new Date(r.source.date).toLocaleDateString("fr-FR")}</div>}</td>
+        <td>{r.situation||<span className="muted">—</span>}{r.dommage&&<div className="muted" style={{marginTop:4}}>→ {r.dommage}</div>}</td>
+        <td style={{textAlign:"center"}}><Pastille val={r.gravite} items={GRAV} col={NIV_C[r.gravite-1]} txt={NIV_TXT[r.gravite-1]} onChange={v=>setVal(r.id,"gravite",v)}/></td>
+        <td style={{textAlign:"center"}}><Pastille val={r.frequence} items={FREQ} col={NIV_C[r.frequence-1]} txt={NIV_TXT[r.frequence-1]} onChange={v=>setVal(r.id,"frequence",v)}/></td>
+        <td style={{textAlign:"center"}}><Pastille val={r.maitrise} items={MAIT} col={MAIT_C[r.maitrise]} txt="white" onChange={v=>setVal(r.id,"maitrise",v)}/></td>
+        <td style={{textAlign:"center"}}><div className="crit" style={{background:p2.c}} title={p2.plancher?"Relevé en P2 : gravité 4":""}><b>{r.score}</b><span>{p2.l.split("—")[0]}{p2.plancher?"↑":""}· {p2.l.split("—")[1].replace(" (gravité 4)","")}</span></div></td>
+        <td style={{textAlign:"center"}}><span className="gtag" style={{background:g.bg,color:g.c}} title={r.genreNote||""}>{g.i} {g.l}</span>{r.grossesse&&<div className="gtag" style={{background:"#fff1f2",color:"#be123c",marginTop:4}}>🤰 Grossesse</div>}</td>
+        <td style={{textAlign:"center"}}><span style={{fontWeight:700,fontSize:15}}>{(r.actions||[]).length}</span>{(r.actions||[]).length>0&&<div className="muted" style={{whiteSpace:"nowrap"}}>{(r.actions||[]).filter(a=>a.statut==="fait").length} faite(s)</div>}</td>
+        <td style={{textAlign:"center"}}><div style={{display:"flex",gap:4,justifyContent:"center"}}><button onClick={()=>handleEdit(r)} title="Modifier" style={ibtn}>✏️</button><button onClick={()=>handleDel(r.id)} title="Supprimer" style={{...ibtn,background:"#fee2e2"}}>🗑️</button></div></td>
       </tr>})}</tbody>
     </table></div>}
   </div>);
 }
 const th={padding:"8px 10px",textAlign:"left"};
+const FILTRES=[{k:"tous",l:"Tous",t:()=>true},{k:"F",l:"🚺 Femmes plus exposées",t:r=>r.genre==="F"},{k:"H",l:"🚹 Hommes plus exposés",t:r=>r.genre==="H"},{k:"g",l:"🤰 Grossesse",t:r=>!!r.grossesse},{k:"na",l:"❔ Non analysés",t:r=>!r.genre}];
 const td={padding:"7px 10px"};
 const ibtn={border:"none",background:"#f1f5f9",borderRadius:5,padding:"3px 6px",fontSize:10,cursor:"pointer"};
 
@@ -345,15 +451,15 @@ function MiniMatrice({risques,full}){
   // Comptage risques bruts par cellule G×F
   const counts={};
   risques.forEach(r=>{const k=`${r.gravite}-${r.frequence}`;counts[k]=(counts[k]||0)+1});
-  const sz=full?56:38;
+  const sz=full?76:40;
   return(<div style={{overflowX:"auto"}}>
     <div style={{display:"inline-block"}}>
       <div style={{display:"flex",alignItems:"flex-end"}}>
         <div style={{width:full?90:50}}></div>
-        {[1,2,3,4].map(f=><div key={f} style={{width:sz,textAlign:"center",fontSize:full?10:8,fontWeight:600,color:"#64748b",padding:"0 0 4px"}}>{FREQ[f-1].l}</div>)}
+        {[1,2,3,4].map(f=><div key={f} style={{width:sz,textAlign:"center",fontSize:full?12:9,fontWeight:600,color:"#64748b",padding:"0 0 4px"}}>{FREQ[f-1].l}</div>)}
       </div>
       {[4,3,2,1].map(g=><div key={g} style={{display:"flex",alignItems:"center"}}>
-        <div style={{width:full?90:50,fontSize:full?10:8,fontWeight:600,color:"#64748b",textAlign:"right",paddingRight:6}}>{GRAV[g-1].l}</div>
+        <div style={{width:full?100:56,fontSize:full?12:9,fontWeight:600,color:"#64748b",textAlign:"right",paddingRight:8}}>{GRAV[g-1].l}</div>
         {[1,2,3,4].map(f=>{const k=`${g}-${f}`;const n=counts[k]||0;
           return<div key={f} style={{width:sz,height:sz,background:matCell(g,f),borderRadius:4,margin:1,display:"flex",alignItems:"center",justifyContent:"center",fontSize:full?14:10,fontWeight:700,color:"white",opacity:n?1:.3}}>
             {n||""}
@@ -361,7 +467,7 @@ function MiniMatrice({risques,full}){
         })}
       </div>)}
       <div style={{display:"flex",justifyContent:"center",marginTop:6}}>
-        <span style={{fontSize:9,color:"#64748b"}}>← Fréquence →</span>
+        <span style={{fontSize:full?12:9,color:"#64748b",fontWeight:600}}>Fréquence →  ·  ↑ Gravité  ·  chiffre = nombre de risques</span>
       </div>
     </div>
   </div>);
@@ -489,12 +595,12 @@ function Papripact({data,update}){
     </Card>}
 
     {allR.length===0?<Card><p style={{color:"#64748b",textAlign:"center",padding:16}}>Aucun risque évalué. L'onglet « Évaluation » permet d'identifier les risques.</p></Card>
-    :<div style={{overflowX:"auto"}}><table style={{width:"100%",borderCollapse:"collapse",background:"white",borderRadius:12,overflow:"hidden",boxShadow:"0 1px 3px rgba(0,0,0,.06)"}}>
-      <thead><tr style={{background:"var(--navy)",color:"white",fontSize:10,textTransform:"uppercase",letterSpacing:.5}}>
+    :<div style={{overflowX:"auto"}}><table className="dt">
+      <thead><tr>
         <th style={th}>P</th><th style={th}>UT</th><th style={th}>Danger</th><th style={th}>Score</th><th style={th}>Actions de prévention</th><th style={th}></th>
       </tr></thead>
       <tbody>{allR.map(r=>{const p2=prio(r.score,r.gravite);const ut=data.uts.find(u=>u.id===r.utId);const acts=r.actions||[];
-        return<tr key={r.id} style={{borderBottom:"1px solid #f1f5f9",fontSize:11,verticalAlign:"top"}}>
+        return<tr key={r.id} style={{verticalAlign:"top"}}>
           <td style={{...td,textAlign:"center"}}><span title={p2.plancher?"Relevé en P2 : gravité 4":""} style={{background:p2.bg,color:p2.c,padding:"2px 6px",borderRadius:4,fontSize:10,fontWeight:700}}>{p2.l.split("—")[0]}{p2.plancher?"↑":""}</span></td>
           <td style={td}>{ut?.nom||<span style={{color:"#dc2626"}}>⚠️ sans UT</span>}</td>
           <td style={{...td,fontWeight:600}}>{r.danger}<br/><span style={{fontWeight:400,color:"#64748b",fontSize:10}}>{r.categorie}</span></td>
@@ -553,7 +659,8 @@ ${utRisques.length?`Risques déjà identifiés dans cette UT : ${utRisques.map(r
 Catégories disponibles : ${CATEGORIES.join(", ")}.
 
 Si on te demande d'identifier des risques, réponds en JSON (UNIQUEMENT le JSON, pas de texte avant/après) :
-{"risques":[{"categorie":"...","danger":"...","situation":"...","dommage":"...","gravite":1-4,"frequence":1-4,"maitrise":1-3,"action":"action de prévention proposée"}]}
+{"risques":[{"categorie":"...","danger":"...","situation":"...","dommage":"...","gravite":1-4,"frequence":1-4,"maitrise":1-3,"genre":"F|H|=","genreNote":"pourquoi (courte phrase)","grossesse":true|false,"action":"action de prévention proposée"}]}
+Pour "genre", tiens compte de l'impact différencié de l'exposition selon le sexe (Art. L4121-3) : F = femmes plus exposées, H = hommes plus exposés, = impact identique.
 
 Sinon, réponds normalement en texte.`,
       messages:[...chat.slice(-6).map(m=>({role:m.role,content:m.content})),{role:"user",content:userMsg}]};
@@ -572,6 +679,7 @@ Sinon, réponds normalement en texte.`,
             categorie:CATEGORIES.includes(nr.categorie)?nr.categorie:CATEGORIES[0],
             danger:String(nr.danger).trim(),situation:String(nr.situation||""),dommage:String(nr.dommage||""),
             gravite:borne(nr.gravite,1,4,2),frequence:borne(nr.frequence,1,4,2),maitrise:borne(nr.maitrise,1,3,3),
+            genre:["F","H","="].includes(nr.genre)?nr.genre:"",genreNote:String(nr.genreNote||""),grossesse:nr.grossesse===true,
             action:String(nr.action||""),ok:true}));
           setProp({utId:cible,items});
           setChat(p=>[...p,{role:"assistant",content:`💡 ${items.length} risque(s) proposé(s) pour "${ut?.nom}". Relisez-les ci-dessous, décochez ceux qui ne s'appliquent pas, puis importez.`}]);
@@ -649,64 +757,81 @@ function exportWord(data){
   const{entreprise:e,uts,risques}=data;
   const allR=risques.map(r=>({...r,score:calcScore(r.gravite,r.frequence,r.maitrise)})).sort(ordre);
 
+  const pastW=(v,c,t)=>`<td style="${wtd};text-align:center;background:${c};color:${t};font-weight:bold;font-size:11px">${v}</td>`;
   const utRows=uts.map(ut=>{
     const rs=allR.filter(r=>r.utId===ut.id);
-    if(!rs.length) return`<tr><td style="${wtd}" colspan="10"><b>${esc(ut.nom)}</b> — Aucun risque identifié</td></tr>`;
+    const fh=(+ut.effectifF||+ut.effectifH)?`<br/><span style="font-size:9px;color:#9d174d">🚺 ${+ut.effectifF||0}</span> <span style="font-size:9px;color:#1e40af">🚹 ${+ut.effectifH||0}</span>`:"";
+    if(!rs.length) return`<tr><td style="${wtd}" colspan="11"><b>${esc(ut.nom)}</b> — Aucun risque identifié</td></tr>`;
     return rs.map((r,i)=>{
-      const p2=prio(r.score,r.gravite);
+      const p2=prio(r.score,r.gravite),g=genreDe(r.genre);
       const acts=(r.actions||[]).map(a=>`• ${esc(a.description)}${a.responsable?` (${esc(a.responsable)})`:""} — ${esc(a.statut||"à faire")}${a.echeance?`, échéance ${frD(a.echeance)}`:""}`).join("<br/>");
       return`<tr>
-        ${i===0?`<td style="${wtd};font-weight:bold" rowspan="${rs.length}">${esc(ut.nom)}<br/><span style="font-size:9px;color:#666">${esc(ut.effectif||"")} pers.</span></td>`:""}
-        <td style="${wtd}">${esc(r.categorie)}</td><td style="${wtd};font-weight:bold">${esc(r.danger)}</td><td style="${wtd}">${esc(r.situation||"")}</td><td style="${wtd}">${esc(r.dommage||"")}</td>
-        <td style="${wtd};text-align:center">${r.gravite}</td><td style="${wtd};text-align:center">${r.frequence}</td><td style="${wtd};text-align:center">${r.maitrise}</td>
-        <td style="${wtd};text-align:center;font-weight:bold;color:${p2.c}">${r.score}</td>
+        ${i===0?`<td style="${wtd};font-weight:bold;background:#f8fafc" rowspan="${rs.length}">${esc(ut.nom)}<br/><span style="font-size:9px;color:#666">${esc(ut.effectif||"")} salarié·es</span>${fh}</td>`:""}
+        <td style="${wtd}"><span style="font-size:9px;color:#0f766e">${esc(r.categorie)}</span><br/><b>${esc(r.danger)}</b></td><td style="${wtd}">${esc(r.situation||"")}${r.dommage?`<br/><i style="color:#666">→ ${esc(r.dommage)}</i>`:""}</td>
+        ${pastW(r.gravite,NIV_C[r.gravite-1],NIV_TXT[r.gravite-1])}${pastW(r.frequence,NIV_C[r.frequence-1],NIV_TXT[r.frequence-1])}${pastW(MAIT.find(m=>m.v===r.maitrise)?.l||r.maitrise,MAIT_C[r.maitrise],"white")}
+        <td style="${wtd};text-align:center;font-weight:bold;background:${p2.c};color:white;font-size:13px">${r.score}<br/><span style="font-size:8px">${p2.l.split("—")[0]}</span></td>
+        <td style="${wtd};text-align:center;background:${g.bg};color:${g.c};font-size:9px">${g.i} ${g.l}${r.grossesse?"<br/>🤰 Grossesse":""}${r.genreNote?`<br/><i>${esc(r.genreNote)}</i>`:""}</td>
         <td style="${wtd};font-size:9px">${acts||"—"}</td>
       </tr>`;
     }).join("");
   }).join("");
+  const nbG=allR.filter(r=>r.genre).length,tF=uts.reduce((n,u)=>n+(+u.effectifF||0),0),tH=uts.reduce((n,u)=>n+(+u.effectifH||0),0);
+  const lgW=(t,list,c)=>list.length?`<p style="margin:6px 0 2px;font-weight:bold;color:${c}">${t} (${list.length})</p>${list.map(r=>`• ${esc(r.danger)} — ${esc(uts.find(u=>u.id===r.utId)?.nom||"")}${r.genreNote?` : <i>${esc(r.genreNote)}</i>`:""}`).join("<br/>")}`:"";
 
   const html=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
 <head><meta charset="UTF-8">
 <xml><w:WordDocument><w:View>Print</w:View></w:WordDocument></xml>
 <style>
 @page{size:29.7cm 21cm;margin:1.2cm}
-body{font-family:Calibri,Arial,sans-serif;font-size:10px;color:#1e293b}
+body{font-family:Calibri,Arial,sans-serif;font-size:10.5px;color:#1e293b}
 table{border-collapse:collapse;width:100%}
 h1{font-size:18px;color:#0c1e3c}
-h2{font-size:13px;color:#0f766e;border-bottom:2px solid #0f766e;padding-bottom:2px;margin:14px 0 6px}
+h2{font-size:14px;color:#0f766e;border-bottom:2px solid #0f766e;padding-bottom:2px;margin:16px 0 8px}
 </style></head><body>
 <div style="background:#0c1e3c;color:white;padding:14px 20px;margin:-1.2cm -1.2cm 12px">
 <div style="font-size:9px;opacity:.7;letter-spacing:1px">PréventIA DUERP</div>
 <h1 style="color:white;margin:0">📝 DOCUMENT UNIQUE D'ÉVALUATION DES RISQUES PROFESSIONNELS</h1>
 </div>
 <table style="margin-bottom:10px"><tr>
-<td style="${wtd};width:25%"><b style="font-size:9px;color:#64748b">ENTREPRISE</b><br/>${esc(e.nom)||"—"}</td>
-<td style="${wtd};width:20%"><b style="font-size:9px;color:#64748b">SIRET</b><br/>${esc(e.siret)||"—"}</td>
-<td style="${wtd};width:15%"><b style="font-size:9px;color:#64748b">EFFECTIF</b><br/>${esc(e.effectif)||"—"}</td>
-<td style="${wtd};width:20%"><b style="font-size:9px;color:#64748b">RÉDACTEUR</b><br/>${esc(e.redacteur)||"—"}</td>
-<td style="${wtd};width:20%"><b style="font-size:9px;color:#64748b">DATE</b><br/>${frD(e.date)||"—"}</td>
+<td style="${wtd};width:24%"><b style="font-size:9px;color:#64748b">ENTREPRISE</b><br/>${esc(e.nom)||"—"}</td>
+<td style="${wtd};width:18%"><b style="font-size:9px;color:#64748b">SIRET</b><br/>${esc(e.siret)||"—"}</td>
+<td style="${wtd};width:18%"><b style="font-size:9px;color:#64748b">EFFECTIF</b><br/>${esc(e.effectif)||"—"}${tF+tH?` (🚺 ${tF} · 🚹 ${tH})`:""}</td>
+<td style="${wtd};width:22%"><b style="font-size:9px;color:#64748b">RÉDACTEUR·RICE</b><br/>${esc(e.redacteur)||"—"}</td>
+<td style="${wtd};width:18%"><b style="font-size:9px;color:#64748b">DATE</b><br/>${frD(e.date)||"—"}</td>
 </tr></table>
 
 <h2>📊 Synthèse</h2>
 <table><tr>
-<td style="${wtd};text-align:center;background:#fee2e2;width:25%"><b style="color:#dc2626;font-size:16px">${allR.filter(r=>prio(r.score,r.gravite).n===1).length}</b><br/>P1 Critique</td>
-<td style="${wtd};text-align:center;background:#fef3c7;width:25%"><b style="color:#f59e0b;font-size:16px">${allR.filter(r=>prio(r.score,r.gravite).n===2).length}</b><br/>P2 Élevé</td>
-<td style="${wtd};text-align:center;background:#dbeafe;width:25%"><b style="color:#2563eb;font-size:16px">${allR.filter(r=>prio(r.score,r.gravite).n===3).length}</b><br/>P3 Moyen</td>
-<td style="${wtd};text-align:center;background:#dcfce7;width:25%"><b style="color:#22c55e;font-size:16px">${allR.filter(r=>prio(r.score,r.gravite).n===4).length}</b><br/>P4 Faible</td>
+<td style="${wtd};text-align:center;background:#fee2e2;width:20%"><b style="color:#dc2626;font-size:16px">${allR.filter(r=>prio(r.score,r.gravite).n===1).length}</b><br/>P1 Immédiat</td>
+<td style="${wtd};text-align:center;background:#fef3c7;width:20%"><b style="color:#f59e0b;font-size:16px">${allR.filter(r=>prio(r.score,r.gravite).n===2).length}</b><br/>P2 Court terme</td>
+<td style="${wtd};text-align:center;background:#dbeafe;width:20%"><b style="color:#2563eb;font-size:16px">${allR.filter(r=>prio(r.score,r.gravite).n===3).length}</b><br/>P3 Moyen terme</td>
+<td style="${wtd};text-align:center;background:#dcfce7;width:20%"><b style="color:#22c55e;font-size:16px">${allR.filter(r=>prio(r.score,r.gravite).n===4).length}</b><br/>P4 Surveillance</td>
+<td style="${wtd};text-align:center;background:#fce7f3;width:20%"><b style="color:#9d174d;font-size:16px">${allR.length?Math.round(nbG/allR.length*100):0} %</b><br/>Analyse sexuée faite</td>
 </tr></table>
 
 <h2>⚠️ Évaluation des risques par unité de travail</h2>
 <table>
-<tr style="background:#0c1e3c;color:white"><th style="${wth}">UT</th><th style="${wth}">Catégorie</th><th style="${wth}">Danger</th><th style="${wth}">Situation</th><th style="${wth}">Dommage</th><th style="${wth}">G</th><th style="${wth}">F</th><th style="${wth}">M</th><th style="${wth}">Score</th><th style="${wth}">Actions</th></tr>
+<tr style="background:#0c1e3c;color:white"><th style="${wth}">Unité de travail</th><th style="${wth}">Risque</th><th style="${wth}">Situation dangereuse / dommage</th><th style="${wth};text-align:center">Gravité</th><th style="${wth};text-align:center">Fréquence</th><th style="${wth};text-align:center">Maîtrise</th><th style="${wth};text-align:center">Criticité</th><th style="${wth};text-align:center">Impact F / H</th><th style="${wth}">Actions</th></tr>
 ${utRows}
 </table>
 
-<h2>📋 Cotation — Grille de lecture</h2>
+<h2>👥 Lecture sexuée (Art. L4121-3 — impact différencié de l'exposition selon le sexe)</h2>
+<p>${nbG} risque(s) analysé(s) sur ${allR.length}.</p>
+${lgW("🚺 Femmes plus exposées",allR.filter(r=>r.genre==="F"),"#9d174d")}
+${lgW("🚹 Hommes plus exposés",allR.filter(r=>r.genre==="H"),"#1e40af")}
+${lgW("🤰 Vigilance grossesse / allaitement",allR.filter(r=>r.grossesse),"#be123c")}
+
+<h2>📐 Grille de cotation</h2>
+<p><b>Criticité = Gravité (1-4) × Fréquence (1-4) × Coefficient de maîtrise</b></p>
 <table>
-<tr><td style="${wtd};background:#fee2e2;text-align:center;font-weight:bold;color:#dc2626">P1 (≥ 10)</td><td style="${wtd}">Action immédiate obligatoire</td>
-<td style="${wtd};background:#fef3c7;text-align:center;font-weight:bold;color:#f59e0b">P2 (6-9)</td><td style="${wtd}">Action à court terme (&lt; 3 mois)</td></tr>
-<tr><td style="${wtd};background:#dbeafe;text-align:center;font-weight:bold;color:#2563eb">P3 (3-5)</td><td style="${wtd}">Action à moyen terme (&lt; 1 an)</td>
-<td style="${wtd};background:#dcfce7;text-align:center;font-weight:bold;color:#22c55e">P4 (1-2)</td><td style="${wtd}">Surveillance, maintien des mesures</td></tr>
+<tr style="background:#0c1e3c;color:white"><th style="${wth}">Niveau</th><th style="${wth}">Gravité</th><th style="${wth}">Fréquence</th><th style="${wth}">Maîtrise (coefficient)</th></tr>
+${[1,2,3,4].map(v=>`<tr>${pastW(v,NIV_C[v-1],NIV_TXT[v-1])}<td style="${wtd}"><b>${GRAV[v-1].l}</b> — ${GRAV[v-1].d}</td><td style="${wtd}"><b>${FREQ[v-1].l}</b> — ${FREQ[v-1].d}</td><td style="${wtd}">${MAIT[v-1]?`<b>${MAIT[v-1].l} (×${MAIT[v-1].f})</b> — ${MAIT[v-1].d}`:""}</td></tr>`).join("")}
+</table>
+<table style="margin-top:8px">
+<tr><td style="${wtd};background:#dc2626;color:white;text-align:center;font-weight:bold;width:14%">P1 (≥ 10)</td><td style="${wtd};width:36%">Action immédiate</td>
+<td style="${wtd};background:#f59e0b;color:white;text-align:center;font-weight:bold;width:14%">P2 (6-9)</td><td style="${wtd};width:36%">Action à court terme (&lt; 3 mois)</td></tr>
+<tr><td style="${wtd};background:#2563eb;color:white;text-align:center;font-weight:bold">P3 (3-5)</td><td style="${wtd}">Action à moyen terme (&lt; 1 an)</td>
+<td style="${wtd};background:#22c55e;color:white;text-align:center;font-weight:bold">P4 (1-2)</td><td style="${wtd}">Surveillance, maintien des mesures</td></tr>
 <tr><td style="${wtd}" colspan="4"><b>Règle de plancher :</b> un risque de gravité 4 (IPP, décès, maladie irréversible) est classé au minimum en P2, quels que soient sa fréquence et son niveau de maîtrise.</td></tr>
 </table>
 
@@ -726,8 +851,122 @@ ${utRows}
   document.body.appendChild(a);a.click();document.body.removeChild(a);
   URL.revokeObjectURL(url);
 }
-const wtd="padding:4px 6px;border:1px solid #ddd;font-size:10px";
-const wth="padding:5px 6px;font-size:9px;text-align:left";
+const wtd="padding:5px 7px;border:1px solid #ddd;font-size:10.5px;vertical-align:middle";
+const wth="padding:7px 7px;font-size:10px;text-align:left";
+
+/* ═══ COMPOSANTS DE COTATION ═══ */
+/* Échelle cliquable du formulaire : chaque niveau affiche son libellé et sa définition */
+function Echelle({titre,items,val,col,onPick}){
+  return<div><div className="flbl">{titre}</div><div className="scale">
+    {items.map(it=>{const on=it.v===val,c=col(it.v);return<button key={it.v} onClick={()=>onPick(it.v)} style={on?{borderColor:c,background:c+"1a"}:{}}>
+      <b style={{color:on?c:"#1e293b"}}><span style={{display:"inline-block",width:22,height:22,lineHeight:"22px",textAlign:"center",borderRadius:6,background:c,color:"white",fontSize:12,marginRight:8}}>{it.v}</span>{it.l}</b>
+      <small>{it.d}{it.f?` · coeff. ×${it.f}`:""}</small>
+    </button>})}
+  </div></div>;
+}
+/* Pastille du tableau : liste déroulante colorée, modifiable sans ouvrir le formulaire */
+function Pastille({val,items,col,txt,onChange}){
+  const it=items.find(x=>x.v===val);
+  return<select className="chip" value={val} title={it?.d} onChange={e=>onChange(+e.target.value)} style={{background:col,color:txt}}>
+    {items.map(x=><option key={x.v} value={x.v}>{x.v} · {x.l}</option>)}
+  </select>;
+}
+/* Répartition femmes / hommes d'une unité de travail */
+function BarreFH({ut,large}){
+  const f=+ut.effectifF||0,h=+ut.effectifH||0,t=f+h;
+  if(!t)return<div style={{marginTop:8,fontSize:11.5,color:"#b45309"}}>⚠️ Répartition femmes / hommes non renseignée</div>;
+  const pf=Math.round(f/t*100);
+  return<div style={{marginTop:8}}>
+    <div style={{display:"flex",height:large?12:8,borderRadius:6,overflow:"hidden",background:"#e2e8f0"}}><div style={{width:pf+"%",background:"#db2777"}}/><div style={{flex:1,background:"#2563eb"}}/></div>
+    <div style={{display:"flex",justifyContent:"space-between",fontSize:11.5,marginTop:3,fontWeight:600}}><span style={{color:"#9d174d"}}>🚺 {f} ({pf} %)</span><span style={{color:"#1e40af"}}>🚹 {h} ({100-pf} %)</span></div>
+  </div>;
+}
+
+/* ═══ GRILLE DE COTATION ═══ */
+function Grille(){
+  const Bloc=({t,sous,items,col,txt})=><Card title={t}>
+    {sous&&<p className="muted" style={{fontSize:12,color:"#64748b",marginBottom:10}}>{sous}</p>}
+    {items.map(it=><div key={it.v} style={{display:"flex",gap:12,alignItems:"center",padding:"9px 0",borderBottom:"1px solid #f1f5f9"}}>
+      <div style={{width:44,height:44,borderRadius:10,background:col(it.v),color:txt?txt(it.v):"white",display:"flex",alignItems:"center",justifyContent:"center",fontSize:18,fontWeight:700,flexShrink:0}}>{it.f?"×"+it.f:it.v}</div>
+      <div><b style={{fontSize:14}}>{it.l}</b><div style={{fontSize:12.5,color:"#475569"}}>{it.d}</div></div>
+    </div>)}
+  </Card>;
+  const PR=[{s:"≥ 10",p:prio0(12),del:"Action immédiate : arrêt ou mesure provisoire sans attendre"},{s:"6 à 9",p:prio0(6),del:"Action à court terme (moins de 3 mois)"},{s:"3 à 5",p:prio0(3),del:"Action à moyen terme (dans l'année)"},{s:"1 à 2",p:prio0(1),del:"Surveillance : maintenir et vérifier les mesures existantes"}];
+  return(<div>
+    <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-end",flexWrap:"wrap",gap:8,marginBottom:14}}>
+      <div><h2 className="sf" style={{fontSize:24}}>📐 Grille de cotation</h2><p style={{color:"#64748b"}}>Comment est calculée la criticité de chaque risque, en 3 critères.</p></div>
+      <Btn onClick={()=>window.print()} c="var(--navy)" outline>🖨️ Imprimer la grille</Btn>
+    </div>
+    {/* Formule, en ligne de gauche à droite */}
+    <div style={{display:"flex",alignItems:"center",justifyContent:"center",gap:10,flexWrap:"wrap",background:"white",borderRadius:14,padding:"18px 12px",boxShadow:"0 1px 4px rgba(12,30,60,.08)",marginBottom:14,fontSize:15,fontWeight:700}}>
+      {[["⚠️","Gravité","1 à 4","#fee2e2","#991b1b"],["⏱️","Fréquence","1 à 4","#fef3c7","#92400e"],["🛡️","Maîtrise","×0,5 · ×0,8 · ×1","#dcfce7","#166534"]].map(([i,l,v,bg,c],k)=><React.Fragment key={k}>
+        {k>0&&<span style={{fontSize:24,color:"#94a3b8"}}>×</span>}
+        <div style={{background:bg,color:c,borderRadius:12,padding:"10px 18px",textAlign:"center"}}><div style={{fontSize:20}}>{i}</div>{l}<div style={{fontSize:11.5,fontWeight:500}}>{v}</div></div>
+      </React.Fragment>)}
+      <span style={{fontSize:24,color:"#94a3b8"}}>=</span>
+      <div style={{background:"var(--navy)",color:"white",borderRadius:12,padding:"10px 18px",textAlign:"center"}}><div style={{fontSize:20}}>🎯</div>Criticité<div style={{fontSize:11.5,fontWeight:500}}>de 1 à 16 → priorité P1 à P4</div></div>
+    </div>
+    <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(300px,1fr))",gap:14}}>
+      <Bloc t="⚠️ Gravité — le dommage le plus probable" items={GRAV} col={v=>NIV_C[v-1]} txt={v=>NIV_TXT[v-1]}/>
+      <Bloc t="⏱️ Fréquence — à quelle fréquence on y est exposé" items={FREQ} col={v=>NIV_C[v-1]} txt={v=>NIV_TXT[v-1]}/>
+      <Bloc t="🛡️ Maîtrise — l'efficacité des mesures en place" sous="Le coefficient réduit la criticité quand les mesures existantes sont efficaces." items={MAIT} col={v=>MAIT_C[v]}/>
+    </div>
+    <Card title="🎯 Priorités d'action" mt={14}>
+      <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(220px,1fr))",gap:10}}>
+        {PR.map((x,i)=><div key={i} style={{borderRadius:12,padding:14,background:x.p.bg,borderTop:`5px solid ${x.p.c}`}}>
+          <div style={{fontSize:18,fontWeight:700,color:x.p.c}}>{x.p.l.split("—")[0]}<span style={{fontSize:13,fontWeight:600}}> — {x.p.l.split("—")[1]}</span></div>
+          <div style={{fontSize:13,fontWeight:600,margin:"4px 0"}}>Criticité {x.s}</div>
+          <div style={{fontSize:12.5,color:"#334155"}}>{x.del}</div>
+        </div>)}
+      </div>
+      <p style={{marginTop:12,padding:10,background:"#fff7ed",borderRadius:8,fontSize:12.5,color:"#9a3412"}}>⬆️ <b>Règle de plancher :</b> un risque de gravité 4 (IPP, décès, maladie irréversible) est classé au minimum en P2, même rare et bien maîtrisé — la maîtrise réduit la probabilité, pas la gravité du dommage.</p>
+    </Card>
+    <Card title="👥 Lecture sexuée — à compléter pour chaque risque" mt={14}>
+      <div style={{display:"flex",gap:8,flexWrap:"wrap",marginBottom:10}}>{GENRE.map(g=><span key={g.v} className="gtag" style={{background:g.bg,color:g.c,fontSize:13,padding:"6px 12px"}}>{g.i} {g.l}</span>)}<span className="gtag" style={{background:"#fff1f2",color:"#be123c",fontSize:13,padding:"6px 12px"}}>🤰 Vigilance grossesse / allaitement</span></div>
+      <p style={{fontSize:12.5,color:"#475569"}}>Depuis 2014, l'évaluation « tient compte de l'impact différencié de l'exposition au risque en fonction du sexe » (Art. L4121-3). Ce n'est pas une cotation à part : on indique, pour chaque risque, si les femmes ou les hommes y sont davantage exposé·es, et pourquoi (répartition des postes, équipements, organisation, grossesse…).</p>
+    </Card>
+  </div>);
+}
+
+/* ═══ LECTURE SEXUÉE ═══ */
+function LectureSexuee({data,onSelect}){
+  const R=data.risques.map(r=>({...r,score:calcScore(r.gravite,r.frequence,r.maitrise)})).sort(ordre);
+  const tF=data.uts.reduce((n,u)=>n+(+u.effectifF||0),0),tH=data.uts.reduce((n,u)=>n+(+u.effectifH||0),0);
+  const na=R.filter(r=>!r.genre),fem=R.filter(r=>r.genre==="F"),hom=R.filter(r=>r.genre==="H"),gros=R.filter(r=>r.grossesse);
+  const pct=R.length?Math.round((R.length-na.length)/R.length*100):0;
+  const utNom=id=>data.uts.find(u=>u.id===id)?.nom||"—";
+  const Liste=({titre,list,c,bg})=><Card title={`${titre} (${list.length})`}>
+    {list.length===0?<p className="muted" style={{color:"#94a3b8"}}>Aucun.</p>:list.map(r=>{const p=prio(r.score,r.gravite);return<div key={r.id} style={{display:"flex",gap:10,alignItems:"center",padding:"8px 0",borderBottom:"1px solid #f1f5f9"}}>
+      <span style={{background:p.c,color:"white",borderRadius:8,padding:"3px 8px",fontWeight:700,fontSize:12}}>{p.l.split("—")[0]}</span>
+      <div style={{flex:1}}><b>{r.danger}</b> <span style={{color:"#64748b",fontSize:12}}>· {utNom(r.utId)}</span>{r.genreNote&&<div style={{fontSize:12,color:c}}>{r.genreNote}</div>}</div>
+    </div>})}
+  </Card>;
+  return(<div>
+    <h2 className="sf" style={{fontSize:24}}>👥 Lecture sexuée du Document Unique</h2>
+    <p style={{color:"#64748b",marginBottom:14,maxWidth:820}}>Le Code du travail demande que l'évaluation tienne compte de l'impact différencié de l'exposition selon le sexe (Art. L4121-3). Cette page rassemble ce qui a été repéré, unité par unité.</p>
+    <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(180px,1fr))",gap:10,marginBottom:14}}>
+      {[["Analyse sexuée faite",pct+" %",pct===100?"#16a34a":"#b45309"],["🚺 Femmes plus exposées",fem.length,"#9d174d"],["🚹 Hommes plus exposés",hom.length,"#1e40af"],["🤰 Vigilance grossesse",gros.length,"#be123c"],["❔ Risques non analysés",na.length,"#64748b"]].map(([l,v,c],i)=>
+        <div key={i} style={{background:"white",borderRadius:12,padding:"14px 16px",boxShadow:"0 1px 3px rgba(0,0,0,.06)",borderLeft:`4px solid ${c}`}}><div style={{fontSize:12,color:"#64748b",fontWeight:600}}>{l}</div><div style={{fontSize:28,fontWeight:700,color:c}}>{v}</div></div>)}
+    </div>
+    <Card title={`👥 Effectifs par unité de travail${tF+tH?` — 🚺 ${tF} · 🚹 ${tH}`:""}`} mb={14}>
+      {data.uts.length===0?<p className="muted">Aucune unité de travail.</p>:<div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(260px,1fr))",gap:16}}>
+        {data.uts.map(u=>{const rs=R.filter(r=>r.utId===u.id);return<div key={u.id} style={{padding:12,border:"1px solid #e2e8f0",borderRadius:12}}>
+          <div style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}><b>{u.nom}</b><Btn small c="var(--teal)" outline onClick={()=>onSelect(u.id)}>Évaluer →</Btn></div>
+          <BarreFH ut={u} large/>
+          <div style={{fontSize:12,color:"#475569",marginTop:6}}>{rs.filter(r=>r.genre==="F").length} 🚺 · {rs.filter(r=>r.genre==="H").length} 🚹 · {rs.filter(r=>r.grossesse).length} 🤰 · <span style={{color:rs.some(r=>!r.genre)?"#b45309":"#16a34a"}}>{rs.filter(r=>!r.genre).length} non analysé(s)</span></div>
+        </div>})}
+      </div>}
+    </Card>
+    <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(340px,1fr))",gap:14}}>
+      <Liste titre="🚺 Risques où les femmes sont plus exposées" list={fem} c="#9d174d"/>
+      <Liste titre="🚹 Risques où les hommes sont plus exposés" list={hom} c="#1e40af"/>
+      <Liste titre="🤰 Risques à vigilance grossesse / allaitement" list={gros} c="#be123c"/>
+    </div>
+    <div style={{marginTop:14,padding:14,background:"#fdf2f8",borderRadius:12,fontSize:12.5,color:"#831843",lineHeight:1.6}}>
+      📌 <b>Pour aller plus loin :</b> les risques repérés ici ne remplacent pas le suivi individuel. Toute adaptation de poste pour une salariée enceinte ou allaitante relève de l'échange avec le médecin du travail. Le module <a href="../../sante/sante-femme/analyse-postes.html" style={{color:"#9d174d",fontWeight:700}}>Santé de la femme · Pistes d'amélioration par poste</a> aide à approfondir l'analyse poste par poste.
+    </div>
+  </div>);
+}
 
 /* ═══ COMPOSANTS COMMUNS ═══ */
 function Card({title,children,mt,mb}){

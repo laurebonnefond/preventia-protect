@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Exemples concrets · PréventIA Protect</title>
+<meta name="description" content="Trois exemples fictifs, de bout en bout : évaluation collective des RPS, endométriose et travail, évaluation des risques professionnels. Ce que répondent les salariés, ce que voient les RH, ce que font les professionnels de santé au travail.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap">
+<style>
+/* PréventIA Protect · Exemples concrets — page de démonstration (données fictives)
+   Charte de l'accueil : papier, pétrole, sauge, terracotta, rose poudré ; dessins au trait qui se tracent à l'écran. */
+:root{
+  --paper:oklch(98.6% .006 95); --card:#fff; --beige:oklch(96.6% .012 85); --line:oklch(91.5% .012 120);
+  --ink:oklch(30% .04 215); --muted:oklch(51% .025 215);
+  --petrol:oklch(38% .06 205); --teal:oklch(54% .09 185); --teal-bg:oklch(95.5% .025 185);
+  --sage:oklch(56% .05 145); --sage-bg:oklch(95.5% .018 145); --terra:oklch(60% .12 45); --terra-bg:oklch(96% .022 55);
+  --rose:oklch(58% .1 10); --rose-bg:oklch(96% .022 15); --endo:oklch(50% .15 285); --endo-bg:oklch(95.5% .03 285);
+  --il-ink:#1e4a52;--il-pale:#f6e4dc;--il-mintl:#e2efea;--il-mint:#bcdcd4;--il-leaf:#8fbfb2;--il-sun:#f5d3a4;--il-rose:#f2c6b6;--il-terra:#e9a383;--il-sage:#a9bfa6;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+html,body{margin:0}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;font-size:15.5px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,h4{margin:0;line-height:1.15;text-wrap:balance}
+p{margin:0}
+a{color:var(--petrol)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+.serif{font-family:'DM Serif Display',serif;font-weight:400}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--c,var(--teal))}
+
+/* Barre du haut */
+nav.top{position:sticky;top:0;z-index:50;background:color-mix(in oklch,var(--paper) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;gap:18px;height:62px}
+nav.top .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+nav.top .logo img{width:30px;height:30px}
+nav.top .logo b{font-family:'DM Serif Display',serif;font-weight:400;font-size:19px;color:var(--petrol)}
+nav.top .links{margin-left:auto;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav.top .links a{text-decoration:none;font-size:14px;font-weight:600;color:var(--muted);padding:7px 12px;border-radius:99px;white-space:nowrap}
+nav.top .links a:hover{background:var(--beige);color:var(--ink)}
+@media (max-width:760px){nav.top .links{display:none}}
+
+/* Dessins au trait */
+.ill{display:block;width:100%;height:auto;overflow:visible}
+.ill .fills path{opacity:0;transition:opacity 1.8s ease-out .4s}
+.ill .strokes path{fill:none;stroke:var(--il-ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.ill.on .fills path{opacity:1}
+.ill.on .strokes path{stroke-dashoffset:0;transition:stroke-dashoffset var(--t) cubic-bezier(.45,.05,.35,1) var(--d)}
+@media (prefers-reduced-motion:reduce){.ill .strokes path{stroke-dashoffset:0;transition:none}.ill .fills path{opacity:1;transition:none}}
+.f-pale{fill:var(--il-pale)}.f-mintl{fill:var(--il-mintl)}.f-mint{fill:var(--il-mint)}.f-leaf{fill:var(--il-leaf)}.f-sun{fill:var(--il-sun)}.f-rose{fill:var(--il-rose)}.f-terra{fill:var(--il-terra)}.f-sage{fill:var(--il-sage)}.f-blue{fill:#bfe0f3}.f-bluel{fill:#e3f1fa}.f-bluem{fill:#8cc9e6}
+
+/* En-tête */
+.hero{padding:54px 0 30px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.7fr);gap:24px 48px;align-items:center}
+.hero h1{font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(2.1rem,4.2vw,3.2rem);color:var(--petrol);margin-top:8px}
+.hero h1 em{color:var(--terra)}
+.hero .lead{font-size:17px;color:var(--muted);margin-top:14px;max-width:60ch}
+.hero .art{max-width:300px;justify-self:center}
+.fict{display:inline-flex;gap:8px;align-items:center;margin-top:18px;font-size:13.5px;font-weight:600;color:var(--ink);border:1px dashed var(--terra);border-radius:10px;padding:8px 12px;background:var(--terra-bg)}
+.sommaire{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:30px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sommaire a{display:block;text-decoration:none;color:var(--ink);padding:16px 18px;border-left:1px solid var(--line)}
+.sommaire a:first-child{border-left:0}
+.sommaire a:hover{background:var(--card)}
+.sommaire .n{font-family:'DM Serif Display',serif;font-size:28px;color:var(--c);line-height:1}
+.sommaire b{display:block;margin-top:6px;font-size:15.5px}
+.sommaire small{color:var(--muted);font-size:13px}
+@media (max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero .art{max-width:190px;grid-row:1}.sommaire{grid-template-columns:1fr}.sommaire a{border-left:0;border-top:1px solid var(--line)}.sommaire a:first-child{border-top:0}}
+
+/* Le fil commun */
+.fil{padding:26px 0 8px}
+.fil ol{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative}
+.fil ol::before{content:"";position:absolute;left:12.5%;right:12.5%;top:17px;border-top:2px dotted var(--line)}
+.fil li{text-align:center;padding:0 10px;position:relative;font-size:13.5px;color:var(--muted)}
+.fil li b{display:block;color:var(--ink);font-size:15px;margin:8px 0 2px}
+.fil li span{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:99px;background:var(--paper);border:1.5px solid var(--petrol);color:var(--petrol);font-weight:700}
+@media (max-width:760px){.fil ol{grid-template-columns:1fr 1fr;row-gap:16px}.fil ol::before{display:none}}
+
+/* Un exemple */
+.cas{padding:56px 0 20px;border-top:1px solid var(--line);margin-top:34px}
+.cas-h{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.5fr);gap:20px 40px;align-items:end}
+.cas-h h2{font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(1.8rem,3.2vw,2.5rem);margin-top:6px}
+.cas-h .lead{color:var(--muted);margin-top:10px;max-width:68ch}
+.cas-h .art{max-width:190px;justify-self:end}
+@media (max-width:760px){.cas-h{grid-template-columns:1fr}.cas-h .art{display:none}}
+.contexte{margin-top:20px;display:flex;flex-wrap:wrap;gap:6px 24px;font-size:14px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.contexte span b{color:var(--c)}
+
+/* Étapes horizontales */
+.etapes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:26px}
+.etape{padding:0 18px 0 0;position:relative}
+.etape+.etape{padding-left:18px;border-left:1px solid var(--line)}
+.etape .k{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--c)}
+.etape h3{font-size:16.5px;margin:4px 0 6px}
+.etape p{font-size:14px;color:var(--muted)}
+@media (max-width:900px){.etapes{grid-template-columns:1fr 1fr;row-gap:20px}.etape:nth-child(3){padding-left:0;border-left:0}}
+@media (max-width:560px){.etapes{grid-template-columns:1fr}.etape+.etape{padding-left:0;border-left:0;border-top:1px solid var(--line);padding-top:14px}}
+
+/* Voix des acteurs */
+.voix-t{margin-top:34px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.voix{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));gap:14px;margin-top:12px}
+.v{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:grid;gap:8px;align-content:start}
+.v .qui{display:flex;align-items:center;gap:10px}
+.v .qui .av{width:34px;height:34px;border-radius:99px;display:grid;place-items:center;background:var(--bg,var(--beige));color:var(--fg,var(--ink));flex:none}
+.v .qui .av svg{width:18px;height:18px}
+.v .qui b{font-size:15px;display:block;line-height:1.2}
+.v .qui small{font-size:12.5px;color:var(--muted)}
+.v .dit{font-family:'DM Serif Display',serif;font-size:17px;line-height:1.35;color:var(--ink);padding-left:12px;border-left:2px solid var(--fg,var(--line))}
+.v dl{margin:0;display:grid;gap:4px;font-size:13.8px}
+.v dt{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.v dd{margin:0}
+.v .voit{font-size:12.8px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px}
+.sal{--bg:var(--teal-bg);--fg:var(--teal)}.rh{--bg:var(--terra-bg);--fg:var(--terra)}.ist{--bg:var(--sage-bg);--fg:var(--sage)}.mdt{--bg:oklch(95.5% .02 255);--fg:oklch(45% .09 255)}.cse{--bg:var(--rose-bg);--fg:var(--rose)}.prev{--bg:var(--beige);--fg:var(--petrol)}
+
+/* Ce que lit l'outil */
+.lecture{margin-top:30px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+.panneau{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.panneau h3{font-size:16px;margin-bottom:10px}
+.barre{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 44px;gap:10px;align-items:center;font-size:13.8px;padding:5px 0}
+.barre i{display:block;height:10px;border-radius:99px;background:var(--line);position:relative;overflow:hidden}
+.barre i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);background:var(--col,var(--c))}
+.barre em{font-style:normal;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.theme{display:grid;gap:2px;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
+.theme:first-of-type{border-top:0}
+.theme b{display:flex;gap:8px;align-items:baseline}
+.theme b span{margin-left:auto;font-size:12.5px;color:var(--muted);font-weight:500}
+.theme q{color:var(--muted);font-style:italic;quotes:"« " " »"}
+.note{font-size:12.5px;color:var(--muted);margin-top:10px}
+.valide{display:inline-flex;gap:6px;align-items:center;font-size:12.5px;font-weight:700;color:var(--sage);margin-top:8px}
+@media (max-width:860px){.lecture{grid-template-columns:minmax(0,1fr)}}
+table.duerp{width:100%;border-collapse:collapse;font-size:13.8px}
+table.duerp th{text-align:left;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:6px 8px;border-bottom:1px solid var(--line)}
+table.duerp td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+.crit{display:inline-block;min-width:34px;text-align:center;font-weight:700;border-radius:6px;padding:1px 6px;font-variant-numeric:tabular-nums}
+.c-h{background:oklch(94% .05 25);color:oklch(48% .15 25)}.c-m{background:oklch(95% .07 85);color:oklch(45% .1 70)}.c-b{background:var(--sage-bg);color:var(--sage)}
+
+/* Résultat */
+.resultat{margin-top:26px;display:grid;grid-template-columns:200px minmax(0,1fr);gap:18px;padding:20px 22px;border-radius:12px;background:color-mix(in oklch,var(--c) 7%,var(--paper));border:1px solid color-mix(in oklch,var(--c) 25%,var(--line))}
+.resultat h3{font-family:'DM Serif Display',serif;font-weight:400;font-size:1.4rem;color:var(--c)}
+.resultat ul{margin:0;padding-left:1.1rem;display:grid;gap:5px;font-size:14.5px}
+.resultat .jamais{grid-column:1/-1;font-size:13px;color:var(--muted);border-top:1px solid color-mix(in oklch,var(--c) 20%,var(--line));padding-top:10px}
+@media (max-width:700px){.resultat{grid-template-columns:1fr}}
+.ouvrir{display:inline-flex;gap:8px;align-items:center;margin-top:16px;font-weight:700;text-decoration:none;color:var(--c)}
+
+footer{margin-top:60px;padding:26px 0 40px;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
+</style>
+</head>
+<body>
+<nav class="top"><div class="wrap">
+  <a class="logo" href="index.html"><img src="assets/img/logo-emblem.png" alt="" width="30" height="30"><b>PréventIA Protect</b></a>
+  <div class="links"><a href="#rps">Santé mentale</a><a href="#endo">Endométriose</a><a href="#duerp">Risques professionnels</a><a href="index.html">← Accueil</a></div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <p class="eyebrow">Exemples concrets</p>
+    <h1>Trois situations, <em>de bout en bout</em></h1>
+    <p class="lead">Ce que répondent les salariés, ce que voient les RH, ce que font l'infirmier·e et le médecin du travail, et ce qui change à la fin dans l'entreprise. Une même méthode : recueillir, lire, décider ensemble, agir.</p>
+    <p class="fict"><span aria-hidden="true">✎</span>Entreprise et réponses fictives, inventées pour l'exemple. Aucune donnée réelle.</p>
+  </div>
+  <div class="art" data-ill="dos-a-dos" aria-hidden="true"></div>
+</div>
+<div class="wrap">
+  <div class="sommaire">
+    <a href="#rps" style="--c:var(--teal)"><span class="n">1</span><b>Santé mentale</b><small>Évaluation collective des RPS dans un entrepôt</small></a>
+    <a href="#endo" style="--c:var(--endo)"><span class="n">2</span><b>Santé de la femme</b><small>Règles douloureuses et endométriose en caisse et en ligne</small></a>
+    <a href="#duerp" style="--c:var(--terra)"><span class="n">3</span><b>Risques professionnels</b><small>Évaluer une unité de travail pour le DUERP</small></a>
+  </div>
+</div></header>
+
+<section class="fil"><div class="wrap">
+  <p class="eyebrow" style="--c:var(--petrol)">Le fil commun aux trois exemples</p>
+  <ol>
+    <li><span>1</span><b>Recueillir</b>Questionnaires anonymes, indicateurs, avis des acteurs</li>
+    <li><span>2</span><b>Lire</b>L'outil calcule, l'IA regroupe ; le professionnel valide</li>
+    <li><span>3</span><b>Décider ensemble</b>Direction, RH, CSE, managers, service de santé au travail</li>
+    <li><span>4</span><b>Agir et suivre</b>DUERP, plan d'action, nouvelle mesure à 6 mois</li>
+  </ol>
+</div></section>
+
+<!-- ═════════════ 1. SANTÉ MENTALE ═════════════ -->
+<section class="cas" id="rps" style="--c:var(--teal)"><div class="wrap">
+  <div class="cas-h"><div>
+    <p class="eyebrow">Exemple 1 · Santé mentale</p>
+    <h2>« On apprend nos plannings la veille »</h2>
+    <p class="lead">Un entrepôt voit ses arrêts maladie augmenter. Le service de santé au travail propose une évaluation collective des risques psychosociaux, avec la grille RPS-DU de l'INRS et un questionnaire anonyme.</p>
+  </div><div class="art" data-ill="ecoute" aria-hidden="true"></div></div>
+  <p class="contexte"><span><b>Atelier Horizon</b> · logistique et conditionnement</span><span><b>140</b> salariés</span><span><b>62</b> réponses au questionnaire (44 %)</span><span>Résultats publiés par paliers de 5</span></p>
+
+  <div class="etapes">
+    <div class="etape"><span class="k">1 · Recueillir</span><h3>Quatre sources croisées</h3><p>Indicateurs RH, questionnaire anonyme (baromètre et COPSOQ), commentaires libres, avis du CSE et des managers.</p></div>
+    <div class="etape"><span class="k">2 · Lire</span><h3>7 familles de facteurs</h3><p>L'outil note chaque famille de la grille RPS-DU. L'IA regroupe les commentaires par thème ; l'infirmière relit et valide.</p></div>
+    <div class="etape"><span class="k">3 · Décider</span><h3>Restitution au comité de pilotage</h3><p>Direction, RH, CSE et service de santé au travail choisissent trois priorités.</p></div>
+    <div class="etape"><span class="k">4 · Agir</span><h3>DUERP et plan d'action</h3><p>Les risques sont inscrits au DUERP avec leur criticité. Nouvelle mesure dans 6 mois.</p></div>
+  </div>
+
+  <p class="voix-t">Ce que chacun répond, voit et fait</p>
+  <div class="voix">
+    <div class="v sal"><div class="qui"><span class="av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.8 3.6-6 7-6s6.2 2.2 7 6"/></svg></span><div><b>Salarié·e, préparateur de commandes</b><small>Questionnaire sur son téléphone, 8 minutes, sans compte</small></div></div>
+      <p class="dit">« On apprend nos plannings la veille, impossible d'organiser la garde des enfants. »</p>
+      <dl><dt>Ses réponses</dt><dd>Prévisibilité du travail : faible. Soutien du chef d'équipe : bon. Charge : élevée les lundis.</dd></dl>
+      <p class="voit">Voit les résultats collectifs affichés dans l'entreprise. Personne ne voit ses réponses.</p></div>
+    <div class="v rh"><div class="qui"><span class="av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 15v-4M12 15V9M16 15v-6"/></svg></span><div><b>Équipe RH</b><small>Saisit les indicateurs de l'année</small></div></div>
+      <p class="dit">« L'absentéisme est passé de 4,1 % à 6,8 %, surtout en préparation. »</p>
+      <dl><dt>Ses données</dt><dd>Absentéisme 6,8 %, turnover 19 %, 2 AT liés à des chutes, heures supplémentaires 22 h par mois en moyenne.</dd></dl>
+      <p class="voit">Voit des résultats regroupés, jamais une réponse individuelle.</p></div>
+    <div class="v ist"><div class="qui"><span class="av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></span><div><b>Infirmière en santé au travail</b><small>Pilote la démarche</small></div></div>
+      <p class="dit">« La lecture de l'IA retrouve ce que j'entends en entretien ; j'ai corrigé un thème mal nommé. »</p>
+      <dl><dt>Ce qu'elle fait</dt><dd>Relit les thèmes proposés par l'IA, en fusionne deux, valide la synthèse et prépare la restitution.</dd></dl>
+      <p class="voit">Seule à voir les commentaires, après masquage automatique des noms.</p></div>
+    <div class="v cse"><div class="qui"><span class="av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M3 19c.5-3 2.5-4.5 5-4.5s4.5 1.5 5 4.5M11 19c.5-3 2.5-4.5 5-4.5s4.5 1.5 5 4.5"/></svg></span><div><b>CSE et managers</b><small>Donnent leur avis, participent au comité</small></div></div>
+      <p class="dit">« Le problème vient des commandes clients modifiées tard, pas des équipes. »</p>
+      <dl><dt>Leur apport</dt><dd>Expliquent l'origine des plannings tardifs et proposent un délai de prévenance.</dd></dl>
+      <p class="voit">Participent à la décision sur le plan d'action.</p></div>
+  </div>
+
+  <div class="lecture">
+    <div class="panneau"><h3>Familles de facteurs les plus exposées</h3>
+      <div class="barre" style="--col:oklch(62% .15 25)"><span>Exigences et intensité du travail</span><i style="--w:74%"></i><em>74</em></div>
+      <div class="barre" style="--col:oklch(62% .15 25)"><span>Insécurité, imprévisibilité</span><i style="--w:68%"></i><em>68</em></div>
+      <div class="barre" style="--col:oklch(70% .12 60)"><span>Manque de reconnaissance</span><i style="--w:55%"></i><em>55</em></div>
+      <div class="barre" style="--col:var(--sage)"><span>Relations de travail</span><i style="--w:31%"></i><em>31</em></div>
+      <p class="note">Score de 0 à 100, plus il est haut plus l'exposition est forte. Repères de méthode, pas des normes validées.</p></div>
+    <div class="panneau"><h3>Thèmes des commentaires libres</h3>
+      <div class="theme"><b>Plannings connus trop tard <span>17 commentaires</span></b><q>On sait le vendredi soir si on travaille le samedi.</q></div>
+      <div class="theme"><b>Pics de charge du lundi <span>11 commentaires</span></b><q>Le lundi on rattrape tout le week-end.</q></div>
+      <div class="theme"><b>Travail peu reconnu <span>8 commentaires</span></b><q>On nous parle surtout quand ça ne va pas.</q></div>
+      <p class="valide">✓ Lecture IA relue et validée par l'infirmière</p></div>
+  </div>
+
+  <div class="resultat"><h3>Ce qui change</h3>
+    <ul><li><b>DUERP</b> : trois risques psychosociaux inscrits pour la préparation de commandes, criticité élevée pour l'imprévisibilité.</li>
+      <li><b>Plan d'action</b> : plannings publiés 7 jours à l'avance, renfort le lundi matin, point d'équipe hebdomadaire de 10 minutes.</li>
+      <li><b>Suivi</b> : nouveau questionnaire dans 6 mois, même méthode, pour mesurer l'effet.</li></ul>
+    <p class="jamais">Jamais transmis à l'employeur : une réponse individuelle, un commentaire non validé, un résultat sous 5 réponses.</p></div>
+  <a class="ouvrir" href="modules/sante/sante-mentale/rps.html">Ouvrir l'évaluation collective des RPS →</a>
+</div></section>
+
+<!-- ═════════════ 2. ENDOMÉTRIOSE ═════════════ -->
+<section class="cas" id="endo" style="--c:var(--endo)"><div class="wrap">
+  <div class="cas-h"><div>
+    <p class="eyebrow">Exemple 2 · Santé de la femme</p>
+    <h2>« Deux jours par mois, je tiens grâce aux antidouleurs »</h2>
+    <p class="lead">Une salariée en caisse souffre de règles très douloureuses. Elle fait son bilan EndoPrév seule, sur son téléphone. En parallèle, l'entreprise lance une enquête anonyme pour voir ce que les postes rendent difficile.</p>
+  </div><div class="art" data-ill="serenite" aria-hidden="true"></div></div>
+  <p class="contexte"><span><b>Atelier Horizon</b> · caisse, accueil, ligne de conditionnement</span><span><b>58</b> salariées</span><span><b>21</b> réponses à l'enquête anonyme</span><span>Rien d'individuel n'est transmis</span></p>
+
+  <div class="etapes">
+    <div class="etape"><span class="k">1 · Pour elle</span><h3>Bilan personnel en 5 minutes</h3><p>Douleur, symptômes, contraintes du poste. Le bilan reste sur son téléphone et lui donne une fiche pour son médecin.</p></div>
+    <div class="etape"><span class="k">2 · Pour l'entreprise</span><h3>Enquête anonyme</h3><p>Les salariées volontaires répondent ; l'entreprise ne voit que des résultats regroupés, à partir de 5 réponses.</p></div>
+    <div class="etape"><span class="k">3 · Le service de santé au travail</span><h3>Visite et pistes par poste</h3><p>La salariée demande une visite. Le médecin du travail décide des aménagements individuels.</p></div>
+    <div class="etape"><span class="k">4 · Agir</span><h3>Prévention collective</h3><p>Les pistes d'amélioration par poste nourrissent le DUERP : accès aux sanitaires, pauses, sensibilisation.</p></div>
+  </div>
+
+  <p class="voix-t">Ce que chacun répond, voit et fait</p>
+  <div class="voix">
+    <div class="v sal"><div class="qui"><span class="av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.8 3.6-6 7-6s6.2 2.2 7 6"/></svg></span><div><b>Salariée, hôtesse de caisse</b><small>Son bilan EndoPrév, sur son téléphone</small></div></div>
+      <p class="dit">« Je ne peux pas quitter ma caisse pour aller aux toilettes, et je n'ose pas en parler à mon responsable. »</p>
+      <dl><dt>Ses réponses</dt><dd>Pire douleur : 8 sur 10. Fatigue importante. Poste : impossible de quitter son poste, station debout. Repère coché : douleurs qui empêchent de travailler.</dd><dt>Ce qu'elle obtient</dt><dd>Un bilan « à aborder avec un médecin », une fiche à montrer, un message prêt pour demander une visite au service de santé au travail, sans parler de sa maladie.</dd></dl>
+      <p class="voit">Rien n'est envoyé : ni l'employeur, ni l'infirmière ne voient son bilan sans elle.</p></div>
+    <div class="v rh"><div class="qui"><span class="av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 15v-4M12 15V9M16 15v-6"/></svg></span><div><b>Équipe RH</b><small>Lance l'enquête, reçoit les résultats regroupés</small></div></div>
+      <p class="dit">« On ne savait pas que l'accès aux toilettes posait problème en caisse. »</p>
+      <dl><dt>Ce qu'elle voit</dt><dd>9 répondantes sur 21 disent ne pas pouvoir quitter leur poste les jours difficiles ; 7 ont déjà travaillé malgré des douleurs importantes.</dd></dl>
+      <p class="voit">Aucun nom, aucun diagnostic : uniquement des tendances par groupe de postes.</p></div>
+    <div class="v mdt"><div class="qui"><span class="av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 4v6a5 5 0 0 0 10 0V4"/><circle cx="17" cy="17" r="2.5"/><path d="M12 15v1a5 5 0 0 0 5 5"/></svg></span><div><b>Médecin du travail</b><small>Reçoit la salariée en visite à la demande</small></div></div>
+      <p class="dit">« Je propose une pause de quelques minutes toutes les deux heures et un siège en caisse. »</p>
+      <dl><dt>Ce qu'il décide</dt><dd>Les aménagements individuels, par écrit, sans révéler le diagnostic à l'employeur. Oriente vers le médecin traitant pour la prise en charge.</dd></dl>
+      <p class="voit">Seul à connaître la situation médicale, sous secret médical.</p></div>
+    <div class="v ist"><div class="qui"><span class="av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></span><div><b>Infirmière en santé au travail et managers</b><small>Prévention collective</small></div></div>
+      <p class="dit">« Un remplaçant volant en caisse règle le problème pour toutes, pas seulement pour une. »</p>
+      <dl><dt>Ce qu'ils font</dt><dd>Lisent les pistes d'amélioration par poste et organisent une sensibilisation de 30 minutes pour les responsables.</dd></dl>
+      <p class="voit">Travaillent sur l'organisation, jamais sur une personne.</p></div>
+  </div>
+
+  <div class="lecture">
+    <div class="panneau"><h3>Ce que l'enquête montre, par contrainte du poste</h3>
+      <div class="barre" style="--col:var(--endo)"><span>Impossible de quitter son poste</span><i style="--w:43%"></i><em>9</em></div>
+      <div class="barre" style="--col:var(--endo)"><span>Station debout prolongée</span><i style="--w:38%"></i><em>8</em></div>
+      <div class="barre" style="--col:var(--endo)"><span>Accès aux sanitaires limité</span><i style="--w:29%"></i><em>6</em></div>
+      <div class="barre" style="--col:oklch(70% .05 285)"><span>Horaires imposés, travail posté</span><i style="--w:24%"></i><em>5</em></div>
+      <p class="note">Nombre de répondantes concernées sur 21. Un groupe de moins de 5 n'est jamais affiché.</p></div>
+    <div class="panneau"><h3>Pistes d'amélioration par poste</h3>
+      <div class="theme"><b>Caisse</b>Remplaçant volant pour les pauses, siège assis-debout, signal discret pour demander une relève.</div>
+      <div class="theme"><b>Ligne de conditionnement</b>Pauses décalées possibles, sanitaires à moins de 2 minutes.</div>
+      <div class="theme"><b>Toute l'entreprise</b>Sensibilisation des managers ; rappel du droit à une visite à la demande.</div>
+      <p class="note">Ces pistes servent la prévention collective. Les aménagements individuels restent décidés par le médecin du travail.</p></div>
+  </div>
+
+  <div class="resultat"><h3>Ce qui change</h3>
+    <ul><li><b>Pour la salariée</b> : une visite, des aménagements écrits par le médecin du travail, un parcours de soins engagé avec son médecin traitant.</li>
+      <li><b>Pour toutes</b> : un remplaçant volant en caisse, l'accès aux sanitaires inscrit au DUERP, une sensibilisation des managers.</li>
+      <li><b>Suivi</b> : nouvelle enquête dans un an.</li></ul>
+    <p class="jamais">Jamais transmis à l'employeur : un bilan personnel, un diagnostic, une réponse individuelle.</p></div>
+  <a class="ouvrir" href="modules/sante/sante-femme/endoprev.html">Ouvrir EndoPrév →</a>
+</div></section>
+
+<!-- ═════════════ 3. RISQUES PROFESSIONNELS ═════════════ -->
+<section class="cas" id="duerp" style="--c:var(--terra)"><div class="wrap">
+  <div class="cas-h"><div>
+    <p class="eyebrow">Exemple 3 · Évaluation des risques professionnels</p>
+    <h2>« Les cartons du haut, c'est là qu'on se fait mal »</h2>
+    <p class="lead">L'entreprise met à jour son document unique. Le préventeur évalue l'unité de travail « préparation de commandes » avec l'aide au DUERP : l'IA propose des risques, le préventeur les valide et les cote avec l'équipe.</p>
+  </div><div class="art" data-ill="donnees" aria-hidden="true"></div></div>
+  <p class="contexte"><span><b>Unité de travail</b> : préparation de commandes</span><span><b>24</b> salariés</span><span><b>3</b> AT dans l'année, dont 2 lombalgies</span><span>Cotation gravité × fréquence × maîtrise</span></p>
+
+  <div class="etapes">
+    <div class="etape"><span class="k">1 · Recueillir</span><h3>Visite et remontées</h3><p>Observation du poste, échanges avec l'équipe, accidents du travail de l'année.</p></div>
+    <div class="etape"><span class="k">2 · Lire</span><h3>Risques proposés, puis validés</h3><p>L'IA propose 8 risques pour l'unité ; le préventeur en garde 6, en ajoute 1 et les cote.</p></div>
+    <div class="etape"><span class="k">3 · Décider</span><h3>Priorités avec l'employeur</h3><p>La matrice de criticité classe les risques ; l'employeur et le CSE choisissent les actions.</p></div>
+    <div class="etape"><span class="k">4 · Agir</span><h3>PAPRIPACT</h3><p>Le programme de prévention fixe les actions, les responsables et les échéances.</p></div>
+  </div>
+
+  <p class="voix-t">Ce que chacun répond, voit et fait</p>
+  <div class="voix">
+    <div class="v sal"><div class="qui"><span class="av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.8 3.6-6 7-6s6.2 2.2 7 6"/></svg></span><div><b>Salariés de l'équipe</b><small>Interrogés pendant la visite</small></div></div>
+      <p class="dit">« Les cartons du haut, c'est là qu'on se fait mal, surtout en fin de journée. »</p>
+      <dl><dt>Leur apport</dt><dd>Signalent les colis lourds rangés en hauteur, les allées encombrées le matin, le bruit du filmage.</dd></dl>
+      <p class="voit">Voient le DUERP mis à jour, consultable dans l'entreprise.</p></div>
+    <div class="v prev"><div class="qui"><span class="av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span><div><b>Préventeur du service de santé au travail</b><small>Conduit l'évaluation</small></div></div>
+      <p class="dit">« L'IA a proposé le risque électrique, absent de ce poste : je l'ai retiré. J'ai ajouté la co-activité avec les transporteurs. »</p>
+      <dl><dt>Ce qu'il fait</dt><dd>Valide ou corrige chaque risque proposé, cote gravité, fréquence et maîtrise, rédige les mesures.</dd></dl>
+      <p class="voit">Garde la main sur chaque ligne : l'IA ne décide d'aucune cotation.</p></div>
+    <div class="v rh"><div class="qui"><span class="av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 15v-4M12 15V9M16 15v-6"/></svg></span><div><b>Équipe RH et direction</b><small>Fournissent les données, arbitrent</small></div></div>
+      <p class="dit">« Deux lombalgies, c'est 64 jours d'arrêt cette année. Le rehausseur est vite amorti. »</p>
+      <dl><dt>Leurs données</dt><dd>3 AT, 64 jours d'arrêt, taux de fréquence de l'unité. Budget disponible pour du matériel.</dd></dl>
+      <p class="voit">Voient la matrice de criticité et le programme d'actions.</p></div>
+    <div class="v cse"><div class="qui"><span class="av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M3 19c.5-3 2.5-4.5 5-4.5s4.5 1.5 5 4.5M11 19c.5-3 2.5-4.5 5-4.5s4.5 1.5 5 4.5"/></svg></span><div><b>CSE et chef d'équipe</b><small>Consultés sur le programme</small></div></div>
+      <p class="dit">« On peut ranger les références lourdes entre la taille et l'épaule dès la semaine prochaine. »</p>
+      <dl><dt>Leur apport</dt><dd>Proposent une réorganisation du stockage et un créneau sans livraison pendant le picking.</dd></dl>
+      <p class="voit">Consultés sur le DUERP et le PAPRIPACT, comme le prévoit le Code du travail.</p></div>
+  </div>
+
+  <div class="lecture">
+    <div class="panneau" style="grid-column:1/-1"><h3>Extrait du DUERP · préparation de commandes</h3>
+      <div style="overflow-x:auto"><table class="duerp"><thead><tr><th>Risque</th><th>Situation</th><th>G</th><th>F</th><th>M</th><th>Criticité</th><th>Mesure retenue</th></tr></thead><tbody>
+        <tr><td><b>Manutention manuelle</b></td><td>Colis de 15 à 20 kg pris au-dessus des épaules</td><td>3</td><td>4</td><td>2</td><td><span class="crit c-h">24</span></td><td>Lourds rangés entre taille et épaule, rehausseur, formation gestes et postures</td></tr>
+        <tr><td><b>Circulation, chariots</b></td><td>Allées encombrées le matin, croisement piétons et chariots</td><td>4</td><td>2</td><td>2</td><td><span class="crit c-m">16</span></td><td>Marquage au sol, zone de dépose dédiée</td></tr>
+        <tr><td><b>Co-activité</b></td><td>Transporteurs dans la zone de picking</td><td>3</td><td>2</td><td>2</td><td><span class="crit c-m">12</span></td><td>Plan de prévention, créneaux de livraison</td></tr>
+        <tr><td><b>Bruit</b></td><td>Machine de filmage, 82 dB(A) mesurés</td><td>2</td><td>3</td><td>1</td><td><span class="crit c-b">6</span></td><td>Capotage, bouchons moulés proposés</td></tr>
+      </tbody></table></div>
+      <p class="note">G gravité, F fréquence (1 à 4) ; M maîtrise (1 bonne à 3 insuffisante). Criticité = G × F × M. Valeurs fictives.</p></div>
+  </div>
+
+  <div class="resultat"><h3>Ce qui change</h3>
+    <ul><li><b>DUERP</b> : unité « préparation de commandes » mise à jour, 7 risques cotés, dont 1 prioritaire.</li>
+      <li><b>PAPRIPACT</b> : rangement des charges lourdes (1 mois, chef d'équipe), rehausseur (3 mois, direction), formation (6 mois, RH).</li>
+      <li><b>Suivi</b> : AT et arrêts de l'unité comparés dans un an dans le module AT / MP.</li></ul>
+    <p class="jamais">L'IA propose, le préventeur décide : aucune ligne n'entre au DUERP sans validation humaine.</p></div>
+  <a class="ouvrir" href="modules/evaluer/duerp/index.html">Ouvrir l'aide au DUERP →</a>
+</div></section>
+
+<footer><div class="wrap">
+  <span>PréventIA Protect · exemples fictifs à visée de démonstration. Les outils ne posent aucun diagnostic.</span>
+  <a href="index.html">← Retour à l'accueil</a>
+</div></footer>
+
+<script src="modules/sante/sante-femme/illustrations/illustrations.js"></script>
+<script src="assets/js/illustrations-accueil.js"></script>
+<script>
+(function(){
+  const ART = window.PP_ART || {};
+  document.querySelectorAll('[data-ill]').forEach(el => { const a = ART[el.dataset.ill]; if (!a) return;
+    el.innerHTML = `<svg class="ill" viewBox="${a.x||0} 0 ${a.w} ${a.h}" focusable="false"><g class="fills">${a.f.map(([c,d])=>`<path class="f-${c}" fill-rule="evenodd" d="${d}"/>`).join('')}</g><g class="strokes">${a.s.map(([d,dl,du])=>`<path pathLength="1" style="--d:${dl}s;--t:${du}s" d="${d}"/>`).join('')}</g></svg>`; });
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const t = e.target; requestAnimationFrame(() => requestAnimationFrame(() => t.classList.add('on'))); io.unobserve(t); } }), { threshold:.2 }) : null;
+  document.querySelectorAll('svg.ill').forEach(el => io ? io.observe(el) : el.classList.add('on'));
+})();
+</script>
+</body>
+</html>

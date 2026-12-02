@@ -141,6 +141,35 @@ table.duerp td{padding:8px;border-bottom:1px solid var(--line);vertical-align:to
 @media (max-width:700px){.resultat{grid-template-columns:1fr}}
 .ouvrir{display:inline-flex;gap:8px;align-items:center;margin-top:16px;font-weight:700;text-decoration:none;color:var(--c)}
 
+/* Captures de l'outil : une frise horizontale, de gauche à droite */
+.ecrans-h{display:flex;align-items:center;gap:12px;margin-top:34px}
+.fl{margin-left:auto;display:flex;gap:6px}
+.fbtn{width:36px;height:36px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 16px 'DM Sans',sans-serif;cursor:pointer}
+.fbtn:hover{border-color:var(--c);color:var(--c)}
+.film{--h:430px;display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:12px 2px 16px;margin-top:4px;scrollbar-width:thin}
+.film:focus-visible{outline:2px solid var(--c);outline-offset:4px;border-radius:12px}
+.ec{flex:none;margin:0;scroll-snap-align:start;display:grid;gap:10px;align-content:start}
+.ec.web{width:calc(var(--h) * var(--r))}
+.ec.tel{width:calc(var(--h) * .5 + 16px)}
+.ec .cadre{background:#fff;overflow:hidden;cursor:zoom-in;box-shadow:0 1px 2px oklch(30% .02 220/.08),0 10px 26px -12px oklch(30% .03 220/.3)}
+.ec.web .cadre{border:1px solid var(--line);border-radius:10px}
+.ec.web img{display:block;width:100%;height:auto}
+.nav-b{display:flex;align-items:center;gap:5px;height:26px;padding:0 10px;background:var(--beige);border-bottom:1px solid var(--line)}
+.nav-b i{width:8px;height:8px;border-radius:99px;background:color-mix(in oklch,var(--muted) 35%,transparent)}
+.nav-b span{margin-left:8px;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ec.tel .cadre{height:calc(var(--h) + 26px);border:8px solid oklch(26% .02 230);border-radius:30px;overflow-y:auto;scrollbar-width:none}
+.ec.tel .cadre::-webkit-scrollbar{display:none}
+.ec.tel img{display:block;width:100%;height:auto}
+.ec figcaption{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--muted);line-height:1.45}
+.ec figcaption .n{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:99px;border:1.5px solid var(--c);color:var(--c);font-weight:700;font-size:12px}
+.ec figcaption b{color:var(--ink)}
+@media (max-width:760px){.film{--h:300px}.fl{display:none}}
+dialog.zoom{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh}
+dialog.zoom::backdrop{background:oklch(20% .02 230/.82)}
+dialog.zoom img{display:block;max-width:96vw;max-height:88vh;width:auto;height:auto;border-radius:10px;background:#fff}
+dialog.zoom p{color:#fff;font-size:14px;margin-top:8px;text-align:center}
+dialog.zoom button{position:fixed;top:14px;right:18px;width:40px;height:40px;border-radius:99px;border:0;background:#fff;font-size:20px;cursor:pointer}
+
 footer{margin-top:60px;padding:26px 0 40px;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
 </style>
@@ -185,11 +214,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
     <h2>« On apprend nos plannings la veille »</h2>
     <p class="lead">Un entrepôt voit ses arrêts maladie augmenter. Le service de santé au travail propose une évaluation collective des risques psychosociaux, avec la grille RPS-DU de l'INRS et un questionnaire anonyme.</p>
   </div><div class="art" data-ill="ecoute" aria-hidden="true"></div></div>
-  <p class="contexte"><span><b>Atelier Horizon</b> · logistique et conditionnement</span><span><b>140</b> salariés</span><span><b>62</b> réponses au questionnaire (44 %)</span><span>Résultats publiés par paliers de 5</span></p>
+  <p class="contexte"><span><b>Atelier Horizon</b> · logistique et conditionnement</span><span><b>140</b> salariés</span><span><b>52</b> réponses au baromètre, <b>40</b> au COPSOQ</span><span>Résultats publiés par paliers de 5</span></p>
 
   <div class="etapes">
-    <div class="etape"><span class="k">1 · Recueillir</span><h3>Quatre sources croisées</h3><p>Indicateurs RH, questionnaire anonyme (baromètre et COPSOQ), commentaires libres, avis du CSE et des managers.</p></div>
-    <div class="etape"><span class="k">2 · Lire</span><h3>7 familles de facteurs</h3><p>L'outil note chaque famille de la grille RPS-DU. L'IA regroupe les commentaires par thème ; l'infirmière relit et valide.</p></div>
+    <div class="etape"><span class="k">1 · Recueillir</span><h3>Cinq sources croisées</h3><p>Indicateurs RH, remontées, grille RPS-DU, avis des acteurs et questionnaires anonymes (baromètre et COPSOQ).</p></div>
+    <div class="etape"><span class="k">2 · Lire</span><h3>7 familles de facteurs</h3><p>L'outil calcule un score par famille. L'IA, facultative, regroupe les remontées par thème ; l'infirmière relit et valide.</p></div>
     <div class="etape"><span class="k">3 · Décider</span><h3>Restitution au comité de pilotage</h3><p>Direction, RH, CSE et service de santé au travail choisissent trois priorités.</p></div>
     <div class="etape"><span class="k">4 · Agir</span><h3>DUERP et plan d'action</h3><p>Les risques sont inscrits au DUERP avec leur criticité. Nouvelle mesure dans 6 mois.</p></div>
   </div>
@@ -198,38 +227,42 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
   <div class="voix">
     <div class="v sal"><div class="qui"><span class="av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.8 3.6-6 7-6s6.2 2.2 7 6"/></svg></span><div><b>Salarié·e, préparateur de commandes</b><small>Questionnaire sur son téléphone, 8 minutes, sans compte</small></div></div>
       <p class="dit">« On apprend nos plannings la veille, impossible d'organiser la garde des enfants. »</p>
-      <dl><dt>Ses réponses</dt><dd>Prévisibilité du travail : faible. Soutien du chef d'équipe : bon. Charge : élevée les lundis.</dd></dl>
+      <dl><dt>Ses réponses</dt><dd>Horaires difficiles à concilier avec sa vie personnelle : souvent. Charge élevée les lundis. Soutien du chef d'équipe : bon.</dd></dl>
       <p class="voit">Voit les résultats collectifs affichés dans l'entreprise. Personne ne voit ses réponses.</p></div>
     <div class="v rh"><div class="qui"><span class="av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 15v-4M12 15V9M16 15v-6"/></svg></span><div><b>Équipe RH</b><small>Saisit les indicateurs de l'année</small></div></div>
       <p class="dit">« L'absentéisme est passé de 4,1 % à 6,8 %, surtout en préparation. »</p>
       <dl><dt>Ses données</dt><dd>Absentéisme 6,8 %, turnover 19 %, 2 AT liés à des chutes, heures supplémentaires 22 h par mois en moyenne.</dd></dl>
       <p class="voit">Voit des résultats regroupés, jamais une réponse individuelle.</p></div>
     <div class="v ist"><div class="qui"><span class="av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></span><div><b>Infirmière en santé au travail</b><small>Pilote la démarche</small></div></div>
-      <p class="dit">« La lecture de l'IA retrouve ce que j'entends en entretien ; j'ai corrigé un thème mal nommé. »</p>
-      <dl><dt>Ce qu'elle fait</dt><dd>Relit les thèmes proposés par l'IA, en fusionne deux, valide la synthèse et prépare la restitution.</dd></dl>
-      <p class="voit">Seule à voir les commentaires, après masquage automatique des noms.</p></div>
+      <p class="dit">« La lecture de l'IA retrouve ce que j'entends en entretien ; j'ai ajouté un nom à masquer avant l'envoi. »</p>
+      <dl><dt>Ce qu'elle fait</dt><dd>Consigne les remontées, relit le texte exact envoyé à l'IA, valide sa lecture et prépare la restitution.</dd></dl>
+      <p class="voit">Seule à voir les remontées détaillées. L'IA ne reçoit qu'un texte pseudonymisé.</p></div>
     <div class="v cse"><div class="qui"><span class="av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M3 19c.5-3 2.5-4.5 5-4.5s4.5 1.5 5 4.5M11 19c.5-3 2.5-4.5 5-4.5s4.5 1.5 5 4.5"/></svg></span><div><b>CSE et managers</b><small>Donnent leur avis, participent au comité</small></div></div>
       <p class="dit">« Le problème vient des commandes clients modifiées tard, pas des équipes. »</p>
       <dl><dt>Leur apport</dt><dd>Expliquent l'origine des plannings tardifs et proposent un délai de prévenance.</dd></dl>
       <p class="voit">Participent à la décision sur le plan d'action.</p></div>
   </div>
 
-  <div class="lecture">
-    <div class="panneau"><h3>Familles de facteurs les plus exposées</h3>
-      <div class="barre" style="--col:oklch(62% .15 25)"><span>Exigences et intensité du travail</span><i style="--w:74%"></i><em>74</em></div>
-      <div class="barre" style="--col:oklch(62% .15 25)"><span>Insécurité, imprévisibilité</span><i style="--w:68%"></i><em>68</em></div>
-      <div class="barre" style="--col:oklch(70% .12 60)"><span>Manque de reconnaissance</span><i style="--w:55%"></i><em>55</em></div>
-      <div class="barre" style="--col:var(--sage)"><span>Relations de travail</span><i style="--w:31%"></i><em>31</em></div>
-      <p class="note">Score de 0 à 100, plus il est haut plus l'exposition est forte. Repères de méthode, pas des normes validées.</p></div>
-    <div class="panneau"><h3>Thèmes des commentaires libres</h3>
-      <div class="theme"><b>Plannings connus trop tard <span>17 commentaires</span></b><q>On sait le vendredi soir si on travaille le samedi.</q></div>
-      <div class="theme"><b>Pics de charge du lundi <span>11 commentaires</span></b><q>Le lundi on rattrape tout le week-end.</q></div>
-      <div class="theme"><b>Travail peu reconnu <span>8 commentaires</span></b><q>On nous parle surtout quand ça ne va pas.</q></div>
-      <p class="valide">✓ Lecture IA relue et validée par l'infirmière</p></div>
+  <div class="ecrans-h"><p class="voix-t" style="margin:0">Dans l'outil, écran par écran</p>
+    <div class="fl"><button type="button" class="fbtn" data-f="f-rps" data-d="-1" aria-label="Écran précédent">←</button><button type="button" class="fbtn" data-f="f-rps" data-d="1" aria-label="Écran suivant">→</button></div></div>
+  <div class="film" id="f-rps" tabindex="0" aria-label="Captures d'écran de l'outil, à faire défiler">
+    <figure class="ec tel"><div class="cadre"><img src="assets/img/exemples/rps-1-questionnaire.webp" alt="Capture d'écran : Salarié·e, répond sur son téléphone, sans compte : 30 questions, environ 4 minutes." loading="lazy" decoding="async"></div>
+      <figcaption><span class="n">1</span><span><b>Salarié·e</b> répond sur son téléphone, sans compte : 30 questions, environ 4 minutes.</span></figcaption></figure>
+    <figure class="ec web" style="--r:1.420"><div class="cadre"><div class="nav-b"><i></i><i></i><i></i><span>Évaluation des RPS · Indicateurs</span></div><img src="assets/img/exemples/rps-2-indicateurs.webp" alt="Capture d'écran : RH, saisissent les indicateurs : absentéisme 6,8 % contre 4,1 %, l'outil signale les hausses." loading="lazy" decoding="async"></div>
+      <figcaption><span class="n">2</span><span><b>RH</b> saisissent les indicateurs : absentéisme 6,8 % contre 4,1 %, l'outil signale les hausses.</span></figcaption></figure>
+    <figure class="ec web" style="--r:0.740"><div class="cadre"><div class="nav-b"><i></i><i></i><i></i><span>Évaluation des RPS · Remontées</span></div><img src="assets/img/exemples/rps-3-remontees.webp" alt="Capture d'écran : Infirmière, consigne les remontées des entretiens, du CSE et des managers, sans nom." loading="lazy" decoding="async"></div>
+      <figcaption><span class="n">3</span><span><b>Infirmière</b> consigne les remontées des entretiens, du CSE et des managers, sans nom.</span></figcaption></figure>
+    <figure class="ec web" style="--r:1.661"><div class="cadre"><div class="nav-b"><i></i><i></i><i></i><span>Évaluation des RPS · Lecture IA</span></div><img src="assets/img/exemples/rps-4-lecture-ia.webp" alt="Capture d'écran : Infirmière, relit le texte exact envoyé à l'IA : équipes pseudonymisées, nom masqué." loading="lazy" decoding="async"></div>
+      <figcaption><span class="n">4</span><span><b>Infirmière</b> relit le texte exact envoyé à l'IA : équipes pseudonymisées, nom masqué.</span></figcaption></figure>
+    <figure class="ec web" style="--r:2.329"><div class="cadre"><div class="nav-b"><i></i><i></i><i></i><span>Évaluation des RPS · Synthèse</span></div><img src="assets/img/exemples/rps-5-synthese.webp" alt="Capture d'écran : Comité de pilotage, lit la synthèse : 3 facteurs demandent une action, avec le calendrier." loading="lazy" decoding="async"></div>
+      <figcaption><span class="n">5</span><span><b>Comité de pilotage</b> lit la synthèse : 3 facteurs demandent une action, avec le calendrier.</span></figcaption></figure>
+    <figure class="ec web" style="--r:1.752"><div class="cadre"><div class="nav-b"><i></i><i></i><i></i><span>Évaluation des RPS · Criticité</span></div><img src="assets/img/exemples/rps-6-criticite.webp" alt="Capture d'écran : Employeur et CSE, retrouvent chaque facteur coté pour le DUERP : exposition × gravité × maîtrise." loading="lazy" decoding="async"></div>
+      <figcaption><span class="n">6</span><span><b>Employeur et CSE</b> retrouvent chaque facteur coté pour le DUERP : exposition × gravité × maîtrise.</span></figcaption></figure>
   </div>
+  <p class="note">Captures de l'outil réel, avec les données fictives de l'Atelier Horizon. Cliquez sur une capture pour l'agrandir.</p>
 
   <div class="resultat"><h3>Ce qui change</h3>
-    <ul><li><b>DUERP</b> : trois risques psychosociaux inscrits pour la préparation de commandes, criticité élevée pour l'imprévisibilité.</li>
+    <ul><li><b>DUERP</b> : trois facteurs inscrits (intensité, horaires, rapports sociaux), priorité P2 : une action sous 6 mois pour chacun.</li>
       <li><b>Plan d'action</b> : plannings publiés 7 jours à l'avance, renfort le lundi matin, point d'équipe hebdomadaire de 10 minutes.</li>
       <li><b>Suivi</b> : nouveau questionnaire dans 6 mois, même méthode, pour mesurer l'effet.</li></ul>
     <p class="jamais">Jamais transmis à l'employeur : une réponse individuelle, un commentaire non validé, un résultat sous 5 réponses.</p></div>
@@ -256,11 +289,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
   <div class="voix">
     <div class="v sal"><div class="qui"><span class="av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.8 3.6-6 7-6s6.2 2.2 7 6"/></svg></span><div><b>Salariée, hôtesse de caisse</b><small>Son bilan EndoPrév, sur son téléphone</small></div></div>
       <p class="dit">« Je ne peux pas quitter ma caisse pour aller aux toilettes, et je n'ose pas en parler à mon responsable. »</p>
-      <dl><dt>Ses réponses</dt><dd>Pire douleur : 8 sur 10. Fatigue importante. Poste : impossible de quitter son poste, station debout. Repère coché : douleurs qui empêchent de travailler.</dd><dt>Ce qu'elle obtient</dt><dd>Un bilan « à aborder avec un médecin », une fiche à montrer, un message prêt pour demander une visite au service de santé au travail, sans parler de sa maladie.</dd></dl>
+      <dl><dt>Ses réponses</dt><dd>Pire douleur : 8 sur 10. Fatigue importante. Poste : impossible de quitter son poste, station debout. Capacité de travail les jours de règles : 5 sur 10.</dd><dt>Ce qu'elle obtient</dt><dd>Un bilan « À ne pas laisser traîner », une fiche à montrer, un message prêt pour demander une visite au service de santé au travail, sans parler de sa maladie.</dd></dl>
       <p class="voit">Rien n'est envoyé : ni l'employeur, ni l'infirmière ne voient son bilan sans elle.</p></div>
     <div class="v rh"><div class="qui"><span class="av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 15v-4M12 15V9M16 15v-6"/></svg></span><div><b>Équipe RH</b><small>Lance l'enquête, reçoit les résultats regroupés</small></div></div>
       <p class="dit">« On ne savait pas que l'accès aux toilettes posait problème en caisse. »</p>
-      <dl><dt>Ce qu'elle voit</dt><dd>9 répondantes sur 21 disent ne pas pouvoir quitter leur poste les jours difficiles ; 7 ont déjà travaillé malgré des douleurs importantes.</dd></dl>
+      <dl><dt>Ce qu'elle voit</dt><dd>9 répondantes sur 21 ne peuvent pas quitter leur poste ; pour 7 d'entre elles (78 %), cette contrainte pèse fortement sur leurs symptômes.</dd></dl>
       <p class="voit">Aucun nom, aucun diagnostic : uniquement des tendances par groupe de postes.</p></div>
     <div class="v mdt"><div class="qui"><span class="av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 4v6a5 5 0 0 0 10 0V4"/><circle cx="17" cy="17" r="2.5"/><path d="M12 15v1a5 5 0 0 0 5 5"/></svg></span><div><b>Médecin du travail</b><small>Reçoit la salariée en visite à la demande</small></div></div>
       <p class="dit">« Je propose une pause de quelques minutes toutes les deux heures et un siège en caisse. »</p>
@@ -272,19 +305,19 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
       <p class="voit">Travaillent sur l'organisation, jamais sur une personne.</p></div>
   </div>
 
-  <div class="lecture">
-    <div class="panneau"><h3>Ce que l'enquête montre, par contrainte du poste</h3>
-      <div class="barre" style="--col:var(--endo)"><span>Impossible de quitter son poste</span><i style="--w:43%"></i><em>9</em></div>
-      <div class="barre" style="--col:var(--endo)"><span>Station debout prolongée</span><i style="--w:38%"></i><em>8</em></div>
-      <div class="barre" style="--col:var(--endo)"><span>Accès aux sanitaires limité</span><i style="--w:29%"></i><em>6</em></div>
-      <div class="barre" style="--col:oklch(70% .05 285)"><span>Horaires imposés, travail posté</span><i style="--w:24%"></i><em>5</em></div>
-      <p class="note">Nombre de répondantes concernées sur 21. Un groupe de moins de 5 n'est jamais affiché.</p></div>
-    <div class="panneau"><h3>Pistes d'amélioration par poste</h3>
-      <div class="theme"><b>Caisse</b>Remplaçant volant pour les pauses, siège assis-debout, signal discret pour demander une relève.</div>
-      <div class="theme"><b>Ligne de conditionnement</b>Pauses décalées possibles, sanitaires à moins de 2 minutes.</div>
-      <div class="theme"><b>Toute l'entreprise</b>Sensibilisation des managers ; rappel du droit à une visite à la demande.</div>
-      <p class="note">Ces pistes servent la prévention collective. Les aménagements individuels restent décidés par le médecin du travail.</p></div>
+  <div class="ecrans-h"><p class="voix-t" style="margin:0">Dans l'outil, écran par écran</p>
+    <div class="fl"><button type="button" class="fbtn" data-f="f-endo" data-d="-1" aria-label="Écran précédent">←</button><button type="button" class="fbtn" data-f="f-endo" data-d="1" aria-label="Écran suivant">→</button></div></div>
+  <div class="film" id="f-endo" tabindex="0" aria-label="Captures d'écran de l'outil, à faire défiler">
+    <figure class="ec tel"><div class="cadre"><img src="assets/img/exemples/endo-1-bilan.webp" alt="Capture d'écran : Salariée, obtient son bilan EndoPrév : douleur 8 sur 10, capacité de travail 5 sur 10, et ses prochaines étapes. Faites défiler l'écran." loading="lazy" decoding="async"></div>
+      <figcaption><span class="n">1</span><span><b>Salariée</b> obtient son bilan EndoPrév : douleur 8 sur 10, capacité de travail 5 sur 10, et ses prochaines étapes. Faites défiler l'écran.</span></figcaption></figure>
+    <figure class="ec tel"><div class="cadre"><img src="assets/img/exemples/endo-2-droits.webp" alt="Capture d'écran : Salariée, demande à l'assistant de droits : la réponse cite le Code du travail et sa date de vérification." loading="lazy" decoding="async"></div>
+      <figcaption><span class="n">2</span><span><b>Salariée</b> demande à l'assistant de droits : la réponse cite le Code du travail et sa date de vérification.</span></figcaption></figure>
+    <figure class="ec web" style="--r:1.792"><div class="cadre"><div class="nav-b"><i></i><i></i><i></i><span>Pistes d'amélioration par poste · Enquête</span></div><img src="assets/img/exemples/endo-3-enquete.webp" alt="Capture d'écran : RH et infirmière, voient l'enquête anonyme contrainte par contrainte, jamais sous 5 répondantes exposées." loading="lazy" decoding="async"></div>
+      <figcaption><span class="n">3</span><span><b>RH et infirmière</b> voient l'enquête anonyme contrainte par contrainte, jamais sous 5 répondantes exposées.</span></figcaption></figure>
+    <figure class="ec web" style="--r:1.537"><div class="cadre"><div class="nav-b"><i></i><i></i><i></i><span>Pistes d'amélioration par poste · Classement</span></div><img src="assets/img/exemples/endo-4-postes.webp" alt="Capture d'écran : Infirmière et managers, classent les postes et lisent les pistes : la caisse arrive en tête." loading="lazy" decoding="async"></div>
+      <figcaption><span class="n">4</span><span><b>Infirmière et managers</b> classent les postes et lisent les pistes : la caisse arrive en tête.</span></figcaption></figure>
   </div>
+  <p class="note">Captures de l'outil réel, avec les données fictives de l'Atelier Horizon. Les pistes proposées sont relues par l'infirmière : le télétravail ponctuel, par exemple, n'a pas de sens en caisse.</p>
 
   <div class="resultat"><h3>Ce qui change</h3>
     <ul><li><b>Pour la salariée</b> : une visite, des aménagements écrits par le médecin du travail, un parcours de soins engagé avec son médecin traitant.</li>
@@ -330,16 +363,17 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
       <p class="voit">Consultés sur le DUERP et le PAPRIPACT, comme le prévoit le Code du travail.</p></div>
   </div>
 
-  <div class="lecture">
-    <div class="panneau" style="grid-column:1/-1"><h3>Extrait du DUERP · préparation de commandes</h3>
-      <div style="overflow-x:auto"><table class="duerp"><thead><tr><th>Risque</th><th>Situation</th><th>G</th><th>F</th><th>M</th><th>Criticité</th><th>Mesure retenue</th></tr></thead><tbody>
-        <tr><td><b>Manutention manuelle</b></td><td>Colis de 15 à 20 kg pris au-dessus des épaules</td><td>3</td><td>4</td><td>2</td><td><span class="crit c-h">24</span></td><td>Lourds rangés entre taille et épaule, rehausseur, formation gestes et postures</td></tr>
-        <tr><td><b>Circulation, chariots</b></td><td>Allées encombrées le matin, croisement piétons et chariots</td><td>4</td><td>2</td><td>2</td><td><span class="crit c-m">16</span></td><td>Marquage au sol, zone de dépose dédiée</td></tr>
-        <tr><td><b>Co-activité</b></td><td>Transporteurs dans la zone de picking</td><td>3</td><td>2</td><td>2</td><td><span class="crit c-m">12</span></td><td>Plan de prévention, créneaux de livraison</td></tr>
-        <tr><td><b>Bruit</b></td><td>Machine de filmage, 82 dB(A) mesurés</td><td>2</td><td>3</td><td>1</td><td><span class="crit c-b">6</span></td><td>Capotage, bouchons moulés proposés</td></tr>
-      </tbody></table></div>
-      <p class="note">G gravité, F fréquence (1 à 4) ; M maîtrise (1 bonne à 3 insuffisante). Criticité = G × F × M. Valeurs fictives.</p></div>
+  <div class="ecrans-h"><p class="voix-t" style="margin:0">Dans l'outil, écran par écran</p>
+    <div class="fl"><button type="button" class="fbtn" data-f="f-duerp" data-d="-1" aria-label="Écran précédent">←</button><button type="button" class="fbtn" data-f="f-duerp" data-d="1" aria-label="Écran suivant">→</button></div></div>
+  <div class="film" id="f-duerp" tabindex="0" aria-label="Captures d'écran de l'outil, à faire défiler">
+    <figure class="ec web" style="--r:1.417"><div class="cadre"><div class="nav-b"><i></i><i></i><i></i><span>Document unique · Évaluation</span></div><img src="assets/img/exemples/duerp-1-evaluation.webp" alt="Capture d'écran : Préventeur, cote les 7 risques de l'unité : gravité, fréquence, maîtrise, criticité calculée." loading="lazy" decoding="async"></div>
+      <figcaption><span class="n">1</span><span><b>Préventeur</b> cote les 7 risques de l'unité : gravité, fréquence, maîtrise, criticité calculée.</span></figcaption></figure>
+    <figure class="ec web" style="--r:1.670"><div class="cadre"><div class="nav-b"><i></i><i></i><i></i><span>Document unique · Matrice</span></div><img src="assets/img/exemples/duerp-2-matrice.webp" alt="Capture d'écran : Direction et CSE, voient où se situent les risques dans la matrice de criticité." loading="lazy" decoding="async"></div>
+      <figcaption><span class="n">2</span><span><b>Direction et CSE</b> voient où se situent les risques dans la matrice de criticité.</span></figcaption></figure>
+    <figure class="ec web" style="--r:1.057"><div class="cadre"><div class="nav-b"><i></i><i></i><i></i><span>Document unique · PAPRIPACT</span></div><img src="assets/img/exemples/duerp-3-papripact.webp" alt="Capture d'écran : Tous, suivent le PAPRIPACT : actions, responsables, échéances, état d'avancement." loading="lazy" decoding="async"></div>
+      <figcaption><span class="n">3</span><span><b>Tous</b> suivent le PAPRIPACT : actions, responsables, échéances, état d'avancement.</span></figcaption></figure>
   </div>
+  <p class="note">Captures de l'outil réel, avec les données fictives de l'Atelier Horizon. Le risque psychosocial vient de l'exemple 1 : les deux démarches se rejoignent dans le même DUERP.</p>
 
   <div class="resultat"><h3>Ce qui change</h3>
     <ul><li><b>DUERP</b> : unité « préparation de commandes » mise à jour, 7 risques cotés, dont 1 prioritaire.</li>
@@ -363,6 +397,15 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
     el.innerHTML = `<svg class="ill" viewBox="${a.x||0} 0 ${a.w} ${a.h}" focusable="false"><g class="fills">${a.f.map(([c,d])=>`<path class="f-${c}" fill-rule="evenodd" d="${d}"/>`).join('')}</g><g class="strokes">${a.s.map(([d,dl,du])=>`<path pathLength="1" style="--d:${dl}s;--t:${du}s" d="${d}"/>`).join('')}</g></svg>`; });
   const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const t = e.target; requestAnimationFrame(() => requestAnimationFrame(() => t.classList.add('on'))); io.unobserve(t); } }), { threshold:.2 }) : null;
   document.querySelectorAll('svg.ill').forEach(el => io ? io.observe(el) : el.classList.add('on'));
+})();
+</script>
+<dialog class="zoom" id="zoom"><button type="button" aria-label="Fermer">×</button><img alt=""><p></p></dialog>
+<script>
+(function(){
+  const z=document.getElementById('zoom'), zi=z.querySelector('img'), zp=z.querySelector('p');
+  document.querySelectorAll('.ec .cadre').forEach(c=>c.addEventListener('click',()=>{const i=c.querySelector('img');zi.src=i.src;zi.alt=i.alt;zp.textContent=c.parentElement.querySelector('figcaption').textContent.replace(/^\d+/,'').trim();z.showModal();}));
+  z.addEventListener('click',e=>{if(e.target!==zi)z.close();});
+  document.querySelectorAll('.fbtn').forEach(b=>b.addEventListener('click',()=>{const f=document.getElementById(b.dataset.f);f.scrollBy({left:+b.dataset.d*f.clientWidth*.8,behavior:'smooth'});}));
 })();
 </script>
 </body>

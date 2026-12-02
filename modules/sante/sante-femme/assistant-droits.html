@@ -48,7 +48,7 @@ body{background:var(--paper)}
 .fiche .srcbox a{color:var(--ink);font-weight:600;text-decoration-color:color-mix(in oklch,var(--ink) 35%,transparent)}
 .fiche .srcbox .d{color:var(--muted);margin-left:auto;white-space:nowrap}
 .stype{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--card);border:1px solid var(--line);white-space:nowrap}
-.stype.loi{color:oklch(42% .09 255)}.stype.reco{color:oklch(45% .12 150)}.stype.ref{color:oklch(48% .11 50)}.stype.pub{color:oklch(45% .03 258)}
+.stype.loi{color:oklch(42% .09 255)}.stype.reco{color:oklch(45% .12 150)}.stype.ref{color:oklch(48% .11 50)}.stype.pub{color:oklch(45% .03 258)}.stype.pol{color:oklch(45% .1 300)}
 .fiche .rev{display:flex;gap:8px;align-items:flex-start;font-size:12.8px;color:var(--ink);background:var(--warn-bg);border-radius:10px;padding:8px 12px;font-weight:500}
 .fiches{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,430px),1fr));gap:14px}
 /* Sur quoi se basent les fiches */
@@ -116,22 +116,22 @@ function contact(){
   </div>${fiche(FICHES.find(f=>f.id==='visite-demande'))}`;
 }
 
-const TYPES={loi:['⚖️','Texte de loi','Code du travail, lois et décrets : ce qui s\'impose'],reco:['🩺','Recommandation médicale','HAS, CNGOF, ESHRE : l\'état de la science, validé par des experts'],ref:['🏛️','Organisme de référence','INRS, INCa : prévention et maintien en emploi'],pub:['ℹ️','Information publique','Service-public, Santé.fr, Vie-publique : explications officielles']};
-const typeSrc=f=>/Code du travail|Loi n°|décret/i.test(f.src)?'loi':/HAS|CNGOF|ESHRE|GEMVi/.test(f.src)?'reco':/INRS|INCa/.test(f.src)?'ref':'pub';
+const TYPES={loi:['⚖️','Texte de loi','Code du travail, lois et décrets : ce qui s\'impose'],reco:['🩺','Recommandation médicale','HAS, CNGOF, ESHRE : l\'état de la science, validé par des experts'],ref:['🔬','Organisme de référence','INRS, INCa : prévention et maintien en emploi'],pol:['🏛️','Politique publique','Rapports parlementaires et plans nationaux : des orientations, pas des droits'],pub:['ℹ️','Information publique','Service-public, Santé.fr, Vie-publique : explications officielles']};
+const typeSrc=f=>/Code du travail|Loi n°|décret/i.test(f.src)?'loi':/Rapport|Plan santé|Sénat/.test(f.src)?'pol':/HAS|CNGOF|ESHRE|GEMVi/.test(f.src)?'reco':/INRS|INCa/.test(f.src)?'ref':'pub';
 const stype=k=>`<span class="stype ${k}">${TYPES[k][0]} ${TYPES[k][1]}</span>`;
 function fiche(f,i){
   const k=typeSrc(f);
   return `<article class="card fiche th-${f.th}" id="f-${f.id}"><span class="th">${esc(THEMES[f.th])}</span>
     <h3>${i!=null?`<span class="n">${i+1}</span>`:''}<span>${esc(f.t)}</span></h3><p class="x">${esc(f.x)}</p>
     ${f.revoir?`<p class="rev"><span aria-hidden="true">🔔</span><span><b>À surveiller :</b> ${esc(f.revoir)}</span></p>`:''}
-    <div class="srcbox">${stype(k)}<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.src)}</a><span class="d">vérifiée le ${fr(V)}</span></div></article>`;
+    <div class="srcbox">${stype(k)}<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.src)}</a>${f.url2?` · <a href="${esc(f.url2)}" target="_blank" rel="noopener">${esc(f.src2||'Autre source')}</a>`:''}<span class="d">vérifiée le ${fr(f.v||V)}</span></div></article>`;
 }
 let FILT='';
 function bases(){
   const n={};FICHES.forEach(f=>{const k=typeSrc(f);n[k]=(n[k]||0)+1;});
   return `<section class="card bases" aria-labelledby="h-bases"><div><p class="eyebrow">Transparence</p><h2 id="h-bases" style="font-size:1.4rem">Sur quoi se basent les réponses</h2></div>
     <div class="flow">
-      <div><span class="k">1</span><b>Sources officielles</b>Code du travail, HAS, sociétés savantes, INRS, INCa, service-public.</div>
+      <div><span class="k">1</span><b>Sources officielles</b>Code du travail, HAS, sociétés savantes, INRS, INCa, rapports et plans nationaux, service-public.</div>
       <div><span class="k">2</span><b>${FICHES.length} fiches vérifiées</b>Chaque fait est reformulé en 2 à 4 phrases, sans rien ajouter, avec son lien et sa date.</div>
       <div><span class="k">3</span><b>Recherche par mots-clés</b>Votre question est comparée aux fiches, dans votre navigateur. Rien n'est envoyé.</div>
       <div><span class="k">4</span><b>Réponse citée</b>Seules les fiches trouvées s'affichent. ${IA_ACTIVE?'L\'IA rédige à partir d\'elles, en citant chacune.':'L\'IA reste désactivée tant que le jeu de test n\'est pas validé.'}</div>

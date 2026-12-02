@@ -26,6 +26,64 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 .poste{display:grid;gap:8px}
 .poste .row .i{max-width:220px}
 .src-l{display:grid;gap:6px}
+
+/* ── Présentation v2 : en-tête dessiné, étapes numérotées, contraintes en cases, mode rapide ── */
+:root{--paper:oklch(98.6% .006 95);--petrol:oklch(38% .06 205);--sage:oklch(56% .05 145);--sage-bg:oklch(95.5% .018 145);--terra:oklch(58% .12 45);--terra-bg:oklch(96% .02 55)}
+body{background:var(--paper)}
+.mhero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.6fr);gap:10px 36px;align-items:center;position:relative;margin-top:6px}
+.mhero::before{content:"";position:absolute;width:min(40vw,400px);aspect-ratio:1.1;right:-30px;top:-40px;background:var(--terra-bg);border-radius:58% 42% 55% 45%/48% 56% 44% 52%;z-index:0}
+.mhero>*{position:relative;z-index:1}
+.mhero::before{max-height:calc(100% + 40px)}.mhero{margin-bottom:14px}
+.mhero h2{font-size:clamp(1.9rem,3.4vw,2.5rem);line-height:1.1;color:var(--petrol)}
+.mhero h2 em{font-style:italic;color:var(--acc)}
+.mhero .lead{font-size:15.5px;color:var(--muted);max-width:62ch;margin-top:8px}
+.mhero .art{max-width:220px;justify-self:center}
+@media (max-width:760px){.mhero{grid-template-columns:1fr}.mhero .art{max-width:150px;grid-row:1}.mhero::before{display:none}}
+.ill{display:block;width:100%;height:auto;overflow:visible}
+.ill .fills path{opacity:0;transition:opacity 1.6s ease-out .5s}
+.ill .strokes path{fill:none;stroke:#1e4a52;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.ill.on .fills path{opacity:1}
+.ill.on .strokes path{stroke-dashoffset:0;transition:stroke-dashoffset var(--t) cubic-bezier(.45,.05,.35,1) var(--d)}
+@media (prefers-reduced-motion:reduce){.ill .strokes path{stroke-dashoffset:0;transition:none}.ill .fills path{opacity:1;transition:none}}
+.f-pale{fill:#f6e4dc}.f-mintl{fill:#e2efea}.f-mint{fill:#bcdcd4}.f-rose{fill:#f2c6b6}.f-terra{fill:#e9a383}.f-sage{fill:#a9bfa6}
+/* Choix du mode */
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.modes button{display:grid;gap:3px;text-align:left;padding:14px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;color:var(--ink);font:inherit}
+.modes button b{font-size:15.5px}
+.modes button span{font-size:13px;color:var(--muted)}
+.modes button small{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--acc)}
+.modes button[aria-pressed="true"]{border-color:var(--acc);background:color-mix(in oklch,var(--acc) 6%,var(--card))}
+@media (max-width:640px){.modes{grid-template-columns:1fr}}
+/* Étapes */
+.card{border-radius:16px;padding:20px 22px}
+.stp-h{display:flex;align-items:center;gap:12px;font-size:1.1rem}
+.stpn{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;flex:none;font-size:15px;font-weight:700;background:color-mix(in oklch,var(--acc) 12%,var(--card));color:var(--acc)}
+/* Contraintes en cases */
+.cc{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:7px}
+.cc label{display:flex;gap:9px;align-items:center;font-size:13.2px;border:1.5px solid var(--line);border-radius:11px;padding:9px 11px;cursor:pointer;background:var(--card);transition:background .15s,border-color .15s}
+.cc label:hover{border-color:var(--acc)}
+.cc label:has(input:checked){background:color-mix(in oklch,var(--acc) 8%,var(--card));border-color:var(--acc);font-weight:600}
+.cc input{accent-color:var(--acc);width:16px;height:16px;flex:none}
+.src2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.src-l{border:1.5px dashed var(--line);border-radius:14px;padding:14px;gap:8px}
+.src-l.ok{border-style:solid;border-color:var(--sage);background:var(--sage-bg)}
+@media (max-width:760px){.src2{grid-template-columns:1fr}}
+.pill.p1,.pill.p2,.pill.p3{font-weight:700}
+/* Mode rapide : résultats */
+.lect{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+.sy{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.sy:first-of-type{border-top:0}
+.sy .lv{width:12px;height:12px;border-radius:99px;background:var(--warn)}
+.sy .lv.f{background:var(--bad)}
+.sy b{font-size:14.5px}
+.sy small{grid-column:2;color:var(--muted);font-size:12.8px}
+.pis{display:flex;flex-wrap:wrap;gap:6px}
+.pis span{font-size:13px;background:var(--sage-bg);border-radius:99px;padding:5px 11px}
+.qs{margin:0;padding-left:1.15rem;display:grid;gap:7px;font-size:14px}
+.qs li::marker{color:var(--acc);font-weight:700}
+.legend3{display:flex;gap:14px;font-size:12.5px;color:var(--muted)}
+.legend3 i{display:inline-block;width:10px;height:10px;border-radius:99px;margin-right:5px;vertical-align:-1px}
+.cta-enq{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:color-mix(in oklch,var(--acc) 6%,var(--card));border:1px solid color-mix(in oklch,var(--acc) 25%,var(--line))}
 </style>
 </head>
 <body>
@@ -41,10 +99,20 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 <script src="enquetes.js"></script>
 <script src="endo-data.js"></script>
 <script src="meno-data.js"></script>
+<script src="meno-metiers.js"></script>
 <script src="../../../core/preventia-ia.js"></script>
+<script src="illustrations/illustrations.js"></script>
 <script>
 (function(){
 const $=s=>document.querySelector(s), app=$('#app');
+/* Dessins au trait (planche botanique) : chaque [data-ill] reçoit son SVG, qui se trace à l'arrivée */
+const ART=window.PP_ART||{};
+const DEJA={}; /* un dessin déjà tracé est réutilisé tel quel : il ne se redessine pas à chaque clic */
+const dessine=()=>app.querySelectorAll('[data-ill]:not([data-done])').forEach(el=>{const n=el.dataset.ill,a=ART[n];el.dataset.done=1;if(!a)return;
+  if(DEJA[n]){el.appendChild(DEJA[n]);return;}
+  el.innerHTML=`<svg class="ill" viewBox="0 0 ${a.w} ${a.h}" focusable="false" aria-hidden="true"><g class="fills">${a.f.map(([c,d])=>`<path class="f-${c}" fill-rule="evenodd" d="${d}"/>`).join('')}</g><g class="strokes">${a.s.map(([d,dl,du])=>`<path pathLength="1" style="--d:${dl}s;--t:${du}s" d="${d}"/>`).join('')}</g></svg>`;
+  const sv=DEJA[n]=el.firstChild;requestAnimationFrame(()=>requestAnimationFrame(()=>sv.classList.add('on')));});
+new MutationObserver(dessine).observe(app,{childList:true});
 const esc=s=>String(s??'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 const keep=fn=>{const y=scrollY;fn();scrollTo(0,y);};
 const pct=v=>v==null?'–':Math.round(v*100)+' %';
@@ -142,19 +210,65 @@ function exemple(){
   NOTE={txt:'',etat:''};
 }
 
+/* ════ Mode rapide (sans enquête) ════
+   Pour l'infirmier·e : on décrit un poste, l'outil lit ce que ses contraintes peuvent rendre plus difficile,
+   d'après les croisements symptômes × contraintes d'EndoPrév et de MénoPrév (mêmes poids que les auto-évaluations).
+   Aucun calcul de fréquence : cela dit ce que le poste peut aggraver, pas qui est concernée. */
+let MODE=lire('pp_femme_mode','rapide');
+let Q=lire('pp_femme_rapide',{n:'',c:[]});
+const MENO_U={1:'chaud',2:'horair',3:'san',4:'charge',5:'vigil',6:'public',7:'bruit',8:'tenue',9:'ecran'};
+const QUEST={san:"Pouvez-vous aller aux toilettes quand vous en avez besoin, y compris les jours de règles abondantes ?",debout:"Pouvez-vous vous asseoir quelques minutes quand la douleur est forte ?",assis:"Pouvez-vous vous lever et bouger régulièrement ?",charge:"Les jours difficiles, les ports de charge peuvent-ils être évités ou partagés ?",horair:"Vos horaires vous laissent-ils récupérer ? Peuvent-ils être adaptés ponctuellement ?",tenue:"Votre tenue vous gêne-t-elle (chaleur, taches, difficile à retirer) ?",vigil:"La fatigue ou la douleur gênent-elles les tâches de vigilance ou de conduite ?",fixe:"Qui peut vous relayer si vous devez quitter votre poste quelques minutes ?",chaud:"Avez-vous accès à une zone fraîche, à de l'eau, à une tenue respirante ?",public:"Les échanges avec le public sont-ils plus difficiles certains jours ?",bruit:"Pouvez-vous vous isoler pour vous concentrer ou récupérer ?",ecran:"Pouvez-vous faire des pauses visuelles et régler l'écran ?"};
+function lectureRapide(c){
+  const out={};
+  for(const o of ['endo','meno']){
+    const L=[];
+    for(const [k,sy] of Object.entries(OUTILS[o].syms)){
+      let w=0,mx=0; const by=[];
+      for(const u of c){const cc=U[u]?.[o]; const p=cc?(sy.contraintes||{})[cc]||0:0; if(p){w+=p;mx=Math.max(mx,p);by.push(U[u].l.toLowerCase());}}
+      if(w>=2) L.push({l:sy.court||sy.label,w,fort:mx>=2&&w>=3,by,pistes:sy.pistes||[]});
+    }
+    out[o]=L.sort((a,b)=>b.w-a.w);
+  }
+  const vu=new Set(),P=[];[...out.endo,...out.meno].sort((a,b)=>b.w-a.w).forEach(x=>x.pistes.forEach(p=>{if(!vu.has(p)&&P.length<8){vu.add(p);P.push(p);}}));
+  return {...out,pistes:P};
+}
+function vRapide(){
+  const R=lectureRapide(Q.c);
+  return `<div class="card grid"><h3 class="stp-h"><span class="stpn">1</span>Le poste</h3>
+    <div class="row"><input class="i" id="q-n" style="max-width:340px" value="${esc(Q.n)}" placeholder="Nom du poste ou du métier : caissière, aide-soignante…" list="metl" autocomplete="off" aria-label="Poste ou métier">
+      <datalist id="metl">${(MENO.METIERS||[]).map(x=>`<option value="${esc(x[0])}">`).join('')}</datalist>
+      <span class="small muted">Un métier de la liste pré-coche ses contraintes habituelles.</span></div>
+    <p class="f">Ses contraintes</p>
+    <div class="cc">${Object.entries(U).map(([u,d])=>`<label><input type="checkbox" data-qc="${u}" ${Q.c.includes(u)?'checked':''}>${esc(d.l)}</label>`).join('')}</div></div>
+  ${!Q.c.length?`<div class="card"><p class="muted">Cochez au moins une contrainte pour voir ce que le poste peut rendre plus difficile.</p></div>`:`
+  <div class="card grid"><div class="row"><h3 class="stp-h"><span class="stpn">2</span>Ce que ce poste peut rendre plus difficile</h3><span class="sp"></span><span class="legend3"><span><i style="background:var(--bad)"></i>fortement</span><span><i style="background:var(--warn)"></i>à surveiller</span></span></div>
+    <div class="lect">${[['endo','Règles douloureuses, endométriose'],['meno','Ménopause']].map(([o,t])=>`<div><p class="f" style="margin-bottom:4px">${t}</p>${R[o].length?R[o].slice(0,6).map(x=>`<div class="sy"><span class="lv ${x.fort?'f':''}"></span><b>${esc(x.l)}</b><small>avec : ${esc(x.by.join(', '))}</small></div>`).join(''):'<p class="small muted">Pas de croisement marqué avec ces contraintes.</p>'}</div>`).join('')}</div>
+    <p class="small muted">Lecture fondée sur les croisements symptômes × contraintes d'EndoPrév et de MénoPrév. Elle dit ce que le poste peut aggraver, pas combien de salariées sont concernées.</p></div>
+  <div class="grid g2" style="align-items:start">
+    <div class="card grid"><h3 class="stp-h"><span class="stpn">3</span>Pistes d'amélioration du poste</h3><div class="pis">${R.pistes.map(p=>`<span>${esc(p)}</span>`).join('')||'<span>–</span>'}</div><p class="small muted">Pistes de prévention collective, à discuter avec l'employeur et le CSE. Les aménagements individuels restent décidés par le médecin du travail.</p></div>
+    <div class="card grid"><h3 class="stp-h"><span class="stpn">4</span>Questions pour l'entretien ou l'étude de poste</h3><ol class="qs">${Q.c.map(u=>QUEST[u]).filter(Boolean).map(q=>`<li>${esc(q)}</li>`).join('')}</ol></div>
+  </div>
+  <div class="card cta-enq"><span><b>Pour savoir combien de salariées sont concernées</b><br><span class="small muted">Ajoutez ce poste à votre liste, puis lancez l'enquête anonyme EndoPrév ou MénoPrév et passez au classement.</span></span>
+    <div class="row"><button class="btn sm" id="q-add">+ Ajouter à mes postes</button><button class="btn sm ghost" id="q-print" onclick="window.print()">🖨 Imprimer</button></div></div>`}`;
+}
+
 function vue(){
   const T={endo:taux('endo'),meno:taux('meno')}, absEtab=+lire('pp_femme_abs_etab','')||null, L=(T.endo||T.meno)?scorer(T,absEtab):[];
   const camps=o=>lire(OUTILS[o].K,[]);
-  app.innerHTML=`<div class="intro"><div><p class="eyebrow">Prévention collective</p><h2>Où agir en premier ?</h2>
-    <p class="muted">Croise les résultats regroupés des enquêtes EndoPrév et MénoPrév avec la liste des postes (contraintes, effectif féminin, indicateurs) pour classer les postes à examiner en priorité. Chaque score est détaillé et expliqué. Les aménagements individuels restent décidés par le médecin du travail.</p></div></div>
-  <div class="card grid"><h3>1. Résultats d'enquête</h3>
-    ${['endo','meno'].map(o=>`<div class="src-l"><b>${OUTILS[o].l}</b>${RES[o]?`<span class="small">✓ ${esc(RES[o].label)}</span>`:'<span class="small muted">non chargé</span>'}
+  app.innerHTML=`<div class="mhero"><div><p class="eyebrow">Prévention collective</p><h2>Où agir <em>en premier ?</em></h2>
+    <p class="lead">Repérer les postes dont les contraintes pèsent le plus sur les règles douloureuses, l'endométriose et la ménopause, et les pistes pour les améliorer. Les aménagements individuels restent décidés par le médecin du travail.</p></div>
+    <div class="art" data-ill="souffle"></div></div>
+  <div class="modes" role="group" aria-label="Mode"><button data-mode="rapide" aria-pressed="${MODE==='rapide'}"><small>Direct · sans enquête</small><b>Lecture rapide d'un poste</b><span>Je décris un poste : ce qu'il peut aggraver, les pistes, les questions à poser.</span></button>
+    <button data-mode="enquete" aria-pressed="${MODE==='enquete'}"><small>Avec enquêtes anonymes</small><b>Classement des postes</b><span>Je croise les résultats EndoPrév et MénoPrév avec mes postes pour prioriser.</span></button></div>
+  ${MODE==='rapide'?vRapide():`
+  <div class="card grid"><h3 class="stp-h"><span class="stpn">1</span>Résultats d'enquête</h3><div class="src2">
+    ${['endo','meno'].map(o=>`<div class="src-l${RES[o]?' ok':''}"><b>${OUTILS[o].l}</b>${RES[o]?`<span class="small">✓ ${esc(RES[o].label)}</span>`:'<span class="small muted">non chargé</span>'}
       <div class="row">${camps(o).map((c,i)=>`<button class="btn sm ghost" data-ch="${o}:${i}">${esc(c.entreprise||c.code)}</button>`).join('')||`<span class="small muted">Aucune campagne enregistrée dans ce navigateur : créez-la dans <a href="${o==='endo'?'endoprev':'menoprev'}.html#collectif">${OUTILS[o].l}</a>, ou saisissez le code de lecture.</span>`}
       <input class="i" style="max-width:260px" placeholder="Code de lecture" data-code="${o}" aria-label="Code de lecture ${OUTILS[o].l}"><button class="btn sm" data-go="${o}">Charger</button></div></div>`).join('')}
-    <p class="small" id="st" role="status"></p>
+    </div><p class="small" id="st" role="status"></p>
     <div class="row"><button class="btn sm ghost" id="demo">Voir avec un exemple fictif</button><span class="small muted">Les réponses chargées ne sont jamais enregistrées ; seuls les résultats regroupés sont utilisés.</span></div></div>
 
-  <div class="card grid"><h3>2. Postes ou unités de travail</h3>
+  <div class="card grid"><h3 class="stp-h"><span class="stpn">2</span>Postes ou unités de travail</h3>
     <p class="small muted">Reprenez les unités de travail du DUERP. Effectif féminin et indicateurs sont facultatifs mais affinent le classement. Aucune donnée nominative.</p>
     <label class="small">Absentéisme moyen de l'établissement (%) <input class="i" type="number" min="0" step="any" style="max-width:100px" id="abs-etab" value="${absEtab??''}"></label>
     ${POSTES.map((p,i)=>`<div class="card poste" style="box-shadow:none"><div class="row">
@@ -168,12 +282,12 @@ function vue(){
     <div class="row"><button class="btn sm" id="add">+ Ajouter un poste</button></div></div>
 
   ${!(T.endo||T.meno)?`<div class="card"><p class="muted">Chargez au moins une enquête pour obtenir le classement.</p></div>`:`
-  <div class="card grid"><h3>3. Ce que disent les enquêtes, contrainte par contrainte</h3>
+  <div class="card grid"><h3 class="stp-h"><span class="stpn">3</span>Ce que disent les enquêtes, contrainte par contrainte</h3>
     <p class="small muted">Part des répondantes <b>exposées</b> à la contrainte qui ont au moins un croisement « prioritaire » avec un symptôme (intensité × poids ≥ 4). « – » : moins de ${MIN_EXPOSEES} répondantes exposées, taux non calculé pour protéger l'anonymat.</p>
     <div class="tw"><table><tr><th>Contrainte</th><th class="num">EndoPrév</th><th class="num">MénoPrév</th></tr>
     ${Object.entries(U).map(([u,d])=>`<tr><td>${esc(d.l)}</td>${['endo','meno'].map(o=>{const x=T[o]?.[u];return `<td class="num">${!d[o]?'<span class="muted small">non posé</span>':!x?'':x.r==null?`<span class="muted">–</span>`:`${pct(x.r)} <span class="muted small">(${x.n} exposées)</span>`}</td>`;}).join('')}</tr>`).join('')}</table></div></div>
 
-  <div class="card grid"><h3>4. Classement des postes</h3>
+  <div class="card grid"><h3 class="stp-h"><span class="stpn">4</span>Classement des postes</h3>
     ${L.length?`<div class="tw"><table><tr><th>Poste</th><th>Priorité</th><th class="num">Score</th><th>Impact des contraintes</th><th>Signaux</th><th class="num">Ordre de grandeur*</th><th>Pistes d'aménagement</th></tr>
     ${L.map(x=>`<tr><td><b>${esc(x.p.n||'(sans nom)')}</b><div class="small muted">${(x.p.c||[]).map(u=>U[u].l).join(' · ')||'aucune contrainte cochée'}</div></td>
       <td>${x.niv?`<span class="pill p${x.niv}">${['','Prioritaire','À planifier','À surveiller'][x.niv]}</span>`:'<span class="muted small">non calculable</span>'}</td>
@@ -189,11 +303,18 @@ function vue(){
       <li><b>Priorité</b> = impact + cumul + signaux, plafonnée à 100 : 60 et plus « prioritaire », 35 à 59 « à planifier », moins de 35 « à surveiller ».</li>
       <li>Les croisements et leurs poids sont ceux d'EndoPrév et de MénoPrév (voir README du module).</li></ul></details>`:`<p class="muted">Ajoutez au moins un poste et cochez ses contraintes.</p>`}</div>
 
-  ${L.some(x=>x.P!=null)?`<div class="card grid"><div class="row"><h3>5. Note de priorisation</h3><span class="sp"></span><button class="btn sm" id="note" ${NOTE.etat?'disabled':''}>${NOTE.txt?'Rédiger à nouveau':'Rédiger avec l\'IA'}</button><button class="btn sm ghost" onclick="window.print()">🖨 Imprimer</button></div>
-    ${NOTE.etat?`<p class="muted small">${esc(NOTE.etat)}</p>`:NOTE.txt?`<div>${esc(NOTE.txt).split(/\n{2,}/).map(p=>`<p>${p.replace(/\n/g,'<br>')}</p>`).join('')}</div><p class="small muted">Texte rédigé par l'IA (Mistral, UE) à partir du seul tableau ci-dessus : à relire avant diffusion.</p>`:`<p class="small muted">L'IA reçoit uniquement le tableau de classement (postes, scores, contraintes, pistes), jamais de réponse individuelle, et rédige une note pour la direction et le CSE.</p>`}</div>`:''}`}`;
+  ${L.some(x=>x.P!=null)?`<div class="card grid"><div class="row"><h3 class="stp-h"><span class="stpn">5</span>Note de priorisation</h3><span class="sp"></span><button class="btn sm" id="note" ${NOTE.etat?'disabled':''}>${NOTE.txt?'Rédiger à nouveau':'Rédiger avec l\'IA'}</button><button class="btn sm ghost" onclick="window.print()">🖨 Imprimer</button></div>
+    ${NOTE.etat?`<p class="muted small">${esc(NOTE.etat)}</p>`:NOTE.txt?`<div>${esc(NOTE.txt).split(/\n{2,}/).map(p=>`<p>${p.replace(/\n/g,'<br>')}</p>`).join('')}</div><p class="small muted">Texte rédigé par l'IA (Mistral, UE) à partir du seul tableau ci-dessus : à relire avant diffusion.</p>`:`<p class="small muted">L'IA reçoit uniquement le tableau de classement (postes, scores, contraintes, pistes), jamais de réponse individuelle, et rédige une note pour la direction et le CSE.</p>`}</div>`:''}`}`}`;
   bind(T,L);
 }
 function bind(T,L){
+  app.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{MODE=b.dataset.mode;ecrire('pp_femme_mode',MODE);keep(vue);});
+  if(MODE==='rapide'){
+    const qn=$('#q-n'); qn.onchange=()=>{Q.n=qn.value.slice(0,80);const m=(MENO.METIERS||[]).find(x=>x[0]===Q.n);if(m)Q.c=[...new Set([...Q.c,...m[1].split('').map(d=>MENO_U[d]).filter(Boolean)])];ecrire('pp_femme_rapide',Q);keep(vue);};
+    app.querySelectorAll('[data-qc]').forEach(el=>el.onchange=()=>{el.checked?Q.c.push(el.dataset.qc):Q.c=Q.c.filter(x=>x!==el.dataset.qc);ecrire('pp_femme_rapide',Q);keep(vue);});
+    const qa=$('#q-add'); if(qa) qa.onclick=()=>{POSTES.push({n:Q.n||'Poste',f:'',c:[...Q.c],abs:'',vad:'',amen:''});ecrire(KP,POSTES);MODE='enquete';ecrire('pp_femme_mode',MODE);vue();scrollTo(0,0);};
+    return;
+  }
   const st=$('#st');
   app.querySelectorAll('[data-ch]').forEach(b=>b.onclick=async()=>{const [o,i]=b.dataset.ch.split(':');st.textContent='Chargement…';try{await charger(o,lire(OUTILS[o].K,[])[+i].lecture);st.textContent='';keep(vue);}catch(e){st.innerHTML=`<span style="color:var(--bad)">⚠ ${esc(e.message)}</span>`;}});
   app.querySelectorAll('[data-go]').forEach(b=>b.onclick=async()=>{const o=b.dataset.go,k=app.querySelector(`[data-code="${o}"]`).value.trim();if(!k)return;st.textContent='Chargement…';try{await charger(o,k);st.textContent='';keep(vue);}catch(e){st.innerHTML=`<span style="color:var(--bad)">⚠ ${esc(e.message)}</span>`;}});

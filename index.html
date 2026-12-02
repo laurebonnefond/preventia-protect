@@ -437,7 +437,7 @@ const MODULES = [
   { id:'inf', dom:'sante', ic:'🩺', t:'Infirmière d’entreprise', short:'Infirmerie', st:'new', href:'modules/sante/infirmiere/index.html',
     p:'Registre des soins, pré-dépistages vision et audition, premiers secours, SST et actions de prévention santé.',
     f:['Registre des passages pseudonymisé','Suivi AT / MP, TF, TG, indicateurs RH','Pré-dépistages Visio & Audio intégrés','Trousses & DAE, couverture SST'] },
-  { id:'sm', dom:'sante', ic:'🧠', t:'Santé mentale', short:'Santé mentale', st:'new', href:'modules/sante/sante-mentale/index.html',
+  { id:'sm', dom:'sante', ic:'🧠', t:'Santé mentale', short:'Santé mentale', c:'Évaluation des RPS, épuisement, retour à l’emploi', st:'new', href:'modules/sante/sante-mentale/index.html',
     p:'Le travail d’abord : évaluation collective des RPS (COPSOQ, TF/TG liés à l’AT/MP), violentomètre, intégration des nouveaux salariés, repérage de l’épuisement, retour à l’emploi. Passerelle vers la vie personnelle : salariés aidants, deuil, troubles psychiques.',
     f:['Évaluation des RPS + COPSOQ','Burn-out et violentomètre','Conduite à tenir en urgence','Passerelle : salariés aidants'] },
   { id:'sf', dom:'sante', ic:'🎗️', t:'Santé de la femme', short:'Santé de la femme', st:'new', href:'modules/sante/sante-femme/index.html',
@@ -593,7 +593,7 @@ filters.onclick = e => {
   };
   const surModule = i => { eteindre(); const m = MODULES[i], k = m.dom;
     svg.querySelectorAll(`[data-i="${i}"], .trunk[data-d="${k}"], .port[data-d="${k}"], .dom[data-d="${k}"]`).forEach(e => e.classList.add('act'));
-    montrer(m.short, DOMAINS[k].label, court(m.p), DOMAINS[k].color); };
+    montrer(m.short, DOMAINS[k].label, m.c || court(m.p), DOMAINS[k].color); };
   const surFamille = k => { eteindre(); const ms = MODULES.filter(m => m.dom === k);
     svg.querySelectorAll(`[data-d="${k}"]`).forEach(e => e.classList.add('act'));
     montrer(DOMAINS[k].label, ms.length + (ms.length > 1 ? ' modules' : ' module'), ms.map(m => m.short).join(' · '), DOMAINS[k].color); };

@@ -290,6 +290,41 @@ section.block{padding-block:72px 8px}
   .bubble{transition:none}
 }
 @media print{.top,.pause,.sosband .more{display:none}.js .rv,.js .art img{opacity:1;transform:none}.art .trace{display:none!important}}
+
+/* ---------- Champs d'action : le travail d'abord, puis la passerelle vers la vie personnelle ---------- */
+.champs{display:grid;grid-template-columns:1.25fr 1fr 1fr .95fr;gap:14px;margin-top:18px}
+.ch{border-radius:var(--r);padding:16px 18px;background:var(--card);box-shadow:var(--shadow);border-top:4px solid var(--sc);display:flex;flex-direction:column;gap:6px}
+.ch .n{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--sc)}
+.ch h3{font-size:17px}
+.ch p{font-size:13.5px;color:var(--muted)}
+.ch ul{list-style:none;padding:0;margin:4px 0 0;display:grid;gap:6px}
+.ch li a{display:block;font-size:14px;font-weight:600;text-decoration:none;color:var(--ink);background:var(--tc);border-radius:10px;padding:7px 10px}
+.ch li a:hover{outline:2px solid var(--sc)}
+.ch.prio{background:linear-gradient(180deg,var(--sauge),var(--card) 70%)}
+.ch .badge{align-self:flex-start;font-size:11px;font-weight:700;color:#fff;background:var(--c-eval);border-radius:99px;padding:2px 9px}
+.ch.out{background:transparent;box-shadow:none;border:2px dashed var(--line);border-top:4px dashed var(--muted)}
+.ch.out .n{color:var(--muted)}
+.ch.out a.go{font-size:14px;font-weight:600;margin-top:auto}
+.champs-note{font-size:13.5px;color:var(--muted);margin-top:12px}
+@media (max-width:900px){.champs{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.champs{grid-template-columns:1fr}}
+.vie{border:2px dashed var(--line);border-radius:24px;padding:26px 26px 22px;background:color-mix(in srgb,var(--card) 60%,transparent)}
+.vie .sh p:not(.eyebrow){color:var(--muted);max-width:78ch;margin-top:6px}
+.vie .eyebrow{color:var(--muted)}
+.sits{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px;margin-top:16px}
+.sit{background:var(--card);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
+.sit h3{font-size:16px;display:flex;align-items:center;gap:8px}
+.sit h3 .tag{font-size:11px;font-weight:700;color:#fff;background:var(--c-rev);border-radius:99px;padding:2px 8px}
+.sit dl{margin:8px 0 0;display:grid;gap:6px;align-content:start}
+.sit dt{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--c-eval)}
+.sit dt.who{color:var(--c-rep)}
+.sit dd{margin:0;font-size:13.8px}
+.sit.star{grid-column:1/-1;border-left:4px solid var(--c-rev)}
+.sit.star .cols{display:grid;grid-template-columns:1fr 1fr;gap:6px 22px}
+@media (max-width:700px){.sit.star .cols{grid-template-columns:1fr}}
+.vie .pont{margin-top:16px;display:flex;gap:10px;align-items:center;font-size:14px;background:var(--sauge);color:var(--ink);border-radius:14px;padding:12px 16px}
+.vie .pont b{color:var(--petrole-d)}
+:root[data-theme="dark"] .vie .pont b{color:var(--petrole)}
 </style>
 </head>
 <body>
@@ -302,7 +337,7 @@ section.block{padding-block:72px 8px}
   <div class="wrap">
     <a class="brand" href="../../../index.html" aria-label="Retour à PréventIA Protect"><img src="../../../assets/img/logo-emblem.png" alt="" width="30" height="30"><b>PréventIA Protect</b><span>Santé mentale</span></a>
     <nav class="nav" aria-label="Sections de la page">
-      <a href="#parcours">Parcours</a><a href="#evaluer">Évaluer</a><a href="#reperer">Repérer</a><a href="#recuperer">Récupérer</a><a href="#revenir">Arriver ou revenir</a><a href="#acteurs">Qui voit quoi</a><a href="#methode">Méthode</a>
+      <a href="#champs">Le travail d'abord</a><a href="#evaluer">Évaluer</a><a href="#reperer">Repérer</a><a href="#recuperer">Récupérer</a><a href="#revenir">Arriver ou revenir</a><a href="#vie">Vie personnelle</a><a href="#acteurs">Qui voit quoi</a><a href="#methode">Méthode</a>
     </nav>
     <a class="sos-mini" href="reperer-agir.html#urgence">Urgence · 3114</a>
   </div>
@@ -342,6 +377,22 @@ section.block{padding-block:72px 8px}
       <li>Aucune qualification juridique des faits</li>
       <li>Aucune donnée de santé individuelle transmise à l'employeur</li></ul></div>
   </div>
+
+
+  <section class="block" id="champs" aria-labelledby="h-champs">
+    <div class="sh rv"><p class="eyebrow">Champs d'action</p><h2 id="h-champs">Le travail d'abord, puis le reste de la vie</h2><p>Chaque outil est rangé selon ce sur quoi il agit. Aucun ne cherche à établir l'origine d'une souffrance : le lien avec le travail relève du médecin du travail.</p></div>
+    <div class="champs">
+      <div class="ch prio rv" style="--sc:var(--c-eval);--tc:var(--t-eval)"><span class="badge">Priorité</span><span class="n">1 · Agir sur le travail</span><h3>Prévention primaire, collective</h3><p>Les causes sont dans l'organisation du travail.</p>
+        <ul><li><a href="rps.html">Évaluation collective des RPS</a></li><li><a href="violentometre.html">Violentomètre au travail</a></li><li><a href="premiers-jours.html">Mes 100 premiers jours</a></li></ul></div>
+      <div class="ch rv" style="--sc:var(--c-rep);--tc:var(--t-rep);--rd:.06s"><span class="n">2 · Repérer une souffrance liée au travail</span><h3>Prévention secondaire</h3><p>Repérer tôt et orienter vers le service de santé au travail.</p>
+        <ul><li><a href="burnout.html">Repérage de l'épuisement professionnel</a></li><li><a href="reperer-agir.html">Préventeur santé mentale</a></li></ul></div>
+      <div class="ch rv" style="--sc:var(--c-rev);--tc:var(--t-rev);--rd:.12s"><span class="n">3 · Revenir et se maintenir en emploi</span><h3>Prévention tertiaire</h3><p>Après un arrêt, avec le médecin du travail.</p>
+        <ul><li><a href="reprendre-pied.html">Reprendre pied</a></li><li><a href="#recuperer">Cohérence cardiaque</a></li></ul></div>
+      <div class="ch out rv" style="--rd:.18s"><span class="n">4 · Quand la vie pèse sur le travail</span><h3>Orienter, sans questionnaire</h3><p>Proche aidant, deuil, troubles psychiques, violences, difficultés financières.</p>
+        <a class="go" href="#vie">Ce que le travail peut faire, et qui contacter →</a></div>
+    </div>
+    <p class="champs-note rv">Origine mixte, ce qui est fréquent : on agit sur la part professionnelle et on oriente pour le reste.</p>
+  </section>
 
   <section class="block" id="parcours" aria-labelledby="h-parcours">
     <div class="sh rv"><p class="eyebrow">Le parcours</p><h2 id="h-parcours">Un parcours en 4 étapes complémentaires</h2></div>
@@ -421,6 +472,25 @@ section.block{padding-block:72px 8px}
         </ol>
         <div class="cards one"><a class="card rv" href="reprendre-pied.html"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor" opacity=".32"><path d="M4 20h16v-3H4z"/></g><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4v-4h4v-4h4V8h4"/><path d="M15 4h5v5"/><path d="M20 4l-6 6"/></g></svg></span><h3>Reprendre pied</h3><p>Notes pour l'échange avec le service de santé au travail, tâches à réintroduire, message au manager, trame pour l'infirmier·e.</p><dl><div><dt>Pour qui</dt><dd>Salariés, managers, infirmier·e</dd></div><div><dt>Limite</dt><dd>Le manager agit sur le travail et n'accède à aucun contenu de santé. Les conditions de reprise relèvent du médecin du travail.</dd></div></dl><div class="meta"><span class="chip st-ped">Information</span></div><span class="go-l">Ouvrir <svg><use href="#arrow"/></svg></span></a></div>
       </div>
+    </div>
+  </section>
+
+
+  <section class="block" id="vie" aria-labelledby="h-vie">
+    <div class="vie rv">
+      <div class="sh"><p class="eyebrow">Passerelle · hors du champ professionnel</p><h2 id="h-vie">Quand la vie pèse sur le travail</h2><p>Ce que vous vivez peut avoir plusieurs causes, et vous n'avez pas à les expliquer. Pour chaque situation : ce que le travail peut faire, et vers qui se tourner pour le reste. Ici, aucune question n'est posée et rien n'est enregistré.</p></div>
+      <div class="sits">
+        <article class="sit star"><h3>Salarié·e aidant·e <span class="tag">À ne pas rester seul·e</span></h3>
+          <p style="font-size:13.8px;color:var(--muted);margin-top:4px">Vous aidez régulièrement un proche malade, handicapé ou âgé, en plus de votre travail.</p>
+          <div class="cols"><dl><dt>Ce que le travail peut faire</dt><dd>Congé de proche aidant (art. L3142-16 du Code du travail), don de jours de repos par des collègues (art. L3142-25-1), souplesse d'horaires ou télétravail à négocier, entretien avec le service de santé au travail pour tenir dans la durée.</dd></dl>
+          <dl><dt class="who">Qui contacter</dt><dd>Plateformes d'accompagnement et de répit, services d'aide à domicile, assistante sociale, médecin traitant du proche et le vôtre.</dd></dl></div>
+          <p style="font-size:13px;color:var(--muted);margin-top:8px"><b>Pour l'entreprise :</b> faire connaître ces droits à tous, sans obliger personne à se déclarer aidant.</p></article>
+        <article class="sit"><h3>Deuil, maladie ou séparation</h3><dl><dt>Ce que le travail peut faire</dt><dd>Congés pour événements familiaux, reprise progressive, temporairement moins de charge ou de responsabilités.</dd><dt class="who">Qui contacter</dt><dd>Médecin traitant, psychologue, associations d'accompagnement du deuil.</dd></dl></article>
+        <article class="sit"><h3>Troubles psychiques</h3><dl><dt>Ce que le travail peut faire</dt><dd>Visite à la demande, aménagements proposés par le médecin du travail, reconnaissance de la qualité de travailleur handicapé (RQTH) si besoin, maintien en emploi.</dd><dt class="who">Qui contacter</dt><dd>Médecin traitant, psychiatre, centre médico-psychologique (CMP). En cas de crise : <b>3114</b>.</dd></dl></article>
+        <article class="sit"><h3>Violences dans le couple ou la famille</h3><dl><dt>Ce que le travail peut faire</dt><dd>Écouter sans juger, orienter, adapter temporairement horaires ou lieu de travail si la sécurité l'exige.</dd><dt class="who">Qui contacter</dt><dd><b>3919</b>, anonyme et gratuit. Danger immédiat : <b>17</b> ou SMS au <b>114</b>. Le violentomètre de ce module porte sur le travail, pas sur le couple.</dd></dl></article>
+        <article class="sit"><h3>Difficultés financières ou de logement</h3><dl><dt>Ce que le travail peut faire</dt><dd>Informer sur les aides de l'entreprise ou du CSE et sur Action Logement.</dd><dt class="who">Qui contacter</dt><dd>Assistante sociale (CCAS, département), point conseil budget.</dd></dl></article>
+      </div>
+      <p class="pont"><span aria-hidden="true">🤝</span><span><b>Le médecin et l'infirmier·e du travail peuvent vous recevoir, quelle que soit l'origine de vos difficultés</b> (visite à la demande, art. R4624-34). Ce que vous leur dites reste couvert par le secret médical.</span></p>
     </div>
   </section>
 

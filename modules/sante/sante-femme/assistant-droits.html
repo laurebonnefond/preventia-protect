@@ -38,31 +38,27 @@ body{background:var(--paper)}
 .th-meno{--tc:oklch(52% .1 60);--tb:oklch(96% .03 70)}
 .th-sein{--tc:oklch(55% .15 350);--tb:oklch(96% .025 350)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) [class*="th-"]{--tb:color-mix(in oklch,var(--tc) 18%,var(--card))}}
-.fiche{position:relative;display:grid;gap:8px;padding:18px 20px 16px 24px;border-radius:18px;border:1px solid var(--line);overflow:hidden}
-.fiche::before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:var(--tc)}
-.fiche .th{display:inline-flex;align-items:center;gap:6px;align-self:start;justify-self:start;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--tc);background:var(--tb);padding:4px 10px;border-radius:99px}
+.fiche{display:grid;gap:8px;padding:18px 20px;border-radius:10px;border:1px solid var(--line);box-shadow:none;background:var(--card)}
+.fiche .th{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--tc);display:flex;align-items:center;gap:7px}
+.fiche .th::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--tc)}
 .fiche h3{font-family:var(--f-display);font-weight:400;font-size:1.22rem;line-height:1.25;display:flex;align-items:baseline;gap:8px}
-.fiche .n{background:var(--tc);flex:none}
-.fiche .x{font-size:14.5px;line-height:1.6}
-.fiche .srcbox{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:4px;padding:9px 12px;border-radius:12px;background:var(--card-2);font-size:12.8px}
-.fiche .srcbox a{color:var(--ink);font-weight:600;text-decoration-color:color-mix(in oklch,var(--ink) 35%,transparent)}
-.fiche .srcbox .d{color:var(--muted);margin-left:auto;white-space:nowrap}
-.stype{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--card);border:1px solid var(--line);white-space:nowrap}
-.stype.loi{color:oklch(42% .09 255)}.stype.reco{color:oklch(45% .12 150)}.stype.ref{color:oklch(48% .11 50)}.stype.pub{color:oklch(45% .03 258)}.stype.pol{color:oklch(45% .1 300)}
-.fiche .rev{display:flex;gap:8px;align-items:flex-start;font-size:12.8px;color:var(--ink);background:var(--warn-bg);border-radius:10px;padding:8px 12px;font-weight:500}
+.fiche .n{background:none;color:var(--tc);border:1.5px solid var(--tc);flex:none}
+.fiche .x{font-size:14.5px;line-height:1.65}
+.srcline{font-size:12.8px;color:var(--muted);border-top:1px solid var(--line);padding-top:9px;margin-top:2px;line-height:1.5}
+.srcline b{color:var(--ink);font-weight:600}
+.srcline a{color:var(--ink)}
+.fiche .rev,.corps .rev{font-size:12.8px;color:var(--ink);border-left:3px solid var(--warn);padding:2px 0 2px 10px}
 .fiches{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,430px),1fr));gap:14px}
 /* Sur quoi se basent les fiches */
-.bases{display:grid;gap:14px}
-.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:stretch}
-.flow>div{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:13px}
-.flow>div b{display:block;font-size:14px;margin-bottom:2px}
-.flow>div:not(:last-child)::after{content:"→";position:absolute;right:-12px;top:50%;transform:translateY(-50%);font-weight:700;color:var(--muted);z-index:1}
-.flow .k{font-size:22px;font-family:var(--f-display);color:var(--acc)}
-.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
-.types>div{border-radius:14px;padding:12px 14px;background:var(--card);border:1px solid var(--line);font-size:12.8px;color:var(--muted)}
-.types .stype{margin-bottom:6px}
-.types b{display:block;font-size:22px;font-family:var(--f-display);font-weight:400;color:var(--ink)}
-@media (max-width:760px){.flow{grid-template-columns:1fr 1fr}.flow>div::after{display:none}}
+.bases{display:grid;gap:16px;background:none;border:0;box-shadow:none;padding:6px 0}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;position:relative}
+.flow::before{content:"";position:absolute;left:12%;right:12%;top:15px;border-top:2px dotted var(--line)}
+.flow>div{position:relative;text-align:center;padding:0 12px;font-size:13px;color:var(--muted)}
+.flow>div b{display:block;font-size:14px;color:var(--ink);margin:6px 0 2px}
+.flow .k{position:relative;display:inline-grid;place-items:center;width:32px;height:32px;border-radius:99px;background:var(--paper);border:1.5px solid var(--acc);color:var(--acc);font-weight:700}
+.types{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13px;color:var(--muted);justify-content:center}
+.types span b{color:var(--ink)}
+@media (max-width:760px){.flow{grid-template-columns:1fr 1fr;row-gap:14px}.flow::before{display:none}}
 /* Filtres par thème */
 .tfil{display:flex;flex-wrap:wrap;gap:6px}
 .tfil button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 12px;font-size:12.8px;font-weight:600;cursor:pointer;color:var(--ink);display:inline-flex;gap:6px;align-items:center}
@@ -72,6 +68,47 @@ body{background:var(--paper)}
 .thgrp{margin-top:18px}
 .thgrp>h3{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:1.05rem}
 .thgrp>h3 i{width:12px;height:12px;border-radius:4px;background:var(--tc)}
+
+/* En-tête avec dessin au trait (comme MénoPrév) */
+.mhero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.6fr);gap:10px 36px;align-items:center;position:relative}
+.mhero::before{content:"";position:absolute;width:min(40vw,400px);aspect-ratio:1.1;right:-30px;top:-40px;background:oklch(95.5% .025 300);border-radius:58% 42% 55% 45%/48% 56% 44% 52%;z-index:0}
+.mhero>*{position:relative;z-index:1}
+.mhero h2{font-size:clamp(1.9rem,3.4vw,2.5rem);line-height:1.1;color:oklch(38% .06 205)}
+.mhero h2 em{font-style:italic;color:var(--acc)}
+.mhero .lead{font-size:15.5px;color:var(--muted);max-width:62ch;margin-top:8px}
+.mhero .art{max-width:230px;justify-self:center}
+@media (max-width:760px){.mhero{grid-template-columns:1fr}.mhero .art{max-width:150px;grid-row:1}.mhero::before{display:none}}
+.ill{display:block;width:100%;height:auto;overflow:visible}
+.ill .fills path{opacity:0;transition:opacity 1.6s ease-out .5s}
+.ill .strokes path{fill:none;stroke:#1e4a52;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.ill.on .fills path{opacity:1}
+.ill.on .strokes path{stroke-dashoffset:0;transition:stroke-dashoffset var(--t) cubic-bezier(.45,.05,.35,1) var(--d)}
+@media (prefers-reduced-motion:reduce){.ill .strokes path{stroke-dashoffset:0;transition:none}.ill .fills path{opacity:1;transition:none}}
+.f-pale{fill:#f6e4dc}.f-mintl{fill:#e2efea}.f-mint{fill:#bcdcd4}.f-rose{fill:#f2c6b6}.f-terra{fill:#e9a383}.f-sage{fill:#a9bfa6}
+@media (prefers-color-scheme:dark){.ill .strokes path{stroke:#cfe4e0}.mhero::before{background:oklch(26% .03 300)}}
+/* Arborescence des fiches : un dossier par thème, une feuille par fiche */
+.arbre{display:grid;gap:4px}
+.racine{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:15px}
+.racine i{width:14px;height:14px;border-radius:99px;background:var(--acc)}
+.branches{margin-left:6px;padding-left:24px;border-left:2px solid var(--line)}
+.dossier{position:relative;margin:10px 0}
+.dossier::before{content:"";position:absolute;left:-24px;top:21px;width:22px;border-top:2px solid var(--line)}
+.dossier>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:9px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:700;font-size:14.5px}
+.dossier>summary::-webkit-details-marker{display:none}
+.dossier>summary svg{width:20px;height:20px;flex:none;color:var(--tc)}
+.dossier>summary .c{margin-left:auto;font-weight:500;font-size:12.5px;color:var(--muted)}
+.dossier>summary::after{content:"+";font-weight:400;font-size:18px;color:var(--muted);width:14px;text-align:center}
+.dossier[open]>summary::after{content:"–"}
+.dossier[open]>summary{border-color:var(--tc)}
+.feuilles{margin:6px 0 4px 24px;padding-left:22px;border-left:2px solid color-mix(in oklch,var(--tc) 35%,transparent)}
+.feuille{position:relative;margin:4px 0}
+.feuille::before{content:"";position:absolute;left:-22px;top:18px;width:16px;border-top:2px solid color-mix(in oklch,var(--tc) 35%,transparent)}
+.feuille>summary{list-style:none;cursor:pointer;display:flex;gap:10px;align-items:baseline;padding:7px 10px;border-radius:8px;font-size:14px}
+.feuille>summary::-webkit-details-marker{display:none}
+.feuille>summary:hover{background:var(--tb)}
+.feuille>summary .ty{margin-left:auto;font-size:12px;color:var(--muted);white-space:nowrap}
+.feuille[open]>summary{font-weight:700}
+.feuille .corps{display:grid;gap:8px;padding:2px 10px 12px;font-size:14.2px;line-height:1.6;max-width:85ch}
 </style>
 </head>
 <body>
@@ -87,9 +124,18 @@ body{background:var(--paper)}
 <script src="droits-data.js"></script>
 <script src="referent.js"></script>
 <script src="../../../core/preventia-ia.js"></script>
+<script src="illustrations/illustrations.js"></script>
 <script>
 (function(){
 const $=s=>document.querySelector(s), app=$('#app');
+/* Dessins au trait (planche botanique) : chaque [data-ill] reçoit son SVG, qui se trace à l'arrivée */
+const ART=window.PP_ART||{};
+const DEJA={}; /* un dessin déjà tracé est réutilisé tel quel : il ne se redessine pas à chaque clic */
+const dessine=()=>app.querySelectorAll('[data-ill]:not([data-done])').forEach(el=>{const n=el.dataset.ill,a=ART[n];el.dataset.done=1;if(!a)return;
+  if(DEJA[n]){el.appendChild(DEJA[n]);return;}
+  el.innerHTML=`<svg class="ill" viewBox="0 0 ${a.w} ${a.h}" focusable="false" aria-hidden="true"><g class="fills">${a.f.map(([c,d])=>`<path class="f-${c}" fill-rule="evenodd" d="${d}"/>`).join('')}</g><g class="strokes">${a.s.map(([d,dl,du])=>`<path pathLength="1" style="--d:${dl}s;--t:${du}s" d="${d}"/>`).join('')}</g></svg>`;
+  const sv=DEJA[n]=el.firstChild;requestAnimationFrame(()=>requestAnimationFrame(()=>sv.classList.add('on')));});
+new MutationObserver(dessine).observe(app,{childList:true});
 const esc=s=>String(s??'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 const {FICHES,THEMES,chercher,V}=DROITS;
 const fr=d=>new Date(d).toLocaleDateString('fr-FR');
@@ -118,32 +164,32 @@ function contact(){
 
 const TYPES={loi:['⚖️','Texte de loi','Code du travail, lois et décrets : ce qui s\'impose'],reco:['🩺','Recommandation médicale','HAS, CNGOF, ESHRE : l\'état de la science, validé par des experts'],ref:['🔬','Organisme de référence','INRS, INCa : prévention et maintien en emploi'],pol:['🏛️','Politique publique','Rapports parlementaires et plans nationaux : des orientations, pas des droits'],pub:['ℹ️','Information publique','Service-public, Santé.fr, Vie-publique : explications officielles']};
 const typeSrc=f=>/Code du travail|Loi n°|décret/i.test(f.src)?'loi':/Rapport|Plan santé|Sénat/.test(f.src)?'pol':/HAS|CNGOF|ESHRE|GEMVi/.test(f.src)?'reco':/INRS|INCa/.test(f.src)?'ref':'pub';
-const stype=k=>`<span class="stype ${k}">${TYPES[k][0]} ${TYPES[k][1]}</span>`;
+const stype=k=>`${TYPES[k][0]} ${TYPES[k][1]}`;
+const srcline=f=>`<p class="srcline">${stype(typeSrc(f))} · <a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.src)}</a>${f.url2?` · <a href="${esc(f.url2)}" target="_blank" rel="noopener">${esc(f.src2||'Autre source')}</a>`:''} · vérifiée le ${fr(f.v||V)}</p>`;
+const rev=f=>f.revoir?`<p class="rev"><b>À surveiller :</b> ${esc(f.revoir)}</p>`:'';
 function fiche(f,i){
-  const k=typeSrc(f);
-  return `<article class="card fiche th-${f.th}" id="f-${f.id}"><span class="th">${esc(THEMES[f.th])}</span>
-    <h3>${i!=null?`<span class="n">${i+1}</span>`:''}<span>${esc(f.t)}</span></h3><p class="x">${esc(f.x)}</p>
-    ${f.revoir?`<p class="rev"><span aria-hidden="true">🔔</span><span><b>À surveiller :</b> ${esc(f.revoir)}</span></p>`:''}
-    <div class="srcbox">${stype(k)}<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.src)}</a>${f.url2?` · <a href="${esc(f.url2)}" target="_blank" rel="noopener">${esc(f.src2||'Autre source')}</a>`:''}<span class="d">vérifiée le ${fr(f.v||V)}</span></div></article>`;
+  return `<article class="fiche th-${f.th}" id="f-${f.id}"><span class="th">${esc(THEMES[f.th])}</span>
+    <h3>${i!=null?`<span class="n">${i+1}</span>`:''}<span>${esc(f.t)}</span></h3><p class="x">${esc(f.x)}</p>${rev(f)}${srcline(f)}</article>`;
 }
 let FILT='';
 function bases(){
   const n={};FICHES.forEach(f=>{const k=typeSrc(f);n[k]=(n[k]||0)+1;});
-  return `<section class="card bases" aria-labelledby="h-bases"><div><p class="eyebrow">Transparence</p><h2 id="h-bases" style="font-size:1.4rem">Sur quoi se basent les réponses</h2></div>
+  return `<section class="bases" aria-labelledby="h-bases"><div><p class="eyebrow">Transparence</p><h2 id="h-bases" style="font-size:1.4rem">Sur quoi se basent les réponses</h2></div>
     <div class="flow">
       <div><span class="k">1</span><b>Sources officielles</b>Code du travail, HAS, sociétés savantes, INRS, INCa, rapports et plans nationaux, service-public.</div>
       <div><span class="k">2</span><b>${FICHES.length} fiches vérifiées</b>Chaque fait est reformulé en 2 à 4 phrases, sans rien ajouter, avec son lien et sa date.</div>
       <div><span class="k">3</span><b>Recherche par mots-clés</b>Votre question est comparée aux fiches, dans votre navigateur. Rien n'est envoyé.</div>
       <div><span class="k">4</span><b>Réponse citée</b>Seules les fiches trouvées s'affichent. ${IA_ACTIVE?'L\'IA rédige à partir d\'elles, en citant chacune.':'L\'IA reste désactivée tant que le jeu de test n\'est pas validé.'}</div>
     </div>
-    <div class="types">${Object.entries(TYPES).filter(([k])=>n[k]).map(([k,[,,d]])=>`<div>${stype(k)}<b>${n[k]} fiche${n[k]>1?'s':''}</b>${d}</div>`).join('')}</div>
+    <div class="types">${Object.entries(TYPES).filter(([k])=>n[k]).map(([k,[,,d]])=>`<span title="${esc(d)}">${stype(k)} : <b>${n[k]}</b></span>`).join('')}</div>
     <p class="small muted">Fiches vérifiées le ${fr(V)}, à relire par le médecin du travail avant usage. Elles sont revues chaque année et à chaque nouvelle recommandation.</p></section>`;
 }
 function toutes(){
   const th=Object.keys(THEMES).filter(k=>FICHES.some(f=>f.th===k));
-  return `<section class="grid" style="gap:10px" aria-labelledby="h-toutes"><div class="row"><h2 id="h-toutes" style="font-size:1.4rem">Toutes les fiches (${FICHES.length})</h2></div>
-    <div class="tfil" role="group" aria-label="Filtrer par thème"><button data-fil="" aria-pressed="${!FILT}">Tous les thèmes <span>${FICHES.length}</span></button>${th.map(k=>`<button class="th-${k}" data-fil="${k}" aria-pressed="${FILT===k}"><i></i>${esc(THEMES[k])} <span>${FICHES.filter(f=>f.th===k).length}</span></button>`).join('')}</div>
-    ${th.filter(k=>!FILT||FILT===k).map(k=>`<div class="thgrp th-${k}"><h3><i></i>${esc(THEMES[k])}</h3><div class="fiches">${FICHES.filter(f=>f.th===k).map(f=>fiche(f)).join('')}</div></div>`).join('')}</section>`;
+  return `<section class="arbre" aria-labelledby="h-toutes"><h2 id="h-toutes" style="font-size:1.4rem;margin-bottom:6px">Toutes les fiches, par thème</h2>
+    <span class="racine"><i></i>${FICHES.length} fiches vérifiées</span>
+    <div class="branches">${th.map((k,j)=>{const L=FICHES.filter(f=>f.th===k);return `<details class="dossier th-${k}"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4l2 2h9A1.5 1.5 0 0 1 21 9.5v8A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z" fill="currentColor" fill-opacity=".14"/></svg>${esc(THEMES[k])}<span class="c">${L.length} fiche${L.length>1?'s':''}</span></summary>
+      <div class="feuilles">${L.map(f=>`<details class="feuille" id="t-${f.id}"><summary><span>${esc(f.t)}</span><span class="ty">${TYPES[typeSrc(f)][0]}</span></summary><div class="corps"><p>${esc(f.x)}</p>${rev(f)}${srcline(f)}</div></details>`).join('')}</div></details>`;}).join('')}</div></section>`;
 }
 /* Réponse IA : [n] → lien vers la fiche ; toute référence absente des fiches fournies est signalée */
 function rendreIA(t){
@@ -154,8 +200,8 @@ function rendreIA(t){
   return h+(invalides.size||sans?`<p class="note small"><b>Attention :</b> ${sans?'cette réponse ne cite aucune fiche ; ne vous y fiez pas et lisez les fiches ci-dessous.':`les références ${[...invalides].join(', ')} ne correspondent à aucune fiche : ignorez les phrases concernées.`}</p>`:'');
 }
 function vue(){
-  app.innerHTML=`<div class="intro"><div><p class="eyebrow">Assistant sourcé</p><h2>Vos droits et les aménagements possibles</h2>
-    <p class="muted">Posez une question sur le travail et la santé des femmes : règles douloureuses, endométriose, grossesse, allaitement, ménopause, cancer du sein. ${IA_ACTIVE?`L'assistant cherche d'abord dans des fiches vérifiées ; l'IA rédige ensuite une réponse courte, <b>uniquement à partir de ces fiches</b>, en citant chacune. Si elle ne vous suffit pas, vous pouvez joindre un professionnel.`:`L'assistant affiche les fiches vérifiées qui correspondent à votre question. Pour votre situation personnelle, un professionnel de santé au travail vous répond.`}</p></div></div>
+  app.innerHTML=`<div class="mhero"><div><p class="eyebrow">Assistant sourcé · rien n'est envoyé</p><h2>Vos droits et <em>les aménagements possibles</em></h2>
+    <p class="lead">Posez une question sur le travail et la santé des femmes : règles douloureuses, endométriose, grossesse, allaitement, ménopause, cancer du sein. ${IA_ACTIVE?`L'assistant cherche d'abord dans des fiches vérifiées ; l'IA rédige ensuite une réponse courte, <b>uniquement à partir de ces fiches</b>, en citant chacune. Si elle ne vous suffit pas, vous pouvez joindre un professionnel.`:`L'assistant affiche les fiches vérifiées qui correspondent à votre question. Pour votre situation personnelle, un professionnel de santé au travail vous répond.`}</p></div><div class="art" data-ill="profil-feuilles"></div></div>
   <div class="card grid"><form class="q" id="f"><input class="i" id="q" maxlength="300" placeholder="Ex. : puis-je obtenir un poste de jour pendant ma grossesse ?" value="${esc(Q)}" aria-label="Votre question"><button class="btn">Chercher</button></form>
     <p class="small muted">N'écrivez ni votre nom, ni celui d'une autre personne, ni de détail médical personnel : une question générale suffit.</p>
     <div class="chips">${EXEMPLES.map(e=>`<button type="button" data-ex="${esc(e)}">${esc(e)}</button>`).join('')}</div></div>

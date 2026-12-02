@@ -88,6 +88,93 @@ p.f,label.f{display:grid;gap:4px;font-size:12px;font-weight:600;color:var(--mute
 .lecture{padding-block:4px 28px}.lecture .in{display:flex;gap:10px;align-items:flex-start;border:1px dashed var(--line);border-radius:var(--r);padding:12px 16px;background:var(--card);font-size:12.5px;color:var(--muted)}.lecture b{color:var(--ink)}.lecture p{margin:0}
 @media print{.lecture .in{border-style:solid}}
 @media print{.tabs,.pp-top,.no-print{display:none!important}}
+/* ── Présentation v4 (reprise de MénoPrév, locale à EndoPrév : femme.css n'est pas modifié) ── */
+:root{--paper:oklch(98.6% .006 95);--petrol:oklch(38% .06 205);--sage:oklch(56% .05 145);--sage-bg:oklch(95.5% .018 145);--terra:oklch(58% .12 45);--terra-bg:oklch(96% .02 55);--powder-bg:oklch(96% .02 20);
+ --il-ink:#1e4a52;--il-pale:#f6e4dc;--il-mintl:#e2efea;--il-mint:#bcdcd4;--il-rose:#f2c6b6;--il-terra:#e9a383;--il-sage:#a9bfa6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:var(--bg);--petrol:oklch(82% .07 190);--sage:oklch(78% .06 145);--sage-bg:oklch(25% .02 160);--terra:oklch(78% .1 50);--terra-bg:oklch(26% .03 50);--powder-bg:oklch(26% .03 20);
+ --il-ink:#cfe4e0;--il-pale:#3a2c2b;--il-mintl:#1f3533;--il-mint:#2c4b47;--il-rose:#5a3a36;--il-terra:#7a4a37;--il-sage:#4b6350}}
+body{background:var(--paper)}
+/* Bandeau */
+.pp-top{position:relative;overflow:hidden;background:radial-gradient(700px 200px at 88% -30%,color-mix(in oklch,var(--endo) 55%,transparent),transparent 65%),radial-gradient(500px 180px at 20% 160%,color-mix(in oklch,var(--teal) 45%,transparent),transparent 65%),linear-gradient(120deg,oklch(20% .05 262),var(--navy) 55%,oklch(27% .06 300))}
+.pp-top .in{min-height:76px;gap:14px}
+.pp-top .ico{width:46px;height:46px;border-radius:13px;box-shadow:0 6px 18px color-mix(in oklch,var(--endo) 45%,transparent),inset 0 1px 0 rgb(255 255 255/.35)}
+.pp-top .ico svg{width:24px;height:24px}
+.pp-top h1{font-size:26px;line-height:1.1}
+.pp-top small{font-size:11px;letter-spacing:1.3px;opacity:.75;color:oklch(88% .05 320)}
+.pp-top .back{border:1px solid rgb(255 255 255/.16);padding:7px 12px;border-radius:99px}
+.pp-top .back:hover{background:rgb(255 255 255/.08);color:#fff}
+.pp-top .pill{font-size:12px;font-weight:600;padding:7px 14px;background:rgb(255 255 255/.1);border:1px solid rgb(255 255 255/.16)}
+/* Onglets */
+.tabs{box-shadow:0 1px 2px rgb(15 30 60/.04)}
+.tabs a{font-size:13.5px;border-bottom-width:3px;padding-inline:13px}
+.tabs a:hover{color:var(--ink)}
+/* En-tête de l'auto-évaluation, avec dessin au trait */
+.mhero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.7fr);gap:10px 36px;align-items:center;position:relative;margin-top:4px}
+.mhero::before{content:"";position:absolute;width:min(42vw,440px);aspect-ratio:1.1;right:-40px;top:-30px;background:var(--powder-bg);border-radius:58% 42% 55% 45%/48% 56% 44% 52%;z-index:0}
+.mhero>*{position:relative;z-index:1}
+.mhero~*{position:relative;z-index:1}
+.mhero::before{max-height:calc(100% + 60px)}
+.mhero h2{font-size:clamp(1.9rem,3.4vw,2.6rem);line-height:1.1;color:var(--petrol)}
+.mhero h2 em{font-style:italic;color:var(--endo)}
+.mhero .lead{font-size:15.5px;color:var(--muted);max-width:62ch;margin-top:8px}
+.mhero .art{max-width:250px;justify-self:center}
+.reassure{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.reassure span{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:99px;background:var(--card);border:1px solid var(--line);color:var(--ink)}
+.reassure i{font-style:normal;color:var(--sage)}
+.methode{font-size:12.5px;color:var(--muted);margin-top:12px;max-width:70ch}.methode b{color:var(--endo)}
+@media (max-width:760px){.mhero{grid-template-columns:1fr}.mhero .art{max-width:170px;grid-row:1}.mhero::before{display:none}}
+.ill{display:block;width:100%;height:auto;overflow:visible}
+.ill .fills path{opacity:0;transition:opacity 1.6s ease-out .5s}
+.ill .strokes path{fill:none;stroke:var(--il-ink);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.ill.on .fills path{opacity:1}
+.ill.on .strokes path{stroke-dashoffset:0;transition:stroke-dashoffset var(--t) cubic-bezier(.45,.05,.35,1) var(--d)}
+@media (prefers-reduced-motion:reduce){.ill .strokes path{stroke-dashoffset:0;transition:none}.ill .fills path{opacity:1;transition:none}}
+.f-pale{fill:var(--il-pale)}.f-mintl{fill:var(--il-mintl)}.f-mint{fill:var(--il-mint)}.f-rose{fill:var(--il-rose)}.f-terra{fill:var(--il-terra)}.f-sage{fill:var(--il-sage)}
+/* Cartes numérotées */
+.card{border-radius:18px;padding:20px 22px}
+.stp-h{display:flex;align-items:center;gap:12px;font-size:1.12rem}
+.stpn{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;flex:none;font-size:15px;font-weight:700;background:var(--endo-bg);color:var(--endo)}
+.fill-p{font-size:11.5px;font-weight:700;color:var(--endo);background:var(--endo-bg);padding:4px 10px;border-radius:99px;white-space:nowrap}
+.legend5{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;color:var(--muted);margin:8px 0 6px;padding:8px 12px;background:var(--card-2);border-radius:10px}
+.legend5 span{display:inline-flex;align-items:center;gap:5px}
+.legend5 i{width:12px;height:12px;border-radius:4px;display:inline-block}
+/* Échelles 0-4 : la couleur dit l'intensité */
+.sym{padding-block:10px;font-size:14.5px}
+.lv{gap:5px}
+.lv button{width:38px;height:36px;border-radius:10px;font-size:14px;transition:transform .1s,background .15s}
+.lv button:hover{transform:translateY(-1px);border-color:var(--endo)}
+.lv button[data-v="0"][aria-pressed="true"]{background:var(--sage);border-color:var(--sage)}
+.lv button[data-v="1"][aria-pressed="true"]{background:oklch(72% .1 110);border-color:oklch(72% .1 110);color:oklch(25% .03 110)}
+.lv button[data-v="2"][aria-pressed="true"]{background:var(--warn);border-color:var(--warn)}
+.lv button[data-v="3"][aria-pressed="true"]{background:var(--terra);border-color:var(--terra)}
+.lv button[data-v="4"][aria-pressed="true"]{background:var(--bad);border-color:var(--bad)}
+.lv button.nr{width:34px}
+/* Contraintes du poste en cases cliquables */
+.ctr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.ctr-grid label.check{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card);cursor:pointer;align-items:center;transition:background .15s,border-color .15s;font-size:13.5px}
+.ctr-grid label.check:hover{border-color:var(--endo)}
+.ctr-grid label.check:has(input:checked){background:var(--endo-bg);border-color:var(--endo);font-weight:600}
+.ctr-grid input{accent-color:var(--endo);width:17px;height:17px;flex:none}
+.scale11 button{height:36px;border-radius:9px;font-size:13px}
+.seg2 button{padding:9px 14px;border-radius:10px}
+#met{padding:11px 14px;font-size:14px;border-radius:12px}
+.mhero::before{background:var(--il-mintl)}
+.mhero .pourqui{font-size:12.5px;color:var(--muted);margin-top:10px;max-width:70ch}.mhero .pourqui b{color:var(--endo)}
+.vigil{border:1px solid color-mix(in oklch,var(--endo) 22%,transparent);border-radius:14px;padding:12px 16px}
+/* Échelle 0-3 des symptômes */
+.lv button[data-v="0"][aria-pressed="true"]{background:var(--sage);border-color:var(--sage)}
+.lv button[data-v="1"][aria-pressed="true"]{background:oklch(72% .1 110);border-color:oklch(72% .1 110);color:oklch(25% .03 110)}
+.lv button[data-v="2"][aria-pressed="true"]{background:var(--terra);border-color:var(--terra)}
+.lv button[data-v="3"][aria-pressed="true"]{background:var(--bad);border-color:var(--bad)}
+/* Échelles 0-10 : la couleur suit l'intensité */
+.scale11 button[aria-pressed="true"]{color:#fff}
+.scale11 button[data-v="0"][aria-pressed="true"]{background:var(--sage);border-color:var(--sage)}
+.scale11 button:is([data-v="1"],[data-v="2"],[data-v="3"])[aria-pressed="true"]{background:oklch(72% .1 110);border-color:oklch(72% .1 110);color:oklch(25% .03 110)}
+.scale11 button:is([data-v="4"],[data-v="5"],[data-v="6"])[aria-pressed="true"]{background:var(--warn);border-color:var(--warn)}
+.scale11 button:is([data-v="7"],[data-v="8"])[aria-pressed="true"]{background:var(--terra);border-color:var(--terra)}
+.scale11 button:is([data-v="9"],[data-v="10"])[aria-pressed="true"]{background:var(--bad);border-color:var(--bad)}
+.scale11 button:hover{border-color:var(--endo)}
+.ctr-grid.one{grid-template-columns:1fr}
 </style>
 </head>
 <body>
@@ -105,9 +192,18 @@ p.f,label.f{display:grid;gap:4px;font-size:12px;font-weight:600;color:var(--mute
 <script src="referent.js"></script>
 <script src="endo-data.js"></script>
 <script src="../../../core/preventia-ia.js"></script>
+<script src="illustrations/illustrations.js"></script>
 <script>
 (function(){
 const $=s=>document.querySelector(s), app=$('#app');
+/* Dessins au trait (planche botanique) : chaque [data-ill] reçoit son SVG, qui se trace à l'arrivée */
+const ART=window.PP_ART||{};
+const DEJA={}; /* un dessin déjà tracé est réutilisé tel quel : il ne se redessine pas à chaque clic */
+const dessine=()=>app.querySelectorAll('[data-ill]:not([data-done])').forEach(el=>{const n=el.dataset.ill,a=ART[n];el.dataset.done=1;if(!a)return;
+  if(DEJA[n]){el.appendChild(DEJA[n]);return;}
+  el.innerHTML=`<svg class="ill" viewBox="0 0 ${a.w} ${a.h}" focusable="false" aria-hidden="true"><g class="fills">${a.f.map(([c,d])=>`<path class="f-${c}" fill-rule="evenodd" d="${d}"/>`).join('')}</g><g class="strokes">${a.s.map(([d,dl,du])=>`<path pathLength="1" style="--d:${dl}s;--t:${du}s" d="${d}"/>`).join('')}</g></svg>`;
+  const sv=DEJA[n]=el.firstChild;requestAnimationFrame(()=>requestAnimationFrame(()=>sv.classList.add('on')));});
+new MutationObserver(dessine).observe(app,{childList:true});
 const esc=s=>String(s??'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 const {MATRICE,CONTRAINTES,IMPACT,calculerScores,SEUIL_PRIORITAIRE}=ENDO, SEUIL=ENQ.CONFIG.seuil;
 const LECTURE='Contenu de prévention à faire vérifier : ces repères, scores et conseils ne remplacent ni un examen, ni un diagnostic, ni une prescription. Ils doivent être relus et validés par un médecin : médecin traitant ou gynécologue pour la santé, médecin du travail pour l\'adaptation du poste.';
@@ -192,31 +288,38 @@ function fiche(B){
 function vAuto(){
   const B=ENDO.bilan(A), R=B.R, any=Object.values(A.s).some(v=>v>0)||A.eva!=null, t=A.t;
   const [nl,nc]=NIVB[B.niveau];
-  app.innerHTML=`${intro('Pour chaque salariée · rien n\'est envoyé','Règles douloureuses et travail : faire le point',"Cinq minutes pour mesurer vos douleurs, repérer ce qui mérite un avis médical, voir ce que votre poste rend plus difficile et savoir quoi faire ensuite. Vous repartez avec une fiche pour votre médecin ou le service de santé au travail.",'<b>Pour qui ?</b> Règles douloureuses, endométriose, adénomyose, fibromes, SOPK… diagnostiqués ou non. Après 45 ans, pensez aussi à <a href="menoprev.html">MénoPrév</a>.')}
+  app.innerHTML=`<div class="mhero"><div>
+    <p class="eyebrow">Pour chaque salariée · rien n'est envoyé</p>
+    <h2>Règles douloureuses et travail&nbsp;: <em>faire le point</em></h2>
+    <p class="lead">Cinq minutes pour mesurer vos douleurs, repérer ce qui mérite un avis médical, voir ce que votre poste rend plus difficile et savoir quoi faire ensuite. Vous repartez avec une fiche pour votre médecin ou le service de santé au travail.</p>
+    <div class="reassure"><span><i>●</i> 5 minutes</span><span><i>●</i> Anonyme, rien n'est envoyé</span><span><i>●</i> Diagnostiqué ou non</span></div>
+    <p class="pourqui"><b>Pour qui ?</b> Règles douloureuses, endométriose, adénomyose, fibromes, SOPK… diagnostiqués ou non. Après 45 ans, pensez aussi à <a href="menoprev.html">MénoPrév</a>.</p>
+  </div><div class="art" data-ill="serenite"></div></div>
   ${VIGIL}
   <div class="grid g2" style="align-items:start">
     <div class="grid" style="align-content:start">
-      <div class="card grid" style="align-content:start"><h3>1. Ma douleur</h3>
+      <div class="card grid" style="align-content:start"><h3 class="stp-h"><span class="stpn">1</span>Ma douleur</h3>
         <div><p class="f">${esc(ENDO.ECHELLES.eva.label)}</p>${echelle('eva',A.eva,ENDO.ECHELLES.eva)}</div>
         <div><p class="f">Douleur habituelle en dehors des règles</p>${echelle('evah',A.evah,ENDO.ECHELLES.eva)}</div></div>
-      <div class="card"><div class="row" style="margin-bottom:6px"><h3>2. Mes symptômes ces 3 derniers mois</h3><span class="sp"></span><span class="legend">0 absent · 1 léger · 2 modéré · 3 sévère</span></div>
+      <div class="card"><div class="row" style="margin-bottom:2px"><h3 class="stp-h"><span class="stpn">2</span>Mes symptômes ces 3 derniers mois</h3><span class="sp"></span><span class="fill-p">${Object.keys(MATRICE).filter(k=>A.s[k]!=null).length} / ${Object.keys(MATRICE).length} renseignés</span></div>
+        <div class="legend5"><span><i style="background:var(--sage)"></i>0 absent</span><span><i style="background:oklch(72% .1 110)"></i>1 léger</span><span><i style="background:var(--terra)"></i>2 modéré</span><span><i style="background:var(--bad)"></i>3 sévère</span></div>
         ${Object.entries(MATRICE).map(([k,m])=>`<div class="sym"><span>${esc(m.label)}</span><div class="lv" role="group" aria-label="${esc(m.label)}">${[0,1,2,3].map(v=>`<button data-s="${k}" data-v="${v}" aria-pressed="${A.s[k]===v}">${v}</button>`).join('')}</div></div>`).join('')}</div>
-      <div class="card grid" style="align-content:start"><h3>3. Ce qui mérite d'en parler à un médecin</h3><p class="small muted">Cochez ce qui vous correspond. Ces signes sont fréquents : ils ne veulent pas dire « endométriose », mais ils justifient un avis.</p>
-        ${Object.entries(ENDO.REPERES).filter(([,r])=>!r.perso).map(([k,r])=>`<label class="check"><input type="checkbox" data-rep="${k}" ${A.rep[k]?'checked':''}> ${esc(r.l)}</label>`).join('')}
+      <div class="card grid" style="align-content:start"><h3 class="stp-h"><span class="stpn">3</span>Ce qui mérite d'en parler à un médecin</h3><p class="small muted">Cochez ce qui vous correspond. Ces signes sont fréquents : ils ne veulent pas dire « endométriose », mais ils justifient un avis.</p>
+        <div class="ctr-grid one">${Object.entries(ENDO.REPERES).filter(([,r])=>!r.perso).map(([k,r])=>`<label class="check"><input type="checkbox" data-rep="${k}" ${A.rep[k]?'checked':''}> ${esc(r.l)}</label>`).join('')}</div>
         <details><summary style="cursor:pointer;font-weight:600;font-size:13px">Une question plus personnelle (facultatif, seulement si elle vous concerne)</summary><div class="grid" style="gap:6px;margin-top:8px">${Object.entries(ENDO.REPERES).filter(([,r])=>r.perso).map(([k,r])=>`<label class="check"><input type="checkbox" data-rep="${k}" ${A.rep[k]?'checked':''}> ${esc(r.l)}</label>`).join('')}</div></details>
         <p class="f" style="margin-top:6px">Mes saignements</p>
-        ${Object.entries(ENDO.SAIGN).map(([k,l])=>`<label class="check"><input type="checkbox" data-sg="${k}" ${A.sg[k]?'checked':''}> ${esc(l)}</label>`).join('')}</div>
+        <div class="ctr-grid">${Object.entries(ENDO.SAIGN).map(([k,l])=>`<label class="check"><input type="checkbox" data-sg="${k}" ${A.sg[k]?'checked':''}> ${esc(l)}</label>`).join('')}</div></div>
     </div>
     <div class="grid" style="align-content:start">
-      <div class="card grid" style="align-content:start"><h3>4. Mon poste de travail</h3>
-        ${Object.entries(CONTRAINTES).map(([k,l])=>`<label class="check"><input type="checkbox" data-c="${k}" ${A.c.includes(k)?'checked':''}> ${esc(l)}</label>`).join('')}</div>
-      <div class="card grid" style="align-content:start"><h3>5. Mon travail les jours difficiles</h3>
+      <div class="card grid" style="align-content:start"><h3 class="stp-h"><span class="stpn">4</span>Mon poste de travail</h3>
+        <div class="ctr-grid">${Object.entries(CONTRAINTES).map(([k,l])=>`<label class="check"><input type="checkbox" data-c="${k}" ${A.c.includes(k)?'checked':''}> ${esc(l)}</label>`).join('')}</div></div>
+      <div class="card grid" style="align-content:start"><h3 class="stp-h"><span class="stpn">5</span>Mon travail les jours difficiles</h3>
         <div><p class="f">${esc(ENDO.WAS.label)}</p>${echelle('was',t.was,ENDO.WAS)}</div>
         <div><p class="f">${esc(ENDO.ECHELLES.gene.label)}</p>${echelle('gene',t.gene,ENDO.ECHELLES.gene)}</div>
         ${['abs','pres'].map(k=>`<div><p class="f">${esc(IMPACT[k].label)}</p><div class="seg2">${IMPACT[k].options.map(([v,l])=>`<button data-im="${k}" data-v="${v}" aria-pressed="${t[k]===v}">${esc(l)}</button>`).join('')}</div></div>`).join('')}</div>
     </div>
   </div>
-  <div class="card"><h3 style="margin-bottom:4px">6. Mon bilan</h3>
+  <div class="card"><h3 class="stp-h" style="margin-bottom:8px"><span class="stpn">6</span>Mon bilan</h3>
     ${!any?'<p class="muted">Indiquez au moins votre douleur ou un symptôme pour voir votre bilan.</p>':`
     <div class="bilan ${nc}"><b>${nl}</b><span>${B.niveau==='rouge'?'Vos réponses montrent des douleurs ou un retentissement importants. Des solutions existent, médicales et au travail : les étapes ci-dessous vous guident.':B.niveau==='orange'?'Vos symptômes pèsent sur certaines journées. Quelques aménagements et un suivi peuvent changer les choses.':'Pas de signal marqué aujourd\'hui. Refaites le point si les choses changent.'}</span></div>
     <div class="ssrow">

@@ -26,6 +26,52 @@
 .rep a.cite{font-weight:700;text-decoration:none;color:var(--acc)}
 .th{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--acc)}
 details.tout summary{cursor:pointer;font-weight:700}
+
+/* ── Fiches v2 : une couleur par thème, la nature de la source en clair ── */
+:root{--paper:oklch(98.6% .006 95)}
+body{background:var(--paper)}
+.th-sst{--tc:oklch(48% .09 205);--tb:oklch(95.5% .02 205)}
+.th-amenag{--tc:oklch(50% .08 160);--tb:oklch(95.5% .025 160)}
+.th-droits{--tc:oklch(48% .1 255);--tb:oklch(95.5% .02 255)}
+.th-grossesse{--tc:oklch(55% .14 10);--tb:oklch(96% .025 10)}
+.th-endo{--tc:var(--endo);--tb:var(--endo-bg)}
+.th-meno{--tc:oklch(52% .1 60);--tb:oklch(96% .03 70)}
+.th-sein{--tc:oklch(55% .15 350);--tb:oklch(96% .025 350)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) [class*="th-"]{--tb:color-mix(in oklch,var(--tc) 18%,var(--card))}}
+.fiche{position:relative;display:grid;gap:8px;padding:18px 20px 16px 24px;border-radius:18px;border:1px solid var(--line);overflow:hidden}
+.fiche::before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:var(--tc)}
+.fiche .th{display:inline-flex;align-items:center;gap:6px;align-self:start;justify-self:start;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--tc);background:var(--tb);padding:4px 10px;border-radius:99px}
+.fiche h3{font-family:var(--f-display);font-weight:400;font-size:1.22rem;line-height:1.25;display:flex;align-items:baseline;gap:8px}
+.fiche .n{background:var(--tc);flex:none}
+.fiche .x{font-size:14.5px;line-height:1.6}
+.fiche .srcbox{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:4px;padding:9px 12px;border-radius:12px;background:var(--card-2);font-size:12.8px}
+.fiche .srcbox a{color:var(--ink);font-weight:600;text-decoration-color:color-mix(in oklch,var(--ink) 35%,transparent)}
+.fiche .srcbox .d{color:var(--muted);margin-left:auto;white-space:nowrap}
+.stype{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--card);border:1px solid var(--line);white-space:nowrap}
+.stype.loi{color:oklch(42% .09 255)}.stype.reco{color:oklch(45% .12 150)}.stype.ref{color:oklch(48% .11 50)}.stype.pub{color:oklch(45% .03 258)}.stype.pol{color:oklch(45% .1 300)}
+.fiche .rev{display:flex;gap:8px;align-items:flex-start;font-size:12.8px;color:var(--ink);background:var(--warn-bg);border-radius:10px;padding:8px 12px;font-weight:500}
+.fiches{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,430px),1fr));gap:14px}
+/* Sur quoi se basent les fiches */
+.bases{display:grid;gap:14px}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:stretch}
+.flow>div{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:13px}
+.flow>div b{display:block;font-size:14px;margin-bottom:2px}
+.flow>div:not(:last-child)::after{content:"→";position:absolute;right:-12px;top:50%;transform:translateY(-50%);font-weight:700;color:var(--muted);z-index:1}
+.flow .k{font-size:22px;font-family:var(--f-display);color:var(--acc)}
+.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.types>div{border-radius:14px;padding:12px 14px;background:var(--card);border:1px solid var(--line);font-size:12.8px;color:var(--muted)}
+.types .stype{margin-bottom:6px}
+.types b{display:block;font-size:22px;font-family:var(--f-display);font-weight:400;color:var(--ink)}
+@media (max-width:760px){.flow{grid-template-columns:1fr 1fr}.flow>div::after{display:none}}
+/* Filtres par thème */
+.tfil{display:flex;flex-wrap:wrap;gap:6px}
+.tfil button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 12px;font-size:12.8px;font-weight:600;cursor:pointer;color:var(--ink);display:inline-flex;gap:6px;align-items:center}
+.tfil button i{width:9px;height:9px;border-radius:99px;background:var(--tc,var(--muted))}
+.tfil button span{color:var(--muted);font-weight:500}
+.tfil button[aria-pressed="true"]{background:var(--tb,var(--card-2));border-color:var(--tc,var(--ink))}
+.thgrp{margin-top:18px}
+.thgrp>h3{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:1.05rem}
+.thgrp>h3 i{width:12px;height:12px;border-radius:4px;background:var(--tc)}
 </style>
 </head>
 <body>
@@ -70,11 +116,34 @@ function contact(){
   </div>${fiche(FICHES.find(f=>f.id==='visite-demande'))}`;
 }
 
+const TYPES={loi:['⚖️','Texte de loi','Code du travail, lois et décrets : ce qui s\'impose'],reco:['🩺','Recommandation médicale','HAS, CNGOF, ESHRE : l\'état de la science, validé par des experts'],ref:['🔬','Organisme de référence','INRS, INCa : prévention et maintien en emploi'],pol:['🏛️','Politique publique','Rapports parlementaires et plans nationaux : des orientations, pas des droits'],pub:['ℹ️','Information publique','Service-public, Santé.fr, Vie-publique : explications officielles']};
+const typeSrc=f=>/Code du travail|Loi n°|décret/i.test(f.src)?'loi':/Rapport|Plan santé|Sénat/.test(f.src)?'pol':/HAS|CNGOF|ESHRE|GEMVi/.test(f.src)?'reco':/INRS|INCa/.test(f.src)?'ref':'pub';
+const stype=k=>`<span class="stype ${k}">${TYPES[k][0]} ${TYPES[k][1]}</span>`;
 function fiche(f,i){
-  return `<div class="card fiche" id="f-${f.id}"><div class="th">${esc(THEMES[f.th])}</div>
-    <h3>${i!=null?`<span class="n">${i+1}</span>`:''}${esc(f.t)}</h3><p>${esc(f.x)}</p>
-    <p class="src">Source : <a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.src)}</a> · vérifiée le ${fr(V)}</p>
-    ${f.revoir?`<p class="rev">À surveiller : ${esc(f.revoir)}</p>`:''}</div>`;
+  const k=typeSrc(f);
+  return `<article class="card fiche th-${f.th}" id="f-${f.id}"><span class="th">${esc(THEMES[f.th])}</span>
+    <h3>${i!=null?`<span class="n">${i+1}</span>`:''}<span>${esc(f.t)}</span></h3><p class="x">${esc(f.x)}</p>
+    ${f.revoir?`<p class="rev"><span aria-hidden="true">🔔</span><span><b>À surveiller :</b> ${esc(f.revoir)}</span></p>`:''}
+    <div class="srcbox">${stype(k)}<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.src)}</a>${f.url2?` · <a href="${esc(f.url2)}" target="_blank" rel="noopener">${esc(f.src2||'Autre source')}</a>`:''}<span class="d">vérifiée le ${fr(f.v||V)}</span></div></article>`;
+}
+let FILT='';
+function bases(){
+  const n={};FICHES.forEach(f=>{const k=typeSrc(f);n[k]=(n[k]||0)+1;});
+  return `<section class="card bases" aria-labelledby="h-bases"><div><p class="eyebrow">Transparence</p><h2 id="h-bases" style="font-size:1.4rem">Sur quoi se basent les réponses</h2></div>
+    <div class="flow">
+      <div><span class="k">1</span><b>Sources officielles</b>Code du travail, HAS, sociétés savantes, INRS, INCa, rapports et plans nationaux, service-public.</div>
+      <div><span class="k">2</span><b>${FICHES.length} fiches vérifiées</b>Chaque fait est reformulé en 2 à 4 phrases, sans rien ajouter, avec son lien et sa date.</div>
+      <div><span class="k">3</span><b>Recherche par mots-clés</b>Votre question est comparée aux fiches, dans votre navigateur. Rien n'est envoyé.</div>
+      <div><span class="k">4</span><b>Réponse citée</b>Seules les fiches trouvées s'affichent. ${IA_ACTIVE?'L\'IA rédige à partir d\'elles, en citant chacune.':'L\'IA reste désactivée tant que le jeu de test n\'est pas validé.'}</div>
+    </div>
+    <div class="types">${Object.entries(TYPES).filter(([k])=>n[k]).map(([k,[,,d]])=>`<div>${stype(k)}<b>${n[k]} fiche${n[k]>1?'s':''}</b>${d}</div>`).join('')}</div>
+    <p class="small muted">Fiches vérifiées le ${fr(V)}, à relire par le médecin du travail avant usage. Elles sont revues chaque année et à chaque nouvelle recommandation.</p></section>`;
+}
+function toutes(){
+  const th=Object.keys(THEMES).filter(k=>FICHES.some(f=>f.th===k));
+  return `<section class="grid" style="gap:10px" aria-labelledby="h-toutes"><div class="row"><h2 id="h-toutes" style="font-size:1.4rem">Toutes les fiches (${FICHES.length})</h2></div>
+    <div class="tfil" role="group" aria-label="Filtrer par thème"><button data-fil="" aria-pressed="${!FILT}">Tous les thèmes <span>${FICHES.length}</span></button>${th.map(k=>`<button class="th-${k}" data-fil="${k}" aria-pressed="${FILT===k}"><i></i>${esc(THEMES[k])} <span>${FICHES.filter(f=>f.th===k).length}</span></button>`).join('')}</div>
+    ${th.filter(k=>!FILT||FILT===k).map(k=>`<div class="thgrp th-${k}"><h3><i></i>${esc(THEMES[k])}</h3><div class="fiches">${FICHES.filter(f=>f.th===k).map(f=>fiche(f)).join('')}</div></div>`).join('')}</section>`;
 }
 /* Réponse IA : [n] → lien vers la fiche ; toute référence absente des fiches fournies est signalée */
 function rendreIA(t){
@@ -92,19 +161,19 @@ function vue(){
     <div class="chips">${EXEMPLES.map(e=>`<button type="button" data-ex="${esc(e)}">${esc(e)}</button>`).join('')}</div></div>
   ${Q?(TROUVE.length?(!IA_ACTIVE?`
     <p class="small"><a href="#contact">Parler à un professionnel de santé ↓</a></p>
-    <h3>Fiches vérifiées (${TROUVE.length})</h3>${TROUVE.map(fiche).join('')}${contact()}`:`
+    <h3>Fiches vérifiées (${TROUVE.length})</h3><div class="fiches">${TROUVE.map(fiche).join('')}</div>${contact()}`:`
     <div class="card rep"><div class="row"><b>Réponse rédigée</b><span class="sp"></span><button class="btn sm" id="ia" ${IA.etat?'disabled':''}>${IA.txt?'Rédiger à nouveau':'Rédiger une réponse avec l\'IA'}</button></div>
       ${IA.etat?`<p class="muted small">${esc(IA.etat)}</p>`:IA.txt?rendreIA(IA.txt):`<p class="muted small">L'IA (Mistral, hébergée dans l'Union européenne) reçoit votre question et les ${TROUVE.length} fiches ci-dessous, rien d'autre. Vous pouvez aussi lire les fiches directement.</p>`}</div>
 ${IA.etat==='Rédaction en cours…'?'':avis()}
-    <h3>Fiches trouvées (${TROUVE.length})</h3>${TROUVE.map(fiche).join('')}`)
+    <h3>Fiches trouvées (${TROUVE.length})</h3><div class="fiches">${TROUVE.map(fiche).join('')}</div>`)
     :`<div class="card"><p><b>Aucune fiche vérifiée ne répond à cette question.</b> Plutôt que d'inventer une réponse, l'assistant s'arrête là.</p><p class="muted small">Reformulez avec d'autres mots, parcourez toutes les fiches ci-dessous, ou parlez-en à un professionnel :</p></div>${contact()}`):''}
-  <details class="card tout"><summary>Toutes les fiches (${FICHES.length}), par thème</summary>
-    ${Object.entries(THEMES).map(([k,l])=>{const L=FICHES.filter(f=>f.th===k);return L.length?`<h3 style="margin:14px 0 8px">${esc(l)}</h3><div class="grid">${L.map(f=>fiche(f)).join('')}</div>`:'';}).join('')}
-    <p class="small muted" style="margin-top:10px">Fiches vérifiées le ${fr(V)}. Une fiche se met à jour dans <code>droits-data.js</code>, après relecture par le médecin du travail.</p></details>`;
+  ${bases()}
+  ${toutes()}`;
   $('#f').onsubmit=e=>{e.preventDefault();lancer($('#q').value);};
   app.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>lancer(b.dataset.ex));
   const bi=$('#ia'); if(bi) bi.onclick=rediger;
   app.querySelectorAll('[data-avis]').forEach(b=>b.onclick=()=>{AVIS=b.dataset.avis;vue();});
+  app.querySelectorAll('[data-fil]').forEach(b=>b.onclick=()=>{FILT=b.dataset.fil;const y=scrollY;vue();scrollTo(0,y);});
 }
 function lancer(q){Q=String(q||'').trim().slice(0,300);TROUVE=Q?chercher(Q,5):[];IA={txt:'',etat:''};AVIS='';vue();if(TROUVE.length&&IA_ACTIVE)rediger();}
 async function rediger(){

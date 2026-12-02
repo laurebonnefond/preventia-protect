@@ -109,6 +109,26 @@ body{background:var(--paper)}
 .feuille>summary .ty{margin-left:auto;font-size:12px;color:var(--muted);white-space:nowrap}
 .feuille[open]>summary{font-weight:700}
 .feuille .corps{display:grid;gap:8px;padding:2px 10px 12px;font-size:14.2px;line-height:1.6;max-width:85ch}
+
+/* Pictogrammes */
+.pic{width:18px;height:18px;flex:none}
+.pic .a{fill:currentColor;fill-opacity:.16}
+.st{display:inline-flex;align-items:center;gap:5px;font-weight:600}
+.st .pic{width:16px;height:16px}
+.st-loi{color:oklch(42% .09 255)}.st-reco{color:oklch(45% .12 150)}.st-ref{color:oklch(48% .11 50)}.st-pol{color:oklch(45% .1 300)}.st-pub{color:oklch(45% .03 258)}
+.types .st{font-weight:600}.types>span{display:inline-flex;align-items:center;gap:7px}.types .nb{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:99px;background:var(--card-2);color:var(--ink);font-size:12px}
+.srcline .st{font-weight:600;vertical-align:-3px}
+.fiche .th::before{display:none}
+.fiche .th .pic{width:16px;height:16px}
+.dossier>summary .tile{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:var(--tb);color:var(--tc);flex:none;transition:transform .2s}
+.dossier>summary .tile .pic{width:22px;height:22px}
+.dossier>summary:hover .tile{transform:scale(1.06)}
+.dossier>summary{padding:8px 14px 8px 8px}
+.dossier::before{top:27px}
+.feuille>summary .ty{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--card-2);margin-left:auto}
+.feuille>summary .ty .pic{width:16px;height:16px}
+.feuille>summary{align-items:center}
+.feuille::before{top:21px}
 </style>
 </head>
 <body>
@@ -162,13 +182,29 @@ function contact(){
   </div>${fiche(FICHES.find(f=>f.id==='visite-demande'))}`;
 }
 
+/* Pictogrammes au trait (24 × 24) : aplat léger + trait, dans la couleur du thème ou de la source */
+const P={
+  loi:'<path d="M12 4v16M7 20h10M5 7h14" /><path d="M7 7l-3 6a3 3 0 0 0 6 0zM17 7l-3 6a3 3 0 0 0 6 0z" class="a"/>',
+  reco:'<path d="M6 4v5a4 4 0 0 0 8 0V4" /><path d="M10 13v2a5 5 0 0 0 10 0v-1" /><circle cx="20" cy="12" r="2" class="a"/>',
+  ref:'<path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z" class="a"/><path d="M5 17a3 3 0 0 1 3-3h10M9 8h5" />',
+  pol:'<path d="M4 9l8-5 8 5z" class="a"/><path d="M6 10v7M10 10v7M14 10v7M18 10v7M4 20h16" />',
+  pub:'<circle cx="12" cy="12" r="8.5" class="a"/><path d="M12 11v5M12 8h.01" />',
+  sst:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" class="a"/><path d="M8 12h2l1.5-3 2 5 1.5-2h2" />',
+  amenag:'<rect x="4" y="5" width="16" height="9" rx="1.5" class="a"/><path d="M9 18h6M12 14v4M8 21h8" />',
+  droits:'<path d="M7 3h7l4 4v14H7z" class="a"/><path d="M14 3v4h4M10 12h5M10 16h5" />',
+  grossesse:'<path d="M10 3h4v2.2h-4z"/><path d="M9.4 5.2h5.2l.9 2.3H8.5z"/><path d="M9 7.5h6a1 1 0 0 1 1 1V19a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V8.5a1 1 0 0 1 1-1z" class="a"/><path d="M11 12h2M11 15h2M11 18h2"/>',
+  endo:'<rect x="4" y="5" width="16" height="15" rx="2" class="a"/><path d="M4 10h16M8 3v4M16 3v4" /><path d="M12 12.5c-1.2 1.6-1.8 2.6-1.8 3.4a1.8 1.8 0 0 0 3.6 0c0-.8-.6-1.8-1.8-3.4z" />',
+  meno:'<path d="M14 4.5a7.5 7.5 0 1 0 5.5 12.6A6 6 0 0 1 14 4.5z" class="a"/><path d="M18 3v3M16.5 4.5h3" />',
+  sein:'<path d="M12 3.5c-2.2 0-3.5 1.6-3.5 3.6 0 2.3 1.6 4 3.5 6.4 1.9-2.4 3.5-4.1 3.5-6.4 0-2-1.3-3.6-3.5-3.6z" class="a"/><path d="M12 13.5 7.5 20.5M12 13.5l4.5 7" />'
+};
+const pic=(k,c='')=>`<svg class="pic ${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[k]||''}</svg>`;
 const TYPES={loi:['⚖️','Texte de loi','Code du travail, lois et décrets : ce qui s\'impose'],reco:['🩺','Recommandation médicale','HAS, CNGOF, ESHRE : l\'état de la science, validé par des experts'],ref:['🔬','Organisme de référence','INRS, INCa : prévention et maintien en emploi'],pol:['🏛️','Politique publique','Rapports parlementaires et plans nationaux : des orientations, pas des droits'],pub:['ℹ️','Information publique','Service-public, Santé.fr, Vie-publique : explications officielles']};
 const typeSrc=f=>/Code du travail|Loi n°|décret/i.test(f.src)?'loi':/Rapport|Plan santé|Sénat/.test(f.src)?'pol':/HAS|CNGOF|ESHRE|GEMVi/.test(f.src)?'reco':/INRS|INCa/.test(f.src)?'ref':'pub';
-const stype=k=>`${TYPES[k][0]} ${TYPES[k][1]}`;
+const stype=k=>`<span class="st st-${k}">${pic(k)}${TYPES[k][1]}</span>`;
 const srcline=f=>`<p class="srcline">${stype(typeSrc(f))} · <a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.src)}</a>${f.url2?` · <a href="${esc(f.url2)}" target="_blank" rel="noopener">${esc(f.src2||'Autre source')}</a>`:''} · vérifiée le ${fr(f.v||V)}</p>`;
 const rev=f=>f.revoir?`<p class="rev"><b>À surveiller :</b> ${esc(f.revoir)}</p>`:'';
 function fiche(f,i){
-  return `<article class="fiche th-${f.th}" id="f-${f.id}"><span class="th">${esc(THEMES[f.th])}</span>
+  return `<article class="fiche th-${f.th}" id="f-${f.id}"><span class="th">${pic(f.th)}${esc(THEMES[f.th])}</span>
     <h3>${i!=null?`<span class="n">${i+1}</span>`:''}<span>${esc(f.t)}</span></h3><p class="x">${esc(f.x)}</p>${rev(f)}${srcline(f)}</article>`;
 }
 let FILT='';
@@ -181,15 +217,15 @@ function bases(){
       <div><span class="k">3</span><b>Recherche par mots-clés</b>Votre question est comparée aux fiches, dans votre navigateur. Rien n'est envoyé.</div>
       <div><span class="k">4</span><b>Réponse citée</b>Seules les fiches trouvées s'affichent. ${IA_ACTIVE?'L\'IA rédige à partir d\'elles, en citant chacune.':'L\'IA reste désactivée tant que le jeu de test n\'est pas validé.'}</div>
     </div>
-    <div class="types">${Object.entries(TYPES).filter(([k])=>n[k]).map(([k,[,,d]])=>`<span title="${esc(d)}">${stype(k)} : <b>${n[k]}</b></span>`).join('')}</div>
+    <div class="types">${Object.entries(TYPES).filter(([k])=>n[k]).map(([k,[,,d]])=>`<span title="${esc(d)}">${stype(k)}<b class="nb">${n[k]}</b></span>`).join('')}</div>
     <p class="small muted">Fiches vérifiées le ${fr(V)}, à relire par le médecin du travail avant usage. Elles sont revues chaque année et à chaque nouvelle recommandation.</p></section>`;
 }
 function toutes(){
   const th=Object.keys(THEMES).filter(k=>FICHES.some(f=>f.th===k));
   return `<section class="arbre" aria-labelledby="h-toutes"><h2 id="h-toutes" style="font-size:1.4rem;margin-bottom:6px">Toutes les fiches, par thème</h2>
     <span class="racine"><i></i>${FICHES.length} fiches vérifiées</span>
-    <div class="branches">${th.map((k,j)=>{const L=FICHES.filter(f=>f.th===k);return `<details class="dossier th-${k}"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4l2 2h9A1.5 1.5 0 0 1 21 9.5v8A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z" fill="currentColor" fill-opacity=".14"/></svg>${esc(THEMES[k])}<span class="c">${L.length} fiche${L.length>1?'s':''}</span></summary>
-      <div class="feuilles">${L.map(f=>`<details class="feuille" id="t-${f.id}"><summary><span>${esc(f.t)}</span><span class="ty">${TYPES[typeSrc(f)][0]}</span></summary><div class="corps"><p>${esc(f.x)}</p>${rev(f)}${srcline(f)}</div></details>`).join('')}</div></details>`;}).join('')}</div></section>`;
+    <div class="branches">${th.map((k,j)=>{const L=FICHES.filter(f=>f.th===k);return `<details class="dossier th-${k}"><summary><span class="tile">${pic(k)}</span>${esc(THEMES[k])}<span class="c">${L.length} fiche${L.length>1?'s':''}</span></summary>
+      <div class="feuilles">${L.map(f=>`<details class="feuille" id="t-${f.id}"><summary><span>${esc(f.t)}</span><span class="ty st-${typeSrc(f)}" title="${TYPES[typeSrc(f)][1]}">${pic(typeSrc(f))}</span></summary><div class="corps"><p>${esc(f.x)}</p>${rev(f)}${srcline(f)}</div></details>`).join('')}</div></details>`;}).join('')}</div></section>`;
 }
 /* Réponse IA : [n] → lien vers la fiche ; toute référence absente des fiches fournies est signalée */
 function rendreIA(t){

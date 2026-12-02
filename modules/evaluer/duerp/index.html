@@ -18,6 +18,35 @@ body{font-family:'DM Sans',system-ui,sans-serif;background:#f1f5f9;color:#1e293b
 button{font-family:inherit;cursor:pointer}
 input,select,textarea{font-family:inherit;font-size:13px;padding:7px 10px;border:1px solid #cbd5e1;border-radius:8px;width:100%;box-sizing:border-box}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 2px rgba(15,118,110,.15)}
+/* ═══ Bandeau ═══ */
+.hdr{position:relative;color:white;background:radial-gradient(900px 220px at 85% -40%,rgba(45,212,191,.35),transparent 60%),radial-gradient(600px 200px at 10% 140%,rgba(15,118,110,.45),transparent 60%),linear-gradient(120deg,#0a1830 0%,#0c1e3c 45%,#0d3b4a 100%);border-bottom:1px solid rgba(255,255,255,.06)}
+.hdr::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:18px 18px;mask-image:linear-gradient(90deg,transparent 40%,#000);-webkit-mask-image:linear-gradient(90deg,transparent 40%,#000);pointer-events:none}
+.hdr-in{position:relative;z-index:1;max-width:1400px;margin:0 auto;padding:16px 16px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.hdr-brand{display:flex;align-items:center;gap:14px;color:white;text-decoration:none}
+.hdr-logo{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#2dd4bf,#0f766e);box-shadow:0 6px 18px rgba(45,212,191,.35),inset 0 1px 0 rgba(255,255,255,.35)}
+.hdr-eyebrow{font-size:11px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:#99f6e4;opacity:.85}
+.hdr-eyebrow span{opacity:.5;margin:0 4px}
+.hdr-title{font-family:'DM Serif Display',serif;font-size:26px;line-height:1.1;letter-spacing:.2px}
+.hdr-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hdr-ent{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);margin-right:4px}
+.hdr-stat{font-size:12.5px;color:#cbd5e1;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.05)}
+.hdr-stat b{color:white;font-size:14px;margin-right:2px}
+.hdr-stat.hot{background:rgba(220,38,38,.22);color:#fecaca}
+.hdr-btn{display:inline-flex;align-items:center;gap:8px;border:none;border-radius:10px;padding:10px 16px;font-size:13px;font-weight:700;background:white;color:#0c1e3c;box-shadow:0 4px 14px rgba(0,0,0,.25);transition:transform .12s,box-shadow .12s}
+.hdr-btn:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.hdr-btn.ghost{background:rgba(255,255,255,.08);color:white;border:1px solid rgba(255,255,255,.18);box-shadow:none;padding:9px 11px}
+/* ═══ Onglets ═══ */
+.tabs{background:white;border-bottom:1px solid #e2e8f0;box-shadow:0 1px 2px rgba(12,30,60,.04);position:sticky;top:0;z-index:20}
+.tabs-in{max-width:1400px;margin:0 auto;padding:8px 16px 0;display:flex;gap:6px;overflow-x:auto}
+.tgrp{display:flex;flex-direction:column;padding:0 8px;border-left:1px solid #eef2f7}
+.tgrp:first-child{border-left:none;padding-left:0}
+.tgrp-l{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#94a3b8;padding:0 10px 2px}
+.tgrp-items{display:flex}
+.tab{position:relative;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;border:none;background:transparent;padding:9px 12px 12px;font-size:13.5px;font-weight:500;color:#64748b;border-radius:8px 8px 0 0;transition:color .12s,background .12s}
+.tab:hover{color:#0f172a;background:#f8fafc}
+.tab.on{color:#0f766e;font-weight:700}
+.tab.on::after{content:"";position:absolute;left:10px;right:10px;bottom:0;height:3px;border-radius:3px 3px 0 0;background:linear-gradient(90deg,#14b8a6,#0f766e)}
+.tab-n{min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#f59e0b;color:white;font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
 /* ═══ Tableau d'évaluation (lisibilité) ═══ */
 .dt{width:100%;border-collapse:separate;border-spacing:0;background:white;border-radius:14px;overflow:hidden;box-shadow:0 1px 4px rgba(12,30,60,.08)}
 .dt thead th{background:var(--navy);color:white;font-size:12.5px;font-weight:600;padding:14px 12px;text-align:center;line-height:1.3;position:sticky;top:0;z-index:1}
@@ -124,6 +153,24 @@ function matCell(g,f){const s=g*f;if(s>=12)return"#dc2626";if(s>=8)return"#f59e0
 function load(){try{return JSON.parse(localStorage.getItem(LS_KEY))||{uts:[],risques:[],entreprise:{nom:"",siret:"",effectif:"",secteur:"",redacteur:"",date:today()}}}catch{return{uts:[],risques:[],entreprise:{nom:"",siret:"",effectif:"",secteur:"",redacteur:"",date:today()}}}}
 function save(d){localStorage.setItem(LS_KEY,JSON.stringify(d))}
 
+/* ═══ ICÔNES (trait, même famille partout) ═══ */
+const ICO={
+  shield:"M12 2l8 3v6c0 5-3.5 9.5-8 11-4.5-1.5-8-6-8-11V5zM8.5 12l2.5 2.5 4.5-5",
+  dash:"M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z",
+  inbox:"M22 12h-6l-2 3h-4l-2-3H2M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z",
+  building:"M3 21h18M5 21V7l7-4 7 4v14M9 9h1M9 13h1M14 9h1M14 13h1M10 21v-4h4v4",
+  users:"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8",
+  alert:"M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01",
+  grid:"M3 3h18v18H3zM3 9h18M3 15h18M9 3v18M15 3v18",
+  chart:"M3 3v18h18M7 14l4-4 4 4 5-5",
+  scale:"M12 3v18M8 21h8M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z",
+  check:"M9 2h6v4H9zM16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M9 14l2 2 4-4",
+  spark:"M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z",
+  download:"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3",
+  print:"M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v8H6z",
+};
+function Ico({n,s=18}){return<svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" style={{flexShrink:0}}><path d={ICO[n]}/></svg>}
+
 /* ═══ APP ═══ */
 function App(){
   const[data,setData]=useState(load);
@@ -131,34 +178,45 @@ function App(){
   const[selUT,setSelUT]=useState(null);
   const[props,refreshProps]=usePropositions();
   const update=(fn)=>{setData(prev=>{const next={...prev};fn(next);save(next);return next})};
-  const tabs=[
-    {k:"dashboard",l:"📊 Tableau de bord"},
-    {k:"avalider",l:`📥 À valider${props.length?" ("+props.length+")":""}`},
-    {k:"entreprise",l:"🏢 Entreprise"},
-    {k:"uts",l:"🏭 Unités de travail"},
-    {k:"risques",l:"⚠️ Évaluation"},
-    {k:"grille",l:"📐 Grille de cotation"},
-    {k:"matrice",l:"📈 Matrice"},
-    {k:"genre",l:"👥 Lecture sexuée"},
-    {k:"papripact",l:"📋 PAPRIPACT"},
-    {k:"ia",l:"🤖 Assistant IA"},
+  const nbProps=props.length;
+  /* Onglets regroupés en 3 étapes : préparer → évaluer → agir */
+  const groupes=[
+    {g:"Préparer",items:[{k:"dashboard",l:"Tableau de bord",i:"dash"},{k:"avalider",l:"À valider",i:"inbox",n:nbProps},{k:"entreprise",l:"Entreprise",i:"building"},{k:"uts",l:"Unités de travail",i:"users"}]},
+    {g:"Évaluer",items:[{k:"risques",l:"Évaluation",i:"alert"},{k:"grille",l:"Grille de cotation",i:"grid"},{k:"matrice",l:"Matrice",i:"chart"},{k:"genre",l:"Lecture sexuée",i:"scale"}]},
+    {g:"Agir",items:[{k:"papripact",l:"PAPRIPACT",i:"check"},{k:"ia",l:"Assistant IA",i:"spark"}]},
   ];
+  const nbR=data.risques.length,nbP1=data.risques.filter(r=>prio(calcScore(r.gravite,r.frequence,r.maitrise),r.gravite).n===1).length;
 
   return(<div style={{minHeight:"100vh",background:"#f1f5f9"}}>
-    <header className="noP" style={{background:"linear-gradient(135deg,#0c1e3c,#0f766e)",color:"white",padding:"0 16px"}}>
-      <div style={{maxWidth:1200,margin:"0 auto",display:"flex",alignItems:"center",justifyContent:"space-between",padding:"10px 0"}}>
-        <a href="../../../index.html" style={{display:"flex",alignItems:"center",gap:8,color:"white",textDecoration:"none"}}>
-          <div style={{width:34,height:34,borderRadius:9,background:"rgba(255,255,255,.15)",display:"flex",alignItems:"center",justifyContent:"center",fontSize:17}}>📝</div>
-          <div><div className="sf" style={{fontSize:17}}>PréventIA DUERP</div><div style={{fontSize:8,opacity:.6,letterSpacing:1.5,textTransform:"uppercase"}}>Aide au Document Unique</div></div>
+    <header className="noP hdr">
+      <div className="hdr-in">
+        <a href="../../../index.html" className="hdr-brand" title="Retour à PréventIA Protect">
+          <div className="hdr-logo"><Ico n="shield" s={22}/></div>
+          <div>
+            <div className="hdr-eyebrow">PréventIA Protect <span>›</span> Évaluer</div>
+            <div className="hdr-title">Document unique</div>
+          </div>
         </a>
-        <button onClick={()=>exportWord(data)} className="noP" style={{padding:"7px 14px",border:"none",borderRadius:8,background:"rgba(255,255,255,.15)",color:"white",fontSize:11,fontWeight:600}}>📝 Export Word</button>
+        <div className="hdr-right">
+          {data.entreprise.nom&&<div className="hdr-ent"><Ico n="building" s={14}/>{data.entreprise.nom}</div>}
+          <div className="hdr-stat"><b>{data.uts.length}</b> unité{data.uts.length>1?"s":""}</div>
+          <div className="hdr-stat"><b>{nbR}</b> risque{nbR>1?"s":""}</div>
+          {nbP1>0&&<div className="hdr-stat hot"><b>{nbP1}</b> P1</div>}
+          <button onClick={()=>window.print()} className="hdr-btn ghost" title="Imprimer"><Ico n="print" s={16}/></button>
+          <button onClick={()=>exportWord(data)} className="hdr-btn"><Ico n="download" s={16}/>Export Word</button>
+        </div>
       </div>
     </header>
-    <div className="tabs noP" style={{background:"white",borderBottom:"1px solid #e2e8f0",overflowX:"auto",whiteSpace:"nowrap"}}>
-      <div style={{maxWidth:1400,margin:"0 auto",display:"flex",gap:0}}>
-        {tabs.map(t=><button key={t.k} onClick={()=>setTab(t.k)} style={{padding:"12px 16px",border:"none",background:"transparent",fontSize:13,fontWeight:tab===t.k?700:400,color:tab===t.k?"var(--teal)":"#64748b",borderBottom:tab===t.k?"2px solid var(--teal)":"2px solid transparent"}}>{t.l}</button>)}
+    <nav className="tabs noP">
+      <div className="tabs-in">
+        {groupes.map((G,gi)=><div key={G.g} className="tgrp">
+          <span className="tgrp-l">{gi+1}. {G.g}</span>
+          <div className="tgrp-items">{G.items.map(t=><button key={t.k} onClick={()=>setTab(t.k)} className={"tab"+(tab===t.k?" on":"")}>
+            <Ico n={t.i} s={16}/>{t.l}{t.n?<span className="tab-n">{t.n}</span>:null}
+          </button>)}</div>
+        </div>)}
       </div>
-    </div>
+    </nav>
     <main style={{maxWidth:1400,margin:"0 auto",padding:"16px"}}>
       {props.length>0&&tab!=="avalider"&&<div className="noP" style={{background:"#fef3c7",border:"1px solid #f59e0b",borderRadius:10,padding:"8px 14px",marginBottom:12,fontSize:12,display:"flex",gap:10,alignItems:"center",flexWrap:"wrap"}}><span>📥 <b>{props.length} risque{props.length>1?"s":""} proposé{props.length>1?"s":""}</b> par d'autres modules ({[...new Set(props.map(p=>p.source.label))].join(", ")}) attend{props.length>1?"ent":""} votre validation.</span><Btn small c="#b45309" onClick={()=>setTab("avalider")}>Voir</Btn></div>}
       {tab==="dashboard"&&<Dashboard data={data}/>}
@@ -225,7 +283,7 @@ function Entreprise({data,update}){
   const set=(k,v)=>update(d=>{d.entreprise[k]=v});
   const fields=[["nom","Raison sociale *"],["siret","SIRET"],["effectif","Effectif"],["secteur","Secteur / NAF"],["redacteur","Rédacteur·rice du DUERP"],["date","Date de rédaction","date"]];
   return(<div>
-    <h2 className="sf" style={{fontSize:20,marginBottom:12}}>🏢 Informations entreprise</h2>
+    <h2 className="sf" style={{fontSize:20,marginBottom:12}}>Informations entreprise</h2>
     <Card>
       <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:12}}>
         {fields.map(([k,l,t])=><label key={k} style={{display:"block"}}><span style={{fontSize:11,fontWeight:600,color:"#475569"}}>{l}</span><input type={t||"text"} value={e[k]||""} onChange={ev=>set(k,ev.target.value)} style={{marginTop:3}}/></label>)}
@@ -255,7 +313,7 @@ function UTs({data,update,onSelect}){
   function handleDel(id){if(confirm("Supprimer cette UT et tous ses risques ?")){update(d=>{d.uts=d.uts.filter(u=>u.id!==id);d.risques=d.risques.filter(r=>r.utId!==id)})}}
   return(<div>
     <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:12}}>
-      <h2 className="sf" style={{fontSize:20}}>🏭 Unités de travail ({data.uts.length})</h2>
+      <h2 className="sf" style={{fontSize:20}}>Unités de travail ({data.uts.length})</h2>
       <Btn onClick={()=>{setForm(UT0);setEditId(null);setShow(true)}} c="var(--teal)">+ Ajouter une UT</Btn>
     </div>
     {show&&<Card mb={12}>
@@ -324,7 +382,7 @@ function Risques({data,update,selUT,setSelUT}){
 
   const orphelins=data.risques.filter(r=>!data.uts.some(u=>u.id===r.utId));
   if(!selUT)return(<div>
-    <h2 className="sf" style={{fontSize:20,marginBottom:12}}>⚠️ Évaluation des risques</h2>
+    <h2 className="sf" style={{fontSize:20,marginBottom:12}}>Évaluation des risques</h2>
     {orphelins.length>0&&<Card mb={12}><p style={{fontSize:12,color:"#991b1b"}}>⚠️ {orphelins.length} risque(s) ne sont rattachés à aucune unité de travail (ancien import IA) : {orphelins.map(r=>r.danger).join(", ")}.</p>
       <div style={{display:"flex",gap:8,flexWrap:"wrap",marginTop:8,alignItems:"center"}}>
         {data.uts.map(u=><Btn key={u.id} small c="var(--teal)" outline onClick={()=>update(d=>{d.risques.forEach(r=>{if(!d.uts.some(x=>x.id===r.utId))r.utId=u.id})})}>Rattacher à « {u.nom} »</Btn>)}
@@ -429,7 +487,7 @@ const ibtn={border:"none",background:"#f1f5f9",borderRadius:5,padding:"3px 6px",
 function Matrice({data}){
   const risques=data.risques;
   return(<div>
-    <h2 className="sf" style={{fontSize:20,marginBottom:12}}>📈 Matrice de criticité</h2>
+    <h2 className="sf" style={{fontSize:20,marginBottom:12}}>Matrice de criticité</h2>
     <Card><MiniMatrice risques={risques} full/></Card>
     <Card mt={12} title="📊 Répartition par catégorie">
       {CATEGORIES.map(cat=>{
@@ -514,7 +572,7 @@ function AValider({data,update,props,refresh}){
   const sources=[...new Set(props.map(p=>p.source.label))];
   if(!window.PPDuerp)return<Card><p style={{padding:16,color:"#991b1b"}}>Passerelle indisponible : rechargez la page.</p></Card>;
   return(<div>
-    <h2 className="sf" style={{fontSize:20,marginBottom:4}}>📥 Propositions à valider</h2>
+    <h2 className="sf" style={{fontSize:20,marginBottom:4}}>Propositions à valider</h2>
     <p style={{fontSize:12,color:"#64748b",marginBottom:12,maxWidth:760}}>Les autres modules (évaluation RPS, risque chimique, cartographie) proposent des risques déjà cotés, avec des actions. Rien n'entre dans le Document Unique sans votre validation : choisissez l'unité de travail, ajoutez, puis complétez responsables et échéances dans le PAPRIPACT.</p>
     {props.length===0?<Card><p style={{color:"#64748b",textAlign:"center",padding:16}}>Aucune proposition en attente. Utilisez « Envoyer au DUERP » depuis l'évaluation RPS (synthèse), le risque chimique (onglet Évaluation) ou la cartographie (synthèse).</p></Card>:<>
     {manquantes.length>0&&<Card mb={12}><div style={{padding:12,display:"flex",gap:8,alignItems:"center",flexWrap:"wrap",fontSize:12}}>
@@ -579,7 +637,7 @@ function Papripact({data,update}){
   function delAction(rId,aIdx){update(d=>{const r=d.risques.find(x=>x.id===rId);if(r?.actions)r.actions.splice(aIdx,1)})}
 
   return(<div>
-    <h2 className="sf" style={{fontSize:20,marginBottom:12}}>📋 PAPRIPACT — Plan d'actions</h2>
+    <h2 className="sf" style={{fontSize:20,marginBottom:12}}>PAPRIPACT — Plan d'actions</h2>
     <p style={{fontSize:11,color:"#64748b",marginBottom:12}}>Programme Annuel de Prévention des Risques Professionnels et d'Amélioration des Conditions de Travail (obligatoire à partir de 50 salariés — Art. L4121-3-1). En dessous de 50 salariés, la liste des actions de prévention est consignée dans le DUERP.</p>
 
     {actForm&&<Card mb={12}>
@@ -702,7 +760,7 @@ Sinon, réponds normalement en texte.`,
   ];
 
   return(<div>
-    <h2 className="sf" style={{fontSize:20,marginBottom:12}}>🤖 Assistant IA — DUERP</h2>
+    <h2 className="sf" style={{fontSize:20,marginBottom:12}}>Assistant IA — DUERP</h2>
     <div style={{display:"flex",gap:12,flexWrap:"wrap"}}>
       <div style={{flex:1,minWidth:300}}>
         <Card>
@@ -894,8 +952,8 @@ function Grille(){
   const PR=[{s:"≥ 10",p:prio0(12),del:"Action immédiate : arrêt ou mesure provisoire sans attendre"},{s:"6 à 9",p:prio0(6),del:"Action à court terme (moins de 3 mois)"},{s:"3 à 5",p:prio0(3),del:"Action à moyen terme (dans l'année)"},{s:"1 à 2",p:prio0(1),del:"Surveillance : maintenir et vérifier les mesures existantes"}];
   return(<div>
     <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-end",flexWrap:"wrap",gap:8,marginBottom:14}}>
-      <div><h2 className="sf" style={{fontSize:24}}>📐 Grille de cotation</h2><p style={{color:"#64748b"}}>Comment est calculée la criticité de chaque risque, en 3 critères.</p></div>
-      <Btn onClick={()=>window.print()} c="var(--navy)" outline>🖨️ Imprimer la grille</Btn>
+      <div><h2 className="sf" style={{fontSize:24}}>Grille de cotation</h2><p style={{color:"#64748b"}}>Comment est calculée la criticité de chaque risque, en 3 critères.</p></div>
+      <Btn onClick={()=>window.print()} c="var(--navy)" outline><span style={{display:"inline-flex",alignItems:"center",gap:6}}><Ico n="print" s={15}/>Imprimer la grille</span></Btn>
     </div>
     {/* Formule, en ligne de gauche à droite */}
     <div style={{display:"flex",alignItems:"center",justifyContent:"center",gap:10,flexWrap:"wrap",background:"white",borderRadius:14,padding:"18px 12px",boxShadow:"0 1px 4px rgba(12,30,60,.08)",marginBottom:14,fontSize:15,fontWeight:700}}>
@@ -942,7 +1000,7 @@ function LectureSexuee({data,onSelect}){
     </div>})}
   </Card>;
   return(<div>
-    <h2 className="sf" style={{fontSize:24}}>👥 Lecture sexuée du Document Unique</h2>
+    <h2 className="sf" style={{fontSize:24}}>Lecture sexuée du Document Unique</h2>
     <p style={{color:"#64748b",marginBottom:14,maxWidth:820}}>Le Code du travail demande que l'évaluation tienne compte de l'impact différencié de l'exposition selon le sexe (Art. L4121-3). Cette page rassemble ce qui a été repéré, unité par unité.</p>
     <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(180px,1fr))",gap:10,marginBottom:14}}>
       {[["Analyse sexuée faite",pct+" %",pct===100?"#16a34a":"#b45309"],["🚺 Femmes plus exposées",fem.length,"#9d174d"],["🚹 Hommes plus exposés",hom.length,"#1e40af"],["🤰 Vigilance grossesse",gros.length,"#be123c"],["❔ Risques non analysés",na.length,"#64748b"]].map(([l,v,c],i)=>

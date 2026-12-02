@@ -120,12 +120,56 @@ window.DROITS = (function () {
       x: "L'Institut national du cancer (INCa) décrit les dispositifs pour se maintenir ou revenir au travail pendant et après un cancer : visite de pré-reprise avec le médecin du travail pendant l'arrêt, temps partiel thérapeutique, aménagements de poste, RQTH. Il conseille de préparer la reprise suffisamment tôt.",
       src: 'INCa, « Maintien et retour à l\'emploi pendant et après un cancer », avril 2024', url: 'https://cancer.fr/content/download/42149/file/Fiche-MG-FICHEMGEMPLOI24-@.pdf?version=5',
       k: 'cancer sein reprise retour travail apres traitement pre-reprise temps partiel therapeutique fatigue' }
+    ,
+    /* ── Ajouts du 02/12/2026 (vérifiés sur code.travail.gouv.fr, service-public, Légifrance) ── */
+    { id: 'nuit-grossesse', th: 'grossesse', t: 'Travail de nuit pendant la grossesse : passer en poste de jour',
+      x: "La salariée enceinte (grossesse médicalement constatée) ou qui vient d'accoucher et qui travaille de nuit est affectée, à sa demande, à un poste de jour pendant la grossesse et le congé postnatal. Le médecin du travail peut aussi le demander s'il estime le poste de nuit incompatible avec son état. Ce changement ne doit pas entraîner de baisse de rémunération.",
+      src: 'Code du travail, art. L1225-9 ; fiche Service-public', url: 'https://code.travail.gouv.fr/code-du-travail/l1225-9', v: '2026-12-02',
+      k: 'nuit travail de nuit poste de jour enceinte grossesse horaires decales changement affectation remuneration' },
+    { id: 'repos-allonge', th: 'grossesse', t: 'Pouvoir se reposer allongée au travail',
+      x: "Les femmes enceintes ou qui allaitent doivent pouvoir se reposer en position allongée, dans des conditions appropriées, indépendamment des temps prévus pour l'allaitement.",
+      src: 'Code du travail, art. R4152-2', url: 'https://code.travail.gouv.fr/code-du-travail/r4152-2', v: '2026-12-02',
+      k: 'repos allongee pause fatigue enceinte allaitement local salle de repos siege' },
+    { id: 'conge-patho', th: 'grossesse', t: 'Le congé pathologique lié à la grossesse',
+      x: "Lorsqu'un état pathologique résultant de la grossesse ou de l'accouchement est attesté par un certificat médical, le congé de maternité est augmenté de la durée de cet état, dans la limite de deux semaines avant la date présumée de l'accouchement et de quatre semaines après.",
+      src: 'Code du travail, art. L1225-21', url: 'https://code.travail.gouv.fr/code-du-travail/l1225-21', v: '2026-12-02',
+      revoir: "un allongement du congé pathologique prénatal à trois semaines a été annoncé ; vérifier le texte applicable aux salariées avant usage",
+      k: 'conge pathologique prenatal postnatal arret grossesse complication certificat medical maternite prolongation' },
+    { id: 'licenciement-grossesse', th: 'grossesse', t: 'Protection contre le licenciement pendant la grossesse et après',
+      x: "L'employeur ne peut pas rompre le contrat d'une salariée en état de grossesse médicalement constaté, ni pendant son congé de maternité, ni pendant les 10 semaines qui suivent (allongées des congés payés pris juste après), sauf faute grave sans lien avec la grossesse ou impossibilité de maintenir le contrat pour un motif qui lui est étranger. Pendant le congé de maternité lui-même, la rupture ne peut ni prendre effet ni être notifiée.",
+      src: 'Code du travail, art. L1225-4 ; fiche Service-public F2856', url: 'https://code.travail.gouv.fr/code-du-travail/l1225-4', v: '2026-12-02',
+      k: 'licenciement protection grossesse maternite enceinte rupture contrat 10 semaines faute grave' },
+    { id: 'mi-carriere', th: 'sst', t: 'La visite médicale de mi-carrière, vers 45 ans',
+      x: "Chaque salarié est examiné lors d'une visite de mi-carrière, à l'échéance fixée par accord de branche ou, à défaut, l'année de ses 45 ans. Elle vérifie l'adéquation entre le poste et l'état de santé, évalue les risques de désinsertion professionnelle et sensibilise aux enjeux du vieillissement au travail. Elle peut être réalisée par le médecin du travail ou un infirmier en pratique avancée. Le Plan santé au travail 2026-2030 prévoit d'y aborder la ménopause.",
+      src: 'Code du travail, art. L4624-2-2', url: 'https://code.travail.gouv.fr/code-du-travail/l4624-2-2', v: '2026-12-02',
+      k: 'visite mi carriere 45 ans medecin du travail menopause vieillissement desinsertion professionnelle' },
+    { id: 'rdv-liaison', th: 'sst', t: 'Le rendez-vous de liaison pendant un arrêt de plus de 30 jours',
+      x: "Pendant un arrêt de travail de plus de 30 jours, continu ou discontinu, un rendez-vous de liaison peut être organisé entre la salariée et l'employeur, en associant le service de prévention et de santé au travail. Ce n'est pas un rendez-vous médical : il sert à garder le lien et à informer sur la visite de pré-reprise et les aménagements possibles. La salariée peut le refuser sans conséquence.",
+      src: 'Code du travail, art. L1226-1-3 et D1226-8-1', url: 'https://code.travail.gouv.fr/code-du-travail/l1226-1-3', v: '2026-12-02',
+      k: 'rendez vous de liaison arret long maladie 30 jours retour employeur lien reprise' },
+    { id: 'teletravail-aidant', th: 'amenag', t: 'Télétravail : un refus doit être motivé pour les aidants et les travailleurs handicapés',
+      x: "Lorsqu'un travailleur handicapé, ou un salarié aidant d'un enfant, d'un parent ou d'un proche, demande à télétravailler, l'employeur qui refuse doit motiver sa décision. L'accord ou la charte de télétravail doit préciser les modalités d'accès des salariés aidants. Ce n'est pas un droit automatique au télétravail.",
+      src: 'Code du travail, art. L1222-9', url: 'https://code.travail.gouv.fr/code-du-travail/l1222-9', v: '2026-12-02',
+      k: 'teletravail aidant proche handicap rqth refus motive domicile amenagement' },
+    { id: 'proche-aidant', th: 'droits', t: 'Le congé de proche aidant et son allocation',
+      x: "Un salarié qui aide un proche handicapé ou en perte d'autonomie peut prendre un congé de proche aidant : à défaut d'accord collectif, 3 mois au plus, renouvelable dans la limite d'un an sur toute la carrière, en continu, fractionné ou à temps partiel. Le congé n'est pas rémunéré par l'employeur, mais l'allocation journalière du proche aidant (AJPA), versée par la CAF ou la MSA, l'indemnise dans la limite de 66 jours. Des collègues peuvent aussi lui donner des jours de repos.",
+      src: 'Code du travail, art. L3142-16 et L3142-25-1 ; Service-public F16920', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F16920', v: '2026-12-02',
+      k: 'proche aidant aidante conge ajpa allocation caf parent enfant handicap perte autonomie don de jours repit' },
+    { id: 'duerp-sexe', th: 'amenag', t: "Évaluer les risques en tenant compte des différences entre femmes et hommes",
+      x: "L'évaluation des risques professionnels, consignée dans le document unique (DUERP), doit tenir compte de l'impact différencié de l'exposition au risque en fonction du sexe. Le CSE est consulté sur le document unique et ses mises à jour ; le service de prévention et de santé au travail y contribue.",
+      src: 'Code du travail, art. L4121-3', url: 'https://code.travail.gouv.fr/code-du-travail/l4121-3', v: '2026-12-02',
+      k: 'duerp document unique evaluation risques femmes hommes sexe differencie egalite cse prevention' },
+    { id: 'vsst', th: 'droits', t: 'Harcèlement sexuel et agissements sexistes au travail',
+      x: "Aucun salarié ne doit subir de harcèlement sexuel. L'agissement sexiste, défini comme tout agissement lié au sexe portant atteinte à la dignité ou créant un environnement hostile, est interdit, même sans répétition. Toute entreprise dotée d'un CSE a un référent harcèlement sexuel et agissements sexistes parmi ses élus ; à partir de 250 salariés, l'employeur en désigne un aussi. Le médecin du travail et l'inspection du travail peuvent être saisis.",
+      src: 'Code du travail, art. L1153-1, L1142-2-1, L2314-1 et L1153-5-1 ; INRS', url: 'https://www.inrs.fr/risques/harcelements-sexuel-agissements-sexistes/reglementation.html', v: '2026-12-02',
+      k: 'harcelement sexuel sexiste agissement violences sexistes sexuelles referent cse dignite vsst' }
   ];
+
 
   /* ── Recherche : normalisation + score par mots-clés (pas d'IA) ── */
   const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
   const VIDES = new Set('a au aux avec ce ces dans de des du elle en est et il je la le les leur ma mais me mes mon ne nous on ou par pas pour qu que qui sa se ses son sur ta te tes ton tu un une vous y est ai as avoir etre fait faire peut peux puis quel quelle quels quelles comment quand pourquoi dois doit travail travailler'.split(' '));
-  const SYN = { mitemps: 'temps partiel therapeutique', fiv: 'amp pma', bebe: 'grossesse naissance', enceinte: 'grossesse', regles: 'endometriose regles douloureuses', menstruel: 'regles endometriose', allaiter: 'allaitement', chaleur: 'bouffees menopause', mammographie: 'depistage sein', handicap: 'rqth', medecin: 'medecin du travail visite' };
+  const SYN = { mitemps: 'temps partiel therapeutique', fiv: 'amp pma', bebe: 'grossesse naissance', enceinte: 'grossesse', regles: 'endometriose regles douloureuses', menstruel: 'regles endometriose', allaiter: 'allaitement', chaleur: 'bouffees menopause', mammographie: 'depistage sein', handicap: 'rqth', medecin: 'medecin du travail visite', nuit: 'nuit poste de jour', aidant: 'proche aidant', aidante: 'proche aidant', harcelement: 'harcelement sexiste', sexisme: 'agissement sexiste', teletravail: 'teletravail' };
   const INDEX = F.map(f => ({ f, mots: new Set(norm(`${f.t} ${f.k} ${THEMES[f.th]}`).split(' ')) }));
   function chercher(q, n = 5) {
     let m = norm(q).split(' ').filter(w => w.length > 2 && !VIDES.has(w));

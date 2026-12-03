@@ -145,6 +145,15 @@
       if (r.status === 401 && window.PPAuth) PPAuth.ouvrir();
       toast('⚠️ ' + msg, '#b91c1c'); throw new Error(msg);
     }
+    /* Les modèles récents renvoient parfois un bloc « thinking » avant le texte :
+       on ne garde que les blocs « text », car les modules lisent content[0].text */
+    try {
+      const j = await r.clone().json();
+      if (Array.isArray(j?.content) && j.content.some(c => c?.type !== 'text')) {
+        j.content = j.content.filter(c => c?.type === 'text');
+        return new Response(JSON.stringify(j), { status: r.status, headers: { 'Content-Type': 'application/json' } });
+      }
+    } catch (e) { /* réponse non JSON : renvoyée telle quelle */ }
     return r;   /* même objet qu'un fetch classique : r.text(), r.json() */
   }
 

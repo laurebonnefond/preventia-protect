@@ -752,7 +752,7 @@ function IAAssistant({data,update}){
     const ut=data.uts.find(u=>u.id===cible);
     const utRisques=data.risques.filter(r=>r.utId===cible);
     try{
-      const body={model:"claude-sonnet-4-5-20250514",max_tokens:2500,system:`Tu es un IPRP expert spécialisé dans l'aide au DUERP.
+      const body={model:"claude-sonnet-5-5",max_tokens:2500,system:`Tu es un IPRP expert spécialisé dans l'aide au DUERP.
 Tu aides à identifier les risques professionnels, proposer des cotations et des actions de prévention.
 Cite les articles du Code du travail quand pertinent.
 Applique les 9 principes de prévention (Art. L4121-2).

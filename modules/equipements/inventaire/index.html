@@ -256,7 +256,7 @@ function Form({item,onSave,onClose}){
     const file=e.target.files[0];if(!file)return;setOcr(true);
     try{
       const b64=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result.split(",")[1]);r.onerror=rej;r.readAsDataURL(file)});
-      const body={model:"claude-sonnet-4-5-20250514",max_tokens:800,messages:[{role:"user",content:[
+      const body={model:"claude-sonnet-5-5",max_tokens:800,messages:[{role:"user",content:[
         {type:"image",source:{type:"base64",media_type:file.type,data:b64}},
         {type:"text",text:`Extrais les infos de cette étiquette/plaque d'équipement. JSON: {"designation":"...","marque":"...","reference":"...","norme":"...","dernierControle":"JJ/MM/AAAA ou vide"}`}
       ]}]};

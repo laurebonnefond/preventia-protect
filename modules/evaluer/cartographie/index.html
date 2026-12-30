@@ -71,7 +71,7 @@ function versDuerp(unites,entreprise){
   unites.forEach(u=>RISQUES.forEach(r=>{const n=u.risques[r.id]||0;if(!n)return;
     items.push({ref:u.id+"|"+r.id,ut:u.nom,categorie:CAT_DUERP[r.id]||"Risque machine",danger:r.nom,
       situation:`Cartographie des risques : niveau ${NIVEAUX[n].label.toLowerCase()} pour cette unité (cotation globale). Situation, gravité, fréquence et mesures existantes à préciser.`,
-      dommage:"À préciser",gravite:GF[n][0],frequence:GF[n][1],maitrise:3,actions:[]})}));
+      dommage:"À préciser",gravite:GF[n][0],frequence:GF[n][1],maitrise:4,actions:[]})}));
   if(!items.length)return"Aucun risque coté à envoyer.";
   const k=PPDuerp.propose({id:"carto",label:"Cartographie des risques",entreprise:entreprise||"",url:"../../evaluer/cartographie/index.html"},items);
   return`${k} risque${k>1?"s":""} proposé${k>1?"s":""} au DUERP. À valider dans l'onglet « À valider » du DUERP.`;

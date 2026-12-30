@@ -147,7 +147,7 @@ const CATEGORIES=[
 /* Couleurs des niveaux de cotation (1 = vert … 4 = rouge) */
 const NIV_C=["#22c55e","#eab308","#f59e0b","#dc2626"];
 const NIV_TXT=["white","#422006","#422006","white"];
-const MAIT_C={1:"#22c55e",2:"#f59e0b",3:"#dc2626"};
+const MAIT_C={1:"#22c55e",2:"#65a30d",3:"#f59e0b",4:"#dc2626"};
 
 /* ═══ ÉVALUATION SEXUÉE (Art. L4121-3 : « impact différencié de l'exposition au risque en fonction du sexe ») ═══ */
 const GENRE=[
@@ -178,7 +178,7 @@ const GENRE_PISTES={
 const VIGIL_GROSSESSE=["Risque chimique","Agents CMR","Risque biologique","Manutention manuelle / TMS","Bruit / Vibrations","Ambiance thermique / Rayonnements","Risque lié au travail de nuit","Postures contraignantes"];
 const GRAV=[{v:1,l:"Mineur",d:"Premiers soins, gêne légère"},{v:2,l:"Modéré",d:"Arrêt < 8 jours, soin médical"},{v:3,l:"Grave",d:"Arrêt > 8 jours, séquelles possibles"},{v:4,l:"Très grave",d:"IPP, décès, maladie irréversible"}];
 const FREQ=[{v:1,l:"Rare",d:"< 1 fois/an"},{v:2,l:"Occasionnel",d:"Quelques fois/an"},{v:3,l:"Fréquent",d:"Hebdomadaire"},{v:4,l:"Permanent",d:"Quotidien / continu"}];
-const MAIT=[{v:1,l:"Bonne",d:"Mesures existantes et efficaces",f:.5},{v:2,l:"Partielle",d:"Mesures insuffisantes ou non suivies",f:.8},{v:3,l:"Insuffisante",d:"Pas de mesure ou inadaptée",f:1}];
+const MAIT=[{v:1,l:"Bonne",d:"Mesures en place, efficaces et vérifiées",f:.5},{v:2,l:"Assez bonne",d:"Mesures efficaces, à consolider ou pas encore vérifiées",f:.65},{v:3,l:"Partielle",d:"Mesures incomplètes ou mal suivies",f:.8},{v:4,l:"Insuffisante",d:"Pas de mesure, ou mesure inadaptée",f:1}];
 
 function calcScore(g,f,m){return Math.round(g*f*(MAIT.find(x=>x.v===m)?.f||1))}
 function prio0(s){if(s>=10)return{n:1,l:"P1 — Immédiat",c:"#dc2626",bg:"#fee2e2"};if(s>=6)return{n:2,l:"P2 — Court terme",c:"#f59e0b",bg:"#fef3c7"};if(s>=3)return{n:3,l:"P3 — Moyen terme",c:"#2563eb",bg:"#dbeafe"};return{n:4,l:"P4 — Surveillance",c:"#22c55e",bg:"#dcfce7"}}
@@ -190,7 +190,16 @@ const ordre=(a,b)=>prio(a.score,a.gravite).n-prio(b.score,b.gravite).n||b.score-
 function matCell(g,f){const s=g*f;if(s>=12)return"#dc2626";if(s>=8)return"#f59e0b";if(s>=4)return"#eab308";return"#22c55e"}
 
 /* ═══ PERSISTENCE ═══ */
-function load(){try{return JSON.parse(localStorage.getItem(LS_KEY))||{uts:[],risques:[],entreprise:{nom:"",siret:"",effectif:"",secteur:"",redacteur:"",date:today()}}}catch{return{uts:[],risques:[],entreprise:{nom:"",siret:"",effectif:"",secteur:"",redacteur:"",date:today()}}}}
+/* Maîtrise passée de 3 à 4 niveaux (30/12/2026) : l'ancien 2 (partielle, ×0,8) devient 3, l'ancien 3 (insuffisante, ×1) devient 4.
+   Coefficients inchangés, donc scores et priorités aussi. « echM » marque un dossier déjà converti. */
+function convMaitrise(d){
+  if(d.echM===4)return d;
+  const c=v=>v>=2?v+1:v,rep=(d.reperes||{}).rep;
+  return{...d,echM:4,risques:(d.risques||[]).map(r=>({...r,maitrise:c(r.maitrise)})),
+    ...(rep?{reperes:{...d.reperes,rep:Object.fromEntries(Object.entries(rep).map(([k,r])=>[k,r.m?{...r,m:c(r.m)}:r]))}}:{})};
+}
+function load(){return convMaitrise(lireDossier())}
+function lireDossier(){try{return JSON.parse(localStorage.getItem(LS_KEY))||{uts:[],risques:[],entreprise:{nom:"",siret:"",effectif:"",secteur:"",redacteur:"",date:today()}}}catch{return{uts:[],risques:[],entreprise:{nom:"",siret:"",effectif:"",secteur:"",redacteur:"",date:today()}}}}
 function save(d){localStorage.setItem(LS_KEY,JSON.stringify(d))}
 
 /* ═══ ICÔNES (trait, même famille partout) ═══ */
@@ -617,7 +626,7 @@ function UTs({data,update,onSelect}){
 /* ═══ ÉVALUATION DES RISQUES ═══ */
 function Risques({data,update,selUT,setSelUT}){
   const[show,setShow]=useState(false);
-  const empty={categorie:CATEGORIES[0],danger:"",situation:"",dommage:"",gravite:2,frequence:2,maitrise:2,genre:"",grossesse:false,genreNote:"",actions:[]};
+  const empty={categorie:CATEGORIES[0],danger:"",situation:"",dommage:"",gravite:2,frequence:2,maitrise:3,genre:"",grossesse:false,genreNote:"",actions:[]};
   const[filtre,setFiltre]=useState("tous");
   const[form,setForm]=useState(empty);
   const[editId,setEditId]=useState(null);
@@ -983,7 +992,8 @@ ${utRisques.length?`Risques déjà identifiés dans cette UT : ${utRisques.map(r
 Catégories disponibles : ${CATEGORIES.join(", ")}.
 
 Si on te demande d'identifier des risques, réponds en JSON (UNIQUEMENT le JSON, pas de texte avant/après) :
-{"risques":[{"categorie":"...","danger":"...","situation":"...","dommage":"...","gravite":1-4,"frequence":1-4,"maitrise":1-3,"genre":"F|H|=","genreNote":"pourquoi (courte phrase)","grossesse":true|false,"action":"action de prévention proposée"}]}
+{"risques":[{"categorie":"...","danger":"...","situation":"...","dommage":"...","gravite":1-4,"frequence":1-4,"maitrise":1-4,"genre":"F|H|=","genreNote":"pourquoi (courte phrase)","grossesse":true|false,"action":"action de prévention proposée"}]}
+Pour "maitrise" (mesures déjà en place) : 1 = bonne, 2 = assez bonne, 3 = partielle, 4 = insuffisante ou inconnue.
 Pour "genre", tiens compte de l'impact différencié de l'exposition selon le sexe (Art. L4121-3) : F = femmes plus exposées, H = hommes plus exposés, = impact identique.
 
 Sinon, réponds normalement en texte.`,
@@ -1002,7 +1012,7 @@ Sinon, réponds normalement en texte.`,
           const items=parsed.risques.filter(nr=>nr&&String(nr.danger||"").trim()).map(nr=>({
             categorie:CATEGORIES.includes(nr.categorie)?nr.categorie:CATEGORIES[0],
             danger:String(nr.danger).trim(),situation:String(nr.situation||""),dommage:String(nr.dommage||""),
-            gravite:borne(nr.gravite,1,4,2),frequence:borne(nr.frequence,1,4,2),maitrise:borne(nr.maitrise,1,3,3),
+            gravite:borne(nr.gravite,1,4,2),frequence:borne(nr.frequence,1,4,2),maitrise:borne(nr.maitrise,1,4,4),
             genre:["F","H","="].includes(nr.genre)?nr.genre:"",genreNote:String(nr.genreNote||""),grossesse:nr.grossesse===true,
             action:String(nr.action||""),ok:true}));
           setProp({utId:cible,items});
@@ -1151,7 +1161,7 @@ ${lgW("🤰 Vigilance grossesse / allaitement",allR.filter(r=>r.grossesse),"#be1
 <p><b>Criticité = Gravité (1-4) × Fréquence (1-4) × Coefficient de maîtrise</b></p>
 <table>
 <tr style="background:#0c1e3c;color:white"><th style="${wth}">Niveau</th><th style="${wth}">Gravité</th><th style="${wth}">Fréquence</th><th style="${wth}">Maîtrise (coefficient)</th></tr>
-${[1,2,3,4].map(v=>`<tr>${pastW(v,NIV_C[v-1],NIV_TXT[v-1])}<td style="${wtd}"><b>${GRAV[v-1].l}</b> — ${GRAV[v-1].d}</td><td style="${wtd}"><b>${FREQ[v-1].l}</b> — ${FREQ[v-1].d}</td><td style="${wtd}">${MAIT[v-1]?`<b>${MAIT[v-1].l} (×${MAIT[v-1].f})</b> — ${MAIT[v-1].d}`:""}</td></tr>`).join("")}
+${[1,2,3,4].map(v=>`<tr>${pastW(v,NIV_C[v-1],NIV_TXT[v-1])}<td style="${wtd}"><b>${GRAV[v-1].l}</b> — ${GRAV[v-1].d}</td><td style="${wtd}"><b>${FREQ[v-1].l}</b> — ${FREQ[v-1].d}</td><td style="${wtd}">${MAIT[v-1]?`<b>${MAIT[v-1].l} (×${String(MAIT[v-1].f).replace(".",",")})</b> — ${MAIT[v-1].d}`:""}</td></tr>`).join("")}
 </table>
 <table style="margin-top:8px">
 <tr><td style="${wtd};background:#dc2626;color:white;text-align:center;font-weight:bold;width:14%">P1 (≥ 10)</td><td style="${wtd};width:36%">Action immédiate</td>
@@ -1186,7 +1196,7 @@ function Echelle({titre,items,val,col,onPick}){
   return<div><div className="flbl">{titre}</div><div className="scale">
     {items.map(it=>{const on=it.v===val,c=col(it.v);return<button key={it.v} onClick={()=>onPick(it.v)} style={on?{borderColor:c,background:c+"1a"}:{}}>
       <b style={{color:on?c:"#1e293b"}}><span style={{display:"inline-block",width:22,height:22,lineHeight:"22px",textAlign:"center",borderRadius:6,background:c,color:"white",fontSize:12,marginRight:8}}>{it.v}</span>{it.l}</b>
-      <small>{it.d}{it.f?` · coeff. ×${it.f}`:""}</small>
+      <small>{it.d}{it.f?` · coeff. ×${String(it.f).replace(".",",")}`:""}</small>
     </button>})}
   </div></div>;
 }
@@ -1213,8 +1223,8 @@ function Grille(){
   const Bloc=({t,sous,items,col,txt})=><Card title={t}>
     {sous&&<p className="muted" style={{fontSize:12,color:"#64748b",marginBottom:10}}>{sous}</p>}
     {items.map(it=><div key={it.v} style={{display:"flex",gap:12,alignItems:"center",padding:"9px 0",borderBottom:"1px solid #f1f5f9"}}>
-      <div style={{width:44,height:44,borderRadius:10,background:col(it.v),color:txt?txt(it.v):"white",display:"flex",alignItems:"center",justifyContent:"center",fontSize:18,fontWeight:700,flexShrink:0}}>{it.f?"×"+it.f:it.v}</div>
-      <div><b style={{fontSize:14}}>{it.l}</b><div style={{fontSize:12.5,color:"#475569"}}>{it.d}</div></div>
+      <div style={{width:44,height:44,borderRadius:10,background:col(it.v),color:txt?txt(it.v):"white",display:"flex",alignItems:"center",justifyContent:"center",fontSize:18,fontWeight:700,flexShrink:0}}>{it.v}</div>
+      <div><b style={{fontSize:14}}>{it.l}{it.f?` · ×${String(it.f).replace(".",",")}`:""}</b><div style={{fontSize:12.5,color:"#475569"}}>{it.d}</div></div>
     </div>)}
   </Card>;
   const PR=[{s:"≥ 10",p:prio0(12),del:"Action immédiate : arrêt ou mesure provisoire sans attendre"},{s:"6 à 9",p:prio0(6),del:"Action à court terme (moins de 3 mois)"},{s:"3 à 5",p:prio0(3),del:"Action à moyen terme (dans l'année)"},{s:"1 à 2",p:prio0(1),del:"Surveillance : maintenir et vérifier les mesures existantes"}];
@@ -1225,7 +1235,7 @@ function Grille(){
     </div>
     {/* Formule, en ligne de gauche à droite */}
     <div style={{display:"flex",alignItems:"center",justifyContent:"center",gap:10,flexWrap:"wrap",background:"white",borderRadius:14,padding:"18px 12px",boxShadow:"0 1px 4px rgba(12,30,60,.08)",marginBottom:14,fontSize:15,fontWeight:700}}>
-      {[["⚠️","Gravité","1 à 4","#fee2e2","#991b1b"],["⏱️","Fréquence","1 à 4","#fef3c7","#92400e"],["🛡️","Maîtrise","×0,5 · ×0,8 · ×1","#dcfce7","#166534"]].map(([i,l,v,bg,c],k)=><React.Fragment key={k}>
+      {[["⚠️","Gravité","1 à 4","#fee2e2","#991b1b"],["⏱️","Fréquence","1 à 4","#fef3c7","#92400e"],["🛡️","Maîtrise","×0,5 · ×0,65 · ×0,8 · ×1","#dcfce7","#166534"]].map(([i,l,v,bg,c],k)=><React.Fragment key={k}>
         {k>0&&<span style={{fontSize:24,color:"#94a3b8"}}>×</span>}
         <div style={{background:bg,color:c,borderRadius:12,padding:"10px 18px",textAlign:"center"}}><div style={{fontSize:20}}>{i}</div>{l}<div style={{fontSize:11.5,fontWeight:500}}>{v}</div></div>
       </React.Fragment>)}

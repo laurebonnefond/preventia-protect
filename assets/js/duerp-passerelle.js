@@ -11,7 +11,7 @@
      ref        identifiant stable dans le module source (ex. « f1 »)
      categorie  catégorie DUERP (ex. « Risque psychosocial (RPS) »)
      danger, situation, dommage   textes
-     gravite 1-4 · frequence 1-4 · maitrise 1 bonne / 2 partielle / 3 insuffisante
+     gravite 1-4 · frequence 1-4 · maitrise 1 bonne / 2 assez bonne / 3 partielle / 4 insuffisante
      actions    [{description, type, echeance}]
      ut         nom d'unité de travail suggéré (facultatif)
 
@@ -21,7 +21,9 @@
 (function () {
   const KEY = 'pp_duerp_inbox';
   const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-  const read = () => { try { const v = JSON.parse(localStorage.getItem(KEY)); return Array.isArray(v) ? v : []; } catch (e) { return []; } };
+  /* Propositions déposées avant le passage de la maîtrise à 4 niveaux : ancien 2 → 3, ancien 3 → 4 */
+  const conv = p => p.echM === 4 ? p : { ...p, echM: 4, maitrise: p.maitrise >= 2 ? p.maitrise + 1 : p.maitrise };
+  const read = () => { try { const v = JSON.parse(localStorage.getItem(KEY)); return Array.isArray(v) ? v.map(conv) : []; } catch (e) { return []; } };
   const write = v => { try { localStorage.setItem(KEY, JSON.stringify(v)); return true; } catch (e) { return false; } };
 
   window.PPDuerp = {
@@ -45,7 +47,7 @@
           maj: accepted ? accepted.risqueId : null,
           ref: it.ref, ut: it.ut || '', categorie: it.categorie, danger: it.danger,
           situation: it.situation || '', dommage: it.dommage || '',
-          gravite: it.gravite, frequence: it.frequence, maitrise: it.maitrise,
+          gravite: it.gravite, frequence: it.frequence, maitrise: it.maitrise, echM: 4,
           actions: (it.actions || []).map(a => ({ description: a.description, type: a.type || 'Prévention', echeance: a.echeance || '' }))
         });
         n++;

@@ -914,8 +914,8 @@
     const items = produits.map(p => ({ p, ev: evaluer(p) }))
       .filter(({ p, ev }) => ev.cf > 0 && (ev.prio.n >= 2 || cmrCat(p) || Math.max(ev.inh.n, ev.cut.n) >= 2))
       .map(({ p, ev }) => {
-        const g = estCMR(p) ? 4 : Math.min(4, ev.cd), f = Math.min(4, ev.cf), x = Math.max(ev.inh.n, ev.cut.n), m = x >= 3 ? 3 : x === 2 ? 2 : 1;
-        const sc = Math.round(g * f * [0, .5, .8, 1][m]); let pr = sc >= 10 ? 1 : sc >= 6 ? 2 : sc >= 3 ? 3 : 4; if (g >= 4 && pr > 2) pr = 2;
+        const g = estCMR(p) ? 4 : Math.min(4, ev.cd), f = Math.min(4, ev.cf), x = Math.max(ev.inh.n, ev.cut.n), m = x >= 3 ? 4 : x === 2 ? 3 : 1;
+        const sc = Math.round(g * f * [0, .5, .65, .8, 1][m]); let pr = sc >= 10 ? 1 : sc >= 6 ? 2 : sc >= 3 ? 3 : 4; if (g >= 4 && pr > 2) pr = 2;
         const freq = (E.frequences.find(q => q[0] === String(ev.cf)) || ['', ''])[1];
         return {
           ref: p.id, ut: p.lieu || '', categorie: cmrCat(p) ? 'Agents CMR' : 'Risque chimique',

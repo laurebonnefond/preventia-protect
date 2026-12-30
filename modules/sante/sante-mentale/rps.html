@@ -577,7 +577,7 @@ function criticite(rows){
 }
 /* Passerelle vers le DUERP : familles P1 à P3 proposées (pas d'ajout direct, validation dans le DUERP).
    Correspondance des grilles : exposition 1-4 → fréquence, gravité 1-4 → gravité,
-   maîtrise RPS 0 aucune / 1 partielle / 2 efficace → DUERP 3 insuffisante / 2 partielle / 1 bonne. */
+   maîtrise RPS 0 aucune / 1 partielle / 2 efficace → DUERP 4 insuffisante / 3 partielle / 1 bonne. */
 function envoyerDuerp(){
   const msg=$('#toDuerpMsg');
   if(!window.PPDuerp){msg.textContent="Passerelle indisponible : rechargez la page.";return;}
@@ -588,7 +588,7 @@ function envoyerDuerp(){
     ref:c.f.k, categorie:'Risque psychosocial (RPS)', danger:c.f.l,
     situation:`Évaluation RPS${S.ctx.periode?' ('+S.ctx.periode+')':''} : score d'exposition ${Math.round(c.score)}/100${c.ga.why.length?'. Signaux : '+c.ga.why.map(w=>w.replace(/^… dont risque élevé/,'pré-dépistages burn-out à risque élevé')).join(' ; '):''}.`,
     dommage:GRAV_L[c.G],
-    gravite:c.G, frequence:c.E, maitrise:3-(c.M||0),
+    gravite:c.G, frequence:c.E, maitrise:[4,3,1][c.M||0],
     actions:[...ACTIONS[c.f.k].filter(([t])=>t==='P'),...ACTIONS[c.f.k].filter(([t])=>t==='S')].slice(0,3)
       .map(([t,x])=>({description:x.replace(/<[^>]+>/g,''),type:t==='P'?'Organisation':'Formation',echeance:add(ECH[c.P])}))
   }));

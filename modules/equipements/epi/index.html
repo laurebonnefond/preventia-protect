@@ -98,7 +98,7 @@ function App(){
   const[data,setData]=useState(null);
   const[draft,setDraft]=useState(null);
   const[db,setDb]=useState([]);
-  useEffect(()=>{fetch("metiers.json").then(r=>r.json()).then(d=>{if(d.metiers)setDb(d.metiers)}).catch(()=>{});},[]);
+  useEffect(()=>{fetch("../../../assets/data/metiers.json").then(r=>r.json()).then(d=>{if(d.metiers)setDb(d.metiers)}).catch(()=>{});},[]);
   return(<div style={{minHeight:"100vh",background:"#f1f5f9"}}>
     <header className="noP" style={{background:"linear-gradient(135deg,#0c1e3c,#0f766e)",color:"white",padding:"0 16px"}}>
       <div style={{maxWidth:1100,margin:"0 auto",display:"flex",alignItems:"center",justifyContent:"space-between",padding:"10px 0"}}>

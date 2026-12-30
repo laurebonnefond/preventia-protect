@@ -57,7 +57,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal);bo
 .tgrp:first-child{border-left:none;padding-left:0}
 .tgrp-l{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#94a3b8;padding:0 10px 2px}
 .tgrp-items{display:flex}
-.tab{position:relative;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;border:none;background:transparent;padding:9px 12px 12px;font-size:13.5px;font-weight:500;color:#64748b;border-radius:8px 8px 0 0;transition:color .12s,background .12s}
+.tab{position:relative;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;border:none;background:transparent;padding:9px 8px 12px;font-size:13px;font-weight:500;color:#64748b;border-radius:8px 8px 0 0;transition:color .12s,background .12s}
 .tab:hover{color:#0f172a;background:#f8fafc}
 .tab.on{color:#0f766e;font-weight:700}
 .tab.on::after{content:"";position:absolute;left:10px;right:10px;bottom:0;height:3px;border-radius:3px 3px 0 0;background:linear-gradient(90deg,#14b8a6,#0f766e)}
@@ -90,6 +90,29 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal);bo
 .seg{display:inline-flex;background:#f1f5f9;border-radius:10px;padding:3px;gap:2px;flex-wrap:wrap}
 .seg button{border:none;background:transparent;padding:6px 12px;border-radius:8px;font-size:12px;font-weight:600;color:#475569}
 .seg button.on{background:white;color:var(--teal);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+/* ═══ Repères métiers ═══ */
+.naf-l{position:absolute;left:0;right:0;top:100%;z-index:30;background:white;border:1px solid #cbd5e1;border-radius:10px;box-shadow:0 10px 28px rgba(12,30,60,.18);max-height:320px;overflow-y:auto;margin-top:4px}
+.naf-l button{display:block;width:100%;text-align:left;border:none;border-bottom:1px solid #f1f5f9;background:white;padding:9px 12px;font-size:13px;color:#1e293b}
+.naf-l button:hover,.naf-l button:focus{background:#ecfdf5}
+.naf-l i{margin-left:8px;font-size:12px;color:#9a3412}
+.lien{border:none;background:none;padding:2px 0;text-align:left;color:#0f766e;font-size:13px;text-decoration:underline}
+.at{border-collapse:collapse;width:100%;font-size:13px}
+.at th{text-align:left;color:#475569;font-weight:600;padding:6px 10px 6px 0;border-bottom:1px solid #cbd5e1}
+.at td{padding:8px 10px 8px 0;border-bottom:1px solid #eef2f7}
+.mts{display:flex;flex-wrap:wrap;gap:8px}
+.mt-t{font-size:13px;color:#475569;margin:14px 0 8px}
+.mt,.vu{display:inline-flex;align-items:center;gap:6px;border:1px solid #cbd5e1;background:white;border-radius:10px;padding:8px 12px;font-size:13px;color:#1e293b;text-align:left}
+.mt:hover{border-color:#0f766e;color:#0f766e;background:#f0fdfa}
+.vu span{color:#64748b;font-size:12px}
+.vu.on{background:#0f766e;border-color:#0f766e;color:white;font-weight:600}
+.vu.on span{color:#ccfbf1}
+.rq{padding:14px 0;border-top:1px solid #e2e8f0}
+.rq-h{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.rq .seg button.on{background:#0f766e;color:white}
+.rq .seg button:disabled{opacity:.45;cursor:not-allowed}
+.rm{background:#f8fafc;border-radius:10px;padding:10px 14px;margin-bottom:8px;font-size:13px;color:#334155}
+.rm summary{cursor:pointer}
+.rm p{margin:8px 0}
 @media (max-width:900px){.ent-g{grid-template-columns:1fr!important}.dt thead{display:none}.dt,.dt tbody,.dt tr,.dt td{display:block;width:100%}.dt tr{border-bottom:6px solid #f1f5f9}.dt .band{height:6px}.dt td{border:none!important;text-align:left!important}.crit{margin:0}}
 </style>
 </head>
@@ -117,7 +140,9 @@ const CATEGORIES=[
   "Risque chimique","Risque biologique","Risque électrique","Bruit / Vibrations",
   "Risque routier","Risque machine","Incendie / Explosion","Risque psychosocial (RPS)",
   "Travail isolé","Ambiance thermique / Rayonnements","Agents CMR","Risque lié au travail de nuit",
-  "Circulation interne / engins","Agissements sexistes / violences sexistes et sexuelles"
+  "Circulation interne / engins","Agissements sexistes / violences sexistes et sexuelles",
+  "Travail sur écran","Agression / Violences externes","Coactivité / Entreprises extérieures","Espaces confinés",
+  "Autre risque spécifique"
 ];
 /* Couleurs des niveaux de cotation (1 = vert … 4 = rouge) */
 const NIV_C=["#22c55e","#eab308","#f59e0b","#dc2626"];
@@ -198,11 +223,12 @@ function App(){
   const[tab,setTab]=useState("dashboard");
   const[selUT,setSelUT]=useState(null);
   const[props,refreshProps]=usePropositions();
+  useReferentiel(); // chargé dès l'ouverture : l'export Word en a besoin
   const update=(fn)=>{setData(prev=>{const next={...prev};fn(next);save(next);return next})};
   const nbProps=props.length;
   /* Onglets regroupés en 3 étapes : préparer → évaluer → agir */
   const groupes=[
-    {g:"Préparer",items:[{k:"dashboard",l:"Tableau de bord",i:"dash"},{k:"avalider",l:"À valider",i:"inbox",n:nbProps},{k:"entreprise",l:"Entreprise",i:"building"},{k:"uts",l:"Unités de travail",i:"users"}]},
+    {g:"Préparer",items:[{k:"dashboard",l:"Tableau de bord",i:"dash"},{k:"avalider",l:"À valider",i:"inbox",n:nbProps},{k:"entreprise",l:"Entreprise",i:"building"},{k:"reperes",l:"Repères métiers",i:"target"},{k:"uts",l:"Unités de travail",i:"users"}]},
     {g:"Évaluer",items:[{k:"risques",l:"Évaluation",i:"alert"},{k:"grille",l:"Grille de cotation",i:"grid"},{k:"matrice",l:"Matrice",i:"chart"},{k:"genre",l:"Lecture sexuée",i:"scale"}]},
     {g:"Agir",items:[{k:"papripact",l:"PAPRIPACT",i:"check"},{k:"ia",l:"Assistant IA",i:"spark"}]},
   ];
@@ -243,6 +269,7 @@ function App(){
       {tab==="dashboard"&&<Dashboard data={data}/>}
       {tab==="avalider"&&<AValider data={data} update={update} props={props} refresh={refreshProps}/>}
       {tab==="entreprise"&&<Entreprise data={data} update={update}/>}
+      {tab==="reperes"&&<Reperes data={data} update={update} allerA={setTab}/>}
       {tab==="uts"&&<UTs data={data} update={update} onSelect={(id)=>{setSelUT(id);setTab("risques")}}/>}
       {tab==="risques"&&<Risques data={data} update={update} selUT={selUT} setSelUT={setSelUT}/>}
       {tab==="grille"&&<Grille/>}
@@ -317,13 +344,14 @@ function Dashboard({data}){
 function Entreprise({data,update}){
   const e=data.entreprise;
   const set=(k,v)=>update(d=>{d.entreprise[k]=v});
-  const fields=[["nom","Raison sociale *"],["siret","SIRET"],["effectif","Effectif"],["secteur","Secteur / NAF"],["redacteur","Rédacteur·rice du DUERP"],["date","Date de rédaction","date"]];
+  const fields=[["nom","Raison sociale *"],["siret","SIRET"],["effectif","Effectif"],["redacteur","Rédacteur·rice du DUERP"],["date","Date de rédaction","date"]];
   return(<div>
     <PageHead ico="building" titre="Entreprise" sous="Les informations qui figurent en tête du Document unique et de l'export Word."/>
     <div style={{display:"grid",gridTemplateColumns:"minmax(0,2fr) minmax(280px,1fr)",gap:14,alignItems:"start"}} className="ent-g">
       <Card title="Identification" ico="building">
         <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(240px,1fr))",gap:16}}>
           {fields.map(([k,l,t])=><label key={k} className="lbl"><span>{l}</span><input type={t||"text"} value={e[k]||""} onChange={ev=>set(k,ev.target.value)} style={{padding:"10px 12px",fontSize:14}}/></label>)}
+          <ActiviteNaf data={data} update={update}/>
         </div>
       </Card>
       <Card title="Ce que dit la réglementation" ico="book">
@@ -332,6 +360,199 @@ function Entreprise({data,update}){
       </Card>
     </div>
   </div>);
+}
+
+/* ═══ REPÈRES MÉTIERS : NAF → activité réelle → métiers → questions ═══
+   Principe : l'outil pose des questions, l'employeur répond, décrit et cote lui-même.
+   Rien n'est prérempli dans le DUERP. Données : assets/data/ (naf, metiers, dangers). */
+const BASE_DATA="../../../assets/data/";
+let _ref=null;
+function useReferentiel(){
+  const[ref,setRef]=useState(_ref&&_ref.ok?_ref:null);
+  const[err,setErr]=useState(false);
+  useEffect(()=>{if(ref)return;let vivant=true;
+    Promise.all(["naf.json","metiers.json","dangers.json"].map(f=>fetch(BASE_DATA+f).then(r=>{if(!r.ok)throw new Error(f);return r.json()})))
+      .then(([naf,met,dan])=>{_ref={ok:true,naf,metiers:met.metiers,...dan};if(vivant)setRef(_ref)}).catch(()=>vivant&&setErr(true));
+    return()=>{vivant=false}},[]);
+  return[ref,err];
+}
+const norm=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/œ/g,"oe");
+/* Anciens codes (NAF rév. 2) derrière un code, qu'il soit ancien ou nouveau */
+const anciens=(ref,c)=>!c?[]:ref.naf.rev2[c]?[c]:(ref.naf.naf2025[c]?.o||[]);
+const secteursNaf=(ref,c)=>[...new Set(anciens(ref,c).map(a=>ref.naf.rev2[a].s))];
+function chercherNaf(ref,q){
+  const n=norm(q).trim();if(n.length<2)return[];
+  const {rev2,naf2025}=ref.naf,out=[];
+  if(/^\d/.test(n)){
+    const k=n.replace(/[^0-9a-z]/g,"");
+    for(const[v,T]of[["2027",naf2025],["2008",rev2]])for(const c in T)if(c.replace(".","").toLowerCase().startsWith(k))out.push({c,l:T[c].l,v});
+  }else{
+    const mots=n.split(/\s+/).filter(m=>m.length>1).map(m=>m.length>4?m.replace(/s$/,""):m);
+    for(const c in naf2025){const x=naf2025[c],l=norm(x.l),t=l+" "+x.o.map(a=>norm(rev2[a].l+" "+rev2[a].k)).join(" ");
+      if(mots.every(m=>t.includes(m)))out.push({c,l:x.l,v:"2027",p:mots.every(m=>l.includes(m))?0:1})}
+    out.sort((a,b)=>a.p-b.p);
+  }
+  return out.slice(0,40);
+}
+function choisirNaf(ref,update,c){
+  const l=(ref.naf.naf2025[c]||ref.naf.rev2[c]).l,s=secteursNaf(ref,c);
+  update(d=>{d.entreprise={...d.entreprise,naf:c,secteur:`${c} — ${l}`,activite:s.length===1?s[0]:""}});
+}
+function ActiviteNaf({data,update}){
+  const[ref,err]=useReferentiel();const[ouvert,setOuvert]=useState(false);
+  const e=data.entreprise,res=ref&&ouvert&&!e.naf?chercherNaf(ref,e.secteur):[];
+  const estAncien=ref&&e.naf&&ref.naf.rev2[e.naf];
+  return<div style={{gridColumn:"1 / -1",display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(280px,1fr))",gap:16}}>
+    <div className="lbl" style={{position:"relative"}}><span><label htmlFor="naf-q">Activité / code NAF</label></span>
+      <input id="naf-q" autoComplete="off" value={e.secteur||""} placeholder="Ex : restauration, maçonnerie, 87.10" onFocus={()=>setOuvert(true)} onBlur={()=>setTimeout(()=>setOuvert(false),200)}
+        onChange={ev=>{const v=ev.target.value;setOuvert(true);update(d=>{d.entreprise={...d.entreprise,secteur:v,naf:"",activite:""}})}} style={{padding:"10px 12px",fontSize:14}}/>
+      {res.length>0&&<div className="naf-l">{res.map(x=><button key={x.v+x.c} type="button" onMouseDown={ev=>ev.preventDefault()} onClick={()=>{choisirNaf(ref,update,x.c);setOuvert(false)}}><b>{x.c}</b> {x.l}{x.v==="2008"&&<i>ancien code</i>}</button>)}</div>}
+      {err&&<small style={{color:"#991b1b"}}>Liste NAF indisponible : saisissez l'activité librement.</small>}
+      {estAncien&&<div style={{marginTop:8,padding:"9px 12px",borderRadius:10,background:"#fff7ed",color:"#9a3412",fontSize:12.5}}>Code valable jusqu'au 31/12/2026. {estAncien.n.length>1?"Choisissez le nouveau code qui correspond :":"Nouveau code :"}
+        <div style={{display:"flex",flexDirection:"column",gap:5,marginTop:6,alignItems:"flex-start"}}>{estAncien.n.map(c=><button key={c} type="button" className="lien" onClick={()=>choisirNaf(ref,update,c)}><b>{c}</b> {ref.naf.naf2025[c].l}</button>)}</div></div>}
+    </div>
+    <label className="lbl"><span>Activité réelle</span>
+      <select value={e.activite||""} disabled={!ref} onChange={ev=>{const v=ev.target.value;update(d=>{d.entreprise={...d.entreprise,activite:v}})}} style={{padding:"10px 12px",fontSize:14}}>
+        <option value="">À choisir…</option>{ref&&ref.secteurs.map(s=><option key={s.id} value={s.id}>{s.label}</option>)}</select>
+      <small style={{color:"#64748b",fontSize:12}}>Corrigez-la si le code NAF ne reflète pas ce que fait vraiment l'entreprise.</small></label>
+  </div>;
+}
+
+const dangersUT=(ref,ut)=>{const s=new Set((ut.metiers||[]).flatMap(id=>ref.metiers.find(m=>m.id===id)?.dangers||[]));return Object.keys(ref.dangers).filter(k=>s.has(k))};
+/* État d'une réponse : "" sans réponse · incomplet · verif · fait */
+function etatRep(r,risques){
+  if(!r||!r.s)return"";
+  if(r.s==="non")return r.motif&&r.motif.trim()?"fait":"incomplet";
+  if(r.s==="verif")return"verif";
+  return r.risqueId&&risques.some(x=>x.id===r.risqueId)?"fait":"incomplet";
+}
+function questionsReperes(ref,data){
+  return[...ref.socle.map(k=>({ut:null,k,cle:"*|"+k})),...data.uts.flatMap(u=>dangersUT(ref,u).map(k=>({ut:u,k,cle:u.id+"|"+k})))];
+}
+const autresFait=a=>!!a&&(!!(a.txt||"").trim()||!!a.aucun);
+
+function Question({q,ref_,rep,risques,setRep,ajouter,metiers}){
+  const d=ref_.dangers[q.k],r=rep||{},et=etatRep(r,risques),ajoute=r.s==="oui"&&et==="fait";
+  const pret=(r.situation||"").trim()&&r.g&&r.f&&r.m;
+  const manque=[!(r.situation||"").trim()&&"la situation",!r.g&&"la gravité",!r.f&&"la fréquence",!r.m&&"la maîtrise"].filter(Boolean);
+  return<div className="rq" data-cle={q.cle}>
+    <div className="rq-h">
+      <div style={{flex:"1 1 340px",minWidth:0}}><b style={{fontSize:14.5}}>{d.l}</b>
+        <p style={{fontSize:13.5,color:"#1e293b",margin:"2px 0"}}>{d.q}</p>
+        <p style={{fontSize:12.5,color:"#64748b"}}>À regarder : {d.r}.{metiers.length>0&&<> Métiers concernés : {metiers.join(", ")}.</>}</p></div>
+      <div className="seg" role="group" aria-label={"Réponse : "+d.l}>{[["oui","Oui"],["non","Non"],["verif","À vérifier"]].map(([v,l])=>
+        <button key={v} type="button" aria-pressed={r.s===v} disabled={ajoute&&v!=="oui"} title={ajoute&&v!=="oui"?"Ce risque est déjà dans le DUERP : supprimez-le dans Évaluation pour changer de réponse":""} className={r.s===v?"on":""} onClick={()=>setRep({s:r.s===v&&!ajoute?"":v})}>{l}</button>)}</div>
+    </div>
+    {r.s==="non"&&<label className="lbl" style={{marginTop:10}}><span>Pourquoi ce risque est-il écarté ? *</span><input value={r.motif||""} onChange={e=>setRep({motif:e.target.value})} placeholder="Ex : aucun travail en hauteur, vérifié avec l'équipe"/></label>}
+    {r.s==="verif"&&<label className="lbl" style={{marginTop:10}}><span>Qui vérifie, et quand ?</span><input value={r.note||""} onChange={e=>setRep({note:e.target.value})}/></label>}
+    {ajoute&&<p style={{marginTop:8,fontSize:13,fontWeight:600,color:"#15803d"}}>Ajouté au DUERP. À modifier dans l'onglet Évaluation.</p>}
+    {r.s==="oui"&&!ajoute&&<div style={{marginTop:12}}>
+      <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(260px,1fr))",gap:12}}>
+        <label className="lbl"><span>Situation réelle dans votre entreprise *</span><textarea rows="2" value={r.situation||""} onChange={e=>setRep({situation:e.target.value})} placeholder="Qui, où, quand, avec quoi ?"/></label>
+        <label className="lbl"><span>Dommage possible</span><textarea rows="2" value={r.dommage||""} onChange={e=>setRep({dommage:e.target.value})}/></label></div>
+      <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(220px,1fr))",gap:14,marginTop:12}}>
+        <Echelle titre="Gravité" items={GRAV} val={r.g} col={v=>NIV_C[v-1]} onPick={v=>setRep({g:v})}/>
+        <Echelle titre="Fréquence d'exposition" items={FREQ} val={r.f} col={v=>NIV_C[v-1]} onPick={v=>setRep({f:v})}/>
+        <Echelle titre="Maîtrise actuelle" items={MAIT} val={r.m} col={v=>MAIT_C[v]} onPick={v=>setRep({m:v})}/></div>
+      <div style={{display:"flex",gap:12,alignItems:"center",marginTop:12,flexWrap:"wrap"}}><Btn c="var(--teal)" disabled={!pret} onClick={()=>ajouter(q,r)}>Ajouter au DUERP</Btn>
+        {!pret&&<span style={{fontSize:12.5,color:"#64748b"}}>Il manque {manque.join(", ")}.</span>}</div>
+    </div>}
+  </div>;
+}
+
+function Reperes({data,update,allerA}){
+  const[ref,err]=useReferentiel();
+  const[cible,setCible]=useState("");const[q,setQ]=useState("");const[vue,setVue]=useState("*");
+  const e=data.entreprise,R=data.reperes||{},rep=R.rep||{},autres=R.autres||{};
+  if(err)return<Card><p style={{color:"#991b1b"}}>Les données métiers n'ont pas pu être chargées. Rechargez la page.</p></Card>;
+  if(!ref)return<Card><p style={{color:"#64748b"}}>Chargement des repères…</p></Card>;
+  const anc=anciens(ref,e.naf),sNaf=secteursNaf(ref,e.naf);
+  const parNaf=anc.length>0&&(!e.activite||sNaf.includes(e.activite));
+  const lien=m=>{ // longueur du préfixe NAF commun : plus il est long, plus le métier est typique
+    if(!parNaf)return 0;return Math.max(0,...m.naf_prefixes.filter(p=>anc.some(a=>a.startsWith(p)&&(!e.activite||ref.naf.rev2[a].s===e.activite))).map(p=>p.length))};
+  let typ=ref.metiers.filter(m=>!m.transversal&&lien(m)>0).sort((a,b)=>lien(b)-lien(a)),large=false;
+  if(!typ.length&&e.activite){typ=ref.metiers.filter(m=>!m.transversal&&m.secteurs.includes(e.activite));large=true}
+  const trans=ref.metiers.filter(m=>m.transversal);
+  const nq=norm(q).trim(),trouves=nq.length>1?ref.metiers.filter(m=>norm(m.metier).includes(nq)||m.pcs.some(p=>p.c.startsWith(nq)||norm(p.l).includes(nq))).slice(0,24):[];
+  function ajouterMetier(m){
+    const u=data.uts.find(x=>x.id===cible);
+    const id=u?u.id:uid();
+    update(d=>{d.uts=u?d.uts.map(x=>x.id===id?{...x,metiers:[...new Set([...(x.metiers||[]),m.id])]}:x):[...d.uts,{id,nom:m.metier,effectif:"",effectifF:"",effectifH:"",responsable:"",localisation:"",metiers:[m.id]}]});
+    setVue(id);setQ("");
+  }
+  const retirer=(uId,mId)=>update(d=>{d.uts=d.uts.map(x=>x.id===uId?{...x,metiers:x.metiers.filter(i=>i!==mId)}:x)});
+  const majRep=(cle,p)=>update(d=>{const r=d.reperes||{};d.reperes={...r,rep:{...(r.rep||{}),[cle]:{...((r.rep||{})[cle]||{}),...p}}}});
+  const majAutres=p=>update(d=>{const r=d.reperes||{};d.reperes={...r,autres:{...(r.autres||{}),...p}}});
+  function ajouter(qu,r){
+    const dg=ref.dangers[qu.k],rid=uid(),neuf=uid(),NOM="Ensemble de l'entreprise";
+    update(d=>{
+      let utId=qu.ut&&qu.ut.id;
+      if(!utId){const ex=d.uts.find(u=>norm(u.nom)===norm(NOM));utId=ex?ex.id:neuf;if(!ex)d.uts=[...d.uts,{id:neuf,nom:NOM,effectif:e.effectif||"",responsable:"",localisation:""}]}
+      d.risques=[...d.risques.filter(x=>x.id!==rid),{id:rid,utId,categorie:dg.f,danger:dg.l,situation:r.situation.trim(),dommage:(r.dommage||"").trim(),gravite:r.g,frequence:r.f,maitrise:r.m,genre:"",grossesse:VIGIL_GROSSESSE.includes(dg.f),genreNote:"",actions:[]}];
+      const x=d.reperes||{};d.reperes={...x,rep:{...(x.rep||{}),[qu.cle]:{...r,risqueId:rid}}};
+    });
+  }
+  const qs=questionsReperes(ref,data),et=x=>etatRep(rep[x.cle],data.risques);
+  const nF=qs.filter(x=>et(x)==="fait").length,nV=qs.filter(x=>et(x)==="verif").length,nI=qs.filter(x=>et(x)==="incomplet").length;
+  const utsM=data.uts.filter(u=>(u.metiers||[]).length),vueOk=vue==="*"||utsM.some(u=>u.id===vue)?vue:"*";
+  const utV=utsM.find(u=>u.id===vueOk),qv=qs.filter(x=>vueOk==="*"?!x.ut:x.ut&&x.ut.id===vueOk);
+  const nomM=id=>ref.metiers.find(m=>m.id===id);
+  const Puce=({m})=><button type="button" className="mt" onClick={()=>ajouterMetier(m)}><Ico n="plus" s={14}/>{m.metier}</button>;
+  const nat=ref.naf.meta.ifNational;
+  return(<div>
+    <PageHead ico="target" titre="Repères métiers" sous="Des questions pour repérer les risques. C'est vous qui répondez, décrivez et cotez."/>
+    {!e.naf&&!e.activite?<Card mb={14}><div style={{display:"flex",gap:12,alignItems:"center",flexWrap:"wrap"}}><p style={{color:"#334155",flex:1,minWidth:240}}>Indiquez d'abord l'activité de l'entreprise pour afficher les métiers qui lui correspondent.</p><Btn c="var(--teal)" onClick={()=>allerA("entreprise")}>Renseigner l'activité</Btn></div></Card>
+    :<Card title="Votre secteur" ico="building" mb={14}>
+      <p style={{fontSize:14.5,fontWeight:600}}>{e.secteur}{e.activite&&<span style={{fontWeight:400,color:"#475569"}}> · activité réelle : {ref.secteurs.find(s=>s.id===e.activite)?.label}</span>}</p>
+      {!parNaf&&e.naf&&<p style={{fontSize:13,color:"#9a3412",marginTop:6}}>L'activité réelle diffère du code NAF : les métiers proposés suivent l'activité réelle.</p>}
+      {parNaf&&<div style={{marginTop:10,overflowX:"auto"}}><table className="at"><thead><tr><th>Statistiques nationales 2024{ref.naf.rev2[e.naf]?"":", par ancien code NAF"}</th><th>Accidents du travail pour 1 000 salariés</th><th>Première cause d'accident</th></tr></thead><tbody>
+        {anc.filter(a=>!e.activite||ref.naf.rev2[a].s===e.activite).map(a=>{const x=ref.naf.rev2[a];return<tr key={a}><td><b>{a}</b> {x.l}</td>{x.at?<><td><b>{String(x.at[0]).replace(".",",")}</b>{!x.at[5]&&" (peu de salariés : prudence)"}</td><td>{x.at[3]?`${x.at[3]} (${String(x.at[4]).replace(".",",")} %)`:"Non précisée"}</td></>:<td colSpan="2">Pas de donnée</td>}</tr>})}
+      </tbody></table><p style={{fontSize:12.5,color:"#64748b",marginTop:6}}>Moyenne nationale : {String(nat).replace(".",",")}. Source : Assurance Maladie – Risques professionnels. Ces chiffres décrivent le secteur, pas votre entreprise.</p></div>}
+    </Card>}
+
+    <Card title="Quels métiers sont présents ?" ico="users" mb={14}>
+      <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(260px,1fr))",gap:12,marginBottom:14}}>
+        <label className="lbl"><span>Ajouter les métiers à</span><select value={data.uts.some(u=>u.id===cible)?cible:""} onChange={x=>setCible(x.target.value)}><option value="">Une nouvelle unité de travail</option>{data.uts.map(u=><option key={u.id} value={u.id}>{u.nom}</option>)}</select></label>
+        <label className="lbl"><span>Chercher un métier ou un code PCS-ESE</span><input value={q} onChange={x=>setQ(x.target.value)} placeholder="Ex : aide-soignant, 526a"/></label></div>
+      {nq.length>1?<><h4 className="mt-t">Résultats</h4>{trouves.length?<div className="mts">{trouves.map(m=><Puce key={m.id} m={m}/>)}</div>:<p style={{fontSize:13,color:"#64748b"}}>Aucun métier trouvé. Créez l'unité dans « Unités de travail », puis ajoutez ses risques dans « Évaluation ».</p>}</>
+      :<>{typ.length>0&&<><h4 className="mt-t">{large?"Métiers du secteur":"Fréquents dans cette activité"}</h4><div className="mts">{typ.map(m=><Puce key={m.id} m={m}/>)}</div></>}
+        <h4 className="mt-t">Présents dans beaucoup d'entreprises</h4><div className="mts">{trans.filter(m=>!typ.includes(m)).map(m=><Puce key={m.id} m={m}/>)}</div></>}
+    </Card>
+
+    <Card title="Ces risques existent-ils chez vous ?" ico="alert" mb={14}>
+      <div className="prog" role="img" aria-label={`${nF} questions traitées sur ${qs.length}`}><div style={{width:nF/qs.length*100+"%",background:"#0f766e"}}/><div style={{width:nV/qs.length*100+"%",background:"#f59e0b"}}/></div>
+      <p style={{fontSize:13,color:"#475569",margin:"8px 0 14px"}}><b>{nF}</b> traitée{nF>1?"s":""} sur {qs.length} · {nV} à vérifier · {nI} à compléter · {qs.length-nF-nV-nI} sans réponse</p>
+      <div className="mts" style={{marginBottom:12}}>{[{id:"*",nom:"Toute l'entreprise"},...utsM].map(u=>{const l=qs.filter(x=>u.id==="*"?!x.ut:x.ut&&x.ut.id===u.id);return<button key={u.id} type="button" className={"vu"+(vueOk===u.id?" on":"")} onClick={()=>setVue(u.id)}>{u.nom} <span>{l.filter(x=>et(x)==="fait").length}/{l.length}</span></button>})}</div>
+      {utV&&utV.metiers.map(id=>{const m=nomM(id);return m&&<details key={id} className="rm"><summary><b>{m.metier}</b>{m.pcs.length>0&&<span> · PCS-ESE {m.pcs.map(p=>p.c).join(", ")}</span>}</summary>
+        <p><b>Repères :</b> {m.repere}</p>{m.taches.length>0&&<p><b>Tâches types :</b> {m.taches.join(" ; ")}.</p>}
+        <p>{m.pcs.length?<><b>Code de la DSN à confirmer :</b> {m.pcs.map(p=>`${p.c} ${p.l}`).join(" ; ")}.</>:"Code PCS-ESE : à reprendre dans la DSN de l'entreprise."}</p>
+        <Btn small c="#64748b" outline onClick={()=>retirer(utV.id,id)}>Retirer ce métier</Btn></details>})}
+      {qv.map(x=><Question key={x.cle} q={x} ref_={ref} rep={rep[x.cle]} risques={data.risques} setRep={p=>majRep(x.cle,p)} ajouter={ajouter} metiers={x.ut&&x.ut.metiers.length>1?x.ut.metiers.map(nomM).filter(m=>m&&m.dangers.includes(x.k)).map(m=>m.metier):[]}/>)}
+    </Card>
+
+    <Card title="Et ce qui ne figure pas ici ?" ico="edit">
+      <p style={{fontSize:14,marginBottom:10}}>Une liste ne connaît pas votre entreprise. Quels risques propres à vos locaux, vos machines, vos clients ou votre organisation manquent ? Posez la question aux salariés et au CSE s'il existe.</p>
+      <label className="lbl"><span>Autres risques repérés *</span><textarea rows="3" value={autres.txt||""} onChange={x=>majAutres({txt:x.target.value})}/></label>
+      <label style={{display:"flex",gap:8,alignItems:"center",marginTop:10,fontSize:13.5}}><input type="checkbox" style={{width:"auto"}} checked={!!autres.aucun} onChange={x=>majAutres({aucun:x.target.checked})}/>Question posée aux salariés : aucun autre risque signalé</label>
+      {(autres.txt||"").trim()&&<div style={{marginTop:12}}><Btn c="var(--teal)" outline onClick={()=>allerA("risques")}>Les ajouter dans Évaluation</Btn></div>}
+      {!autresFait(autres)&&<p style={{fontSize:13,color:"#9a3412",marginTop:10}}>Cette question reste à traiter avant de finaliser le Document unique.</p>}
+    </Card>
+  </div>);
+}
+/* Trace de la démarche dans l'export Word : risques écartés (avec motif), à vérifier, autres risques */
+function reperesWord(data){
+  const R=data.reperes;if(!R)return"";
+  const ref=_ref,rep=R.rep||{},nomUT=c=>c.startsWith("*|")?"Toute l'entreprise":(data.uts.find(u=>c.startsWith(u.id+"|"))||{}).nom;
+  const L=ref?questionsReperes(ref,data).map(q=>[q.cle,rep[q.cle],ref.dangers[q.k].l]).filter(x=>x[1]&&x[1].s):[];
+  const tab=(t,l,h,f)=>l.length?`<h3>${t} (${l.length})</h3><table><tr style="background:#0c1e3c;color:white"><th style="${wth};width:26%">Unité de travail</th><th style="${wth};width:28%">Risque</th><th style="${wth}">${h}</th></tr>${l.map(([c,r,n])=>`<tr><td style="${wtd}">${esc(nomUT(c))}</td><td style="${wtd}">${esc(n)}</td><td style="${wtd}">${esc(f(r))||"<b>À compléter</b>"}</td></tr>`).join("")}</table>`:"";
+  const a=R.autres||{};
+  if(!ref&&Object.keys(rep).length)return`<h2>Démarche de repérage</h2><p><b>Repérage non repris : les données métiers n'étaient pas chargées. Rechargez la page et refaites l'export.</b></p>`;
+  return`<h2>Démarche de repérage</h2>
+<p>Activité : ${esc(data.entreprise.secteur)||"non renseignée"}. L'employeur a répondu aux questions de repérage par métier et a décrit et coté lui-même les risques retenus.</p>
+${tab("Risques écartés",L.filter(x=>x[1].s==="non"),"Motif",r=>r.motif)}
+${tab("Risques à vérifier",L.filter(x=>x[1].s==="verif"),"Suite prévue",r=>r.note)}
+${tab("Risques présents, restant à évaluer",L.filter(x=>x[1].s==="oui"&&etatRep(x[1],data.risques)!=="fait"),"Situation",r=>r.situation)}
+<p><b>Autres risques propres à l'entreprise :</b> ${esc((a.txt||"").trim())||(a.aucun?"question posée aux salariés, aucun autre risque signalé.":"question non traitée à ce jour.")}</p>`;
 }
 
 /* ═══ UNITÉS DE TRAVAIL ═══ */
@@ -917,6 +1138,8 @@ h2{font-size:14px;color:#0f766e;border-bottom:2px solid #0f766e;padding-bottom:2
 <tr style="background:#0c1e3c;color:white"><th style="${wth}">Unité de travail</th><th style="${wth}">Risque</th><th style="${wth}">Situation dangereuse / dommage</th><th style="${wth};text-align:center">Gravité</th><th style="${wth};text-align:center">Fréquence</th><th style="${wth};text-align:center">Maîtrise</th><th style="${wth};text-align:center">Criticité</th><th style="${wth};text-align:center">Impact F / H</th><th style="${wth}">Actions</th></tr>
 ${utRows}
 </table>
+
+${reperesWord(data)}
 
 <h2>👥 Lecture sexuée (Art. L4121-3 — impact différencié de l'exposition selon le sexe)</h2>
 <p>${nbG} risque(s) analysé(s) sur ${allR.length}.</p>
